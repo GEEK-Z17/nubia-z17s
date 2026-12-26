@@ -1,0 +1,45 @@
+name: Build Droidspaces kernel for NX595J
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            git make gcc bc bison flex libssl-dev python3 patch ca-certificates curl xz-utils zip
+
+      - name: Build kernel (4.4.246 + Droidspaces config)
+        run: |
+          chmod +x build.sh
+          WORKDIR="$GITHUB_WORKSPACE/work" ./build.sh build
+
+      - name: Show build output
+        run: |
+          echo "=== sha256 ==="
+          cat work/export/Image.gz-dtb.sha256
+          echo "=== size ==="
+          ls -lh work/export/Image.gz-dtb
+          echo "=== required config ==="
+          grep -E "^CONFIG_(NAMESPACES|PID_NS|UTS_NS|IPC_NS|NET_NS|SYSVIPC|POSIX_MQUEUE|SECCOMP|SECCOMP_FILTER|CGROUPS|CGROUP_DEVICE|VETH|BRIDGE|DEVTMPFS|OVERLAY_FS|USER_NS)=" work/export/kernel.config | sort
+
+      - name: Upload kernel artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Image.gz-dtb-nx595j-4.4.246
+          path: |
+            work/export/Image.gz-dtb
+            work/export/Image.gz-dtb.sha256
+            work/export/kernel.config
+          if-no-files-found: error
+          retention-days: 14
