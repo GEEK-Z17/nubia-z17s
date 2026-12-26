@@ -207,6 +207,40 @@ stage_build() {
   [ "$bad" -eq 0 ] || die ".config 必选项不完整，已中止编译"
   cp "$SRC/.config" "$EXPORT/kernel.config"
 
+  say 4.5/5 "修正同目录头文件的尖括号 include 写法"
+  SRC="$SRC" python3 - <<'PY'
+import os, re
+root = os.environ["SRC"]
+pat = re.compile(r'#include\s*<([^>/]+\.h)>')
+changed = 0
+for dirpath, _, files in os.walk(root):
+    if "/.git" in dirpath.replace("\\", "/"):
+        continue
+    hs = {f for f in files if f.endswith(".h")}
+    if not hs:
+        continue
+    for f in files:
+        if not f.endswith(".c"):
+            continue
+        p = os.path.join(dirpath, f)
+        try:
+            with open(p, "r", encoding="utf-8", errors="surrogateescape") as fh:
+                t = fh.read()
+        except OSError:
+            continue
+        def repl(m):
+            h = m.group(1)
+            return ('#include "%s"' % h) if h in hs else m.group(0)
+        nt = pat.sub(repl, t)
+        if nt != t:
+            with open(p, "w", encoding="utf-8", errors="surrogateescape") as fh:
+                fh.write(nt)
+            changed += 1
+            print("  fixed include:", os.path.relpath(p, root))
+print("  fixed files:", changed)
+PY
+  ok "include 修正完成"
+
   say 5/5 "开始编译 Image.gz-dtb（首次约 5-15 分钟）"
   (
     cd "$SRC"
