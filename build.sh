@@ -260,6 +260,22 @@ PY
   done
   ok "Makefile 补充完成"
 
+  say 4.7/5 "让源码树内构建同样带上每目录 -I\$(obj)（等价于 O= 构建）"
+  SRC="$SRC" python3 - <<'PY'
+import os, re
+p = os.path.join(os.environ["SRC"], "scripts", "Makefile.lib")
+t = open(p, "r", encoding="utf-8", errors="surrogateescape").read()
+pat = re.compile(r"ifeq \(\$\(KBUILD_SRC\),\)\n(__c_flags\s*=\s*)\$\(_c_flags\)")
+new = "ifeq (1,1)\n\\g<1>$(call addtree,-I$(obj)) $(call flags,_c_flags)"
+nt, n = pat.subn(lambda m: "ifeq (1,1)\n" + m.group(1) + "$(call addtree,-I$(obj)) $(call flags,_c_flags)", t, count=1)
+if n == 1:
+    open(p, "w", encoding="utf-8", errors="surrogateescape").write(nt)
+    print("  patched scripts/Makefile.lib: in-tree build now adds -I$(obj)")
+else:
+    print("  WARN: Makefile.lib pattern not found, skipped")
+PY
+  ok "kbuild 路径补充完成"
+
   say 5/5 "开始编译 Image.gz-dtb（首次约 5-15 分钟）"
   (
     cd "$SRC"
