@@ -1,0 +1,4353 @@
+
+[1;36m[1/5][0m 克隆内核源码 (4.4.246 / lineage-16.0-clang)
+Cloning into '/home/runner/work/nubia-z17s/nubia-z17s/work/kernel'...
+Updating files:  28% (16442/56826)Updating files:  29% (16480/56826)Updating files:  30% (17048/56826)Updating files:  31% (17617/56826)Updating files:  32% (18185/56826)Updating files:  33% (18753/56826)Updating files:  34% (19321/56826)Updating files:  35% (19890/56826)Updating files:  36% (20458/56826)Updating files:  37% (21026/56826)Updating files:  38% (21594/56826)Updating files:  39% (22163/56826)Updating files:  40% (22731/56826)Updating files:  41% (23299/56826)Updating files:  42% (23867/56826)Updating files:  43% (24436/56826)Updating files:  44% (25004/56826)Updating files:  45% (25572/56826)Updating files:  46% (26140/56826)Updating files:  47% (26709/56826)Updating files:  48% (27277/56826)Updating files:  49% (27845/56826)Updating files:  50% (28413/56826)Updating files:  50% (28462/56826)Updating files:  51% (28982/56826)Updating files:  52% (29550/56826)Updating files:  53% (30118/56826)Updating files:  54% (30687/56826)Updating files:  55% (31255/56826)Updating files:  56% (31823/56826)Updating files:  57% (32391/56826)Updating files:  58% (32960/56826)Updating files:  59% (33528/56826)Updating files:  60% (34096/56826)Updating files:  61% (34664/56826)Updating files:  62% (35233/56826)Updating files:  63% (35801/56826)Updating files:  64% (36369/56826)Updating files:  65% (36937/56826)Updating files:  66% (37506/56826)Updating files:  66% (37860/56826)Updating files:  67% (38074/56826)Updating files:  68% (38642/56826)Updating files:  69% (39210/56826)Updating files:  70% (39779/56826)Updating files:  71% (40347/56826)Updating files:  72% (40915/56826)Updating files:  73% (41483/56826)Updating files:  74% (42052/56826)Updating files:  75% (42620/56826)Updating files:  76% (43188/56826)Updating files:  77% (43757/56826)Updating files:  78% (44325/56826)Updating files:  79% (44893/56826)Updating files:  80% (45461/56826)Updating files:  81% (46030/56826)Updating files:  82% (46598/56826)Updating files:  83% (47166/56826)Updating files:  83% (47392/56826)Updating files:  84% (47734/56826)Updating files:  85% (48303/56826)Updating files:  86% (48871/56826)Updating files:  87% (49439/56826)Updating files:  88% (50007/56826)Updating files:  89% (50576/56826)Updating files:  90% (51144/56826)Updating files:  91% (51712/56826)Updating files:  92% (52280/56826)Updating files:  93% (52849/56826)Updating files:  94% (53417/56826)Updating files:  95% (53985/56826)Updating files:  96% (54553/56826)Updating files:  97% (55122/56826)Updating files:  98% (55690/56826)Updating files:  99% (56258/56826)Updating files: 100% (56826/56826)Updating files: 100% (56826/56826), done.
+
+[1;36m[2/5][0m 下载 aarch64 gcc 4.9 工具链
+Cloning into '/home/runner/work/nubia-z17s/nubia-z17s/work/toolchains/aarch64-linux-android-4.9'...
+
+[1;36m[2/5][0m 下载 arm (32位) gcc 4.9 工具链
+Cloning into '/home/runner/work/nubia-z17s/nubia-z17s/work/toolchains/arm-linux-androideabi-4.9'...
+  [1;32m[OK][0m 工具链就绪
+
+[1;36m[3/5][0m 获取并应用 Droidspaces non-GKI 补丁
+  [1;32m[OK][0m 补丁已应用: 01_xt_qtaguid.patch
+  [1;32m[OK][0m 补丁已应用: 02_cgroup_prefix_4.4.patch
+
+[1;36m[4/5][0m 合并 defconfig 并检查必选项
+arch/arm64/configs/mxy-nx595j-ds_defconfig:791:warning: override: reassigning to symbol NAMESPACES
+arch/arm64/configs/mxy-nx595j-ds_defconfig:792:warning: override: reassigning to symbol UTS_NS
+arch/arm64/configs/mxy-nx595j-ds_defconfig:794:warning: override: reassigning to symbol PID_NS
+arch/arm64/configs/mxy-nx595j-ds_defconfig:796:warning: override: reassigning to symbol SECCOMP
+arch/arm64/configs/mxy-nx595j-ds_defconfig:801:warning: override: reassigning to symbol CGROUP_FREEZER
+arch/arm64/configs/mxy-nx595j-ds_defconfig:804:warning: override: reassigning to symbol OVERLAY_FS
+arch/arm64/configs/mxy-nx595j-ds_defconfig:807:warning: override: reassigning to symbol BRIDGE
+arch/arm64/configs/mxy-nx595j-ds_defconfig:808:warning: override: reassigning to symbol NETFILTER
+arch/arm64/configs/mxy-nx595j-ds_defconfig:809:warning: override: reassigning to symbol NF_CONNTRACK
+arch/arm64/configs/mxy-nx595j-ds_defconfig:810:warning: override: reassigning to symbol NF_CONNTRACK_IPV4
+arch/arm64/configs/mxy-nx595j-ds_defconfig:813:warning: override: reassigning to symbol IP_NF_IPTABLES
+arch/arm64/configs/mxy-nx595j-ds_defconfig:814:warning: override: reassigning to symbol IP_NF_FILTER
+arch/arm64/configs/mxy-nx595j-ds_defconfig:815:warning: override: reassigning to symbol IP_NF_NAT
+arch/arm64/configs/mxy-nx595j-ds_defconfig:816:warning: override: reassigning to symbol IP_NF_TARGET_MASQUERADE
+arch/arm64/configs/mxy-nx595j-ds_defconfig:818:warning: override: reassigning to symbol NETFILTER_XT_TARGET_TCPMSS
+arch/arm64/configs/mxy-nx595j-ds_defconfig:820:warning: override: reassigning to symbol IP_ADVANCED_ROUTER
+arch/arm64/configs/mxy-nx595j-ds_defconfig:821:warning: override: reassigning to symbol IP_MULTIPLE_TABLES
+  [1;32m[OK][0m CONFIG_NAMESPACES=y
+  [1;32m[OK][0m CONFIG_PID_NS=y
+  [1;32m[OK][0m CONFIG_UTS_NS=y
+  [1;32m[OK][0m CONFIG_IPC_NS=y
+  [1;32m[OK][0m CONFIG_NET_NS=y
+  [1;32m[OK][0m CONFIG_SYSVIPC=y
+  [1;32m[OK][0m CONFIG_POSIX_MQUEUE=y
+  [1;32m[OK][0m CONFIG_SECCOMP=y
+  [1;32m[OK][0m CONFIG_SECCOMP_FILTER=y
+  [1;32m[OK][0m CONFIG_CGROUPS=y
+  [1;32m[OK][0m CONFIG_CGROUP_DEVICE=y
+  [1;32m[OK][0m CONFIG_VETH=y
+  [1;32m[OK][0m CONFIG_BRIDGE=y
+  [1;32m[OK][0m CONFIG_DEVTMPFS=y
+  [1;32m[OK][0m CONFIG_OVERLAY_FS=y
+  [1;32m[OK][0m ANDROID_PARANOID_NETWORK 已关闭
+
+[1;36m[4.5/5][0m 修正同目录头文件的尖括号 include 写法
+  fixed include: drivers/video/fbdev/msm/msm_dba/msm_dba.c
+  fixed include: drivers/media/platform/msm/camera_v2/common/cam_smmu_api.c
+  fixed include: drivers/staging/qcacld-3.0/uapi/linux/a_debug.h
+  fixed include: drivers/staging/qcacld-3.0/uapi/linux/pktlog_ac_fmt.h
+  fixed include: drivers/staging/qcacld-3.0/core/utils/pktlog/include/pktlog_ac_i.h
+  fixed include: drivers/staging/qcacld-3.0/core/utils/pktlog/include/pktlog_ac.h
+  fixed include: drivers/staging/qcacld-3.0/core/utils/nlink/inc/wlan_nlink_srv.h
+  fixed include: drivers/staging/qcacld-3.0/core/mac/src/include/cfg_api.h
+  fixed include: drivers/staging/qcacld-3.0/core/mac/src/include/utils_api.h
+  fixed include: drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_process_fils.c
+  fixed include: drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_ft_preauth.c
+  fixed include: drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_ft.c
+  fixed include: drivers/staging/qcacld-3.0/core/mac/src/pe/include/lim_ft.h
+  fixed include: drivers/staging/qcacld-3.0/core/mac/src/pe/include/lim_process_fils.h
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_txrx_types.h
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_tx_classify.h
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_tx.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_ctrl_txrx_api.h
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_rx.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_txrx_internal.h
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_txrx_peer_find.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_tx.h
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_rx_defrag.h
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_rx_reorder.h
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_rx_reorder.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_tx_sched.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_txrx.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_rx_defrag.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_txrx_flow_control.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_tx_desc.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_rx_fwd.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_tx_desc.h
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_tx_send.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_tx_queue.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_txrx_encap.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_rx_pn.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_txrx_peer_find.h
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_rx_reorder_timeout.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/txrx/ol_tx_classify.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/ol/inc/ol_htt_rx_api.h
+  fixed include: drivers/staging/qcacld-3.0/core/dp/ol/inc/ol_htt_tx_api.h
+  fixed include: drivers/staging/qcacld-3.0/core/dp/ol/inc/ol_txrx_dbg.h
+  fixed include: drivers/staging/qcacld-3.0/core/dp/ol/inc/ol_txrx_ctrl_api.h
+  fixed include: drivers/staging/qcacld-3.0/core/dp/htt/htt_h2t.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/htt/htt.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/htt/htt_t2h.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/htt/htt_rx.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/htt/htt_fw_stats.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/htt/htt_tx.c
+  fixed include: drivers/staging/qcacld-3.0/core/dp/htt/htt_internal.h
+  fixed include: drivers/staging/qcacld-3.0/core/hdd/inc/wlan_hdd_debugfs_llstat.h
+  fixed include: drivers/staging/qcacld-3.0/core/hdd/inc/wlan_hdd_cfg.h
+  fixed include: drivers/staging/qcacld-3.0/core/hdd/inc/wlan_hdd_ipa.h
+  fixed include: drivers/staging/qcacld-3.0/core/hdd/inc/wlan_hdd_debugfs_csr.h
+  fixed include: drivers/staging/qcacld-3.0/core/hdd/inc/wlan_hdd_wmm.h
+  fixed include: drivers/staging/qcacld-3.0/core/hdd/inc/wlan_hdd_tx_rx.h
+  fixed include: drivers/staging/qcacld-3.0/core/hdd/inc/wlan_hdd_main.h
+  fixed include: drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_wmm.c
+  fixed include: drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_power.c
+  fixed include: drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_p2p.c
+  fixed include: drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_debugfs_llstat.c
+  fixed include: drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_tdls.c
+  fixed include: drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_hostapd.c
+  fixed include: drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_debugfs.c
+  fixed include: drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_main.c
+  fixed include: drivers/staging/qcacld-3.0/core/cds/inc/cds_sched.h
+  fixed include: drivers/staging/qcacld-3.0/core/cds/inc/cds_api.h
+  fixed include: drivers/staging/qcacld-3.0/core/cds/src/cds_packet.c
+  fixed include: drivers/staging/lustre/lustre/include/linux/obd.h
+  fixed include: drivers/staging/lustre/lustre/include/linux/lustre_lite.h
+  fixed include: drivers/staging/rtl8723au/include/rtw_sreset.h
+  fixed include: drivers/staging/rtl8723au/include/xmit_osdep.h
+  fixed include: drivers/staging/rtl8723au/include/recv_osdep.h
+  fixed include: drivers/staging/rtl8723au/include/odm_HWConfig.h
+  fixed include: drivers/staging/rtl8723au/include/rtw_io.h
+  fixed include: drivers/staging/rtl8723au/include/rtl8723a_bt-coexist.h
+  fixed include: drivers/staging/rtl8723au/include/rtw_mlme.h
+  fixed include: drivers/staging/rtl8723au/include/rtw_efuse.h
+  fixed include: drivers/staging/rtl8723au/include/usb_ops.h
+  fixed include: drivers/staging/rtl8723au/include/rtl8723a_bt_intf.h
+  fixed include: drivers/staging/rtl8723au/include/sta_info.h
+  fixed include: drivers/staging/rtl8723au/include/HalPwrSeqCmd.h
+  fixed include: drivers/staging/rtl8723au/include/ieee80211.h
+  fixed include: drivers/staging/rtl8723au/include/rtw_cmd.h
+  fixed include: drivers/staging/rtl8723au/include/rtw_event.h
+  fixed include: drivers/staging/rtl8723au/include/rtw_debug.h
+  fixed include: drivers/staging/rtl8723au/include/hal_intf.h
+  fixed include: drivers/staging/rtl8723au/include/rtw_ht.h
+  fixed include: drivers/staging/rtl8723au/include/drv_types.h
+  fixed include: drivers/staging/rtl8723au/include/rtw_ap.h
+  fixed include: drivers/staging/rtl8723au/include/rtw_pwrctrl.h
+  fixed include: drivers/staging/rtl8723au/include/rtw_xmit.h
+  fixed include: drivers/staging/rtl8723au/include/rtl8723a_sreset.h
+  fixed include: drivers/staging/rtl8723au/include/rtw_security.h
+  fixed include: drivers/staging/rtl8723au/include/odm_precomp.h
+  fixed include: drivers/staging/rtl8723au/include/osdep_intf.h
+  fixed include: drivers/staging/rtl8723au/include/rtw_recv.h
+  fixed include: drivers/staging/rtl8723au/include/rtw_eeprom.h
+  fixed include: drivers/staging/rtl8723au/include/mlme_osdep.h
+  fixed include: drivers/staging/rtl8723au/include/rtw_mlme_ext.h
+  fixed include: drivers/staging/rtl8723au/include/rtw_rf.h
+  fixed include: drivers/staging/rtl8723au/include/rtl8723a_recv.h
+  fixed include: drivers/staging/fw-api/fw/htt_isoc.h
+  fixed include: drivers/staging/fw-api/fw/htt_stats.h
+  fixed include: drivers/staging/fw-api/fw/htt.h
+  fixed include: drivers/staging/fw-api/fw/wlan_defs.h
+  fixed include: drivers/staging/fw-api/fw/ol_fw_tx_dbg.h
+  fixed include: drivers/staging/fw-api/fw/wmi_unified.h
+  fixed include: drivers/staging/fw-api/fw/wal_rx_desc.h
+  fixed include: drivers/staging/fw-api/fw/htt_ppdu_stats.h
+  fixed include: drivers/staging/fw-api/fw/dbglog.h
+  fixed include: drivers/staging/fw-api/fw/htt_deps.h
+  fixed include: drivers/staging/fw-api/fw/wdi_ipa.h
+  fixed include: drivers/staging/qca-wifi-host-cmn/qdf/inc/qdf_crypto.h
+  fixed include: drivers/staging/qca-wifi-host-cmn/qdf/inc/qdf_nbuf.h
+  fixed include: drivers/staging/qca-wifi-host-cmn/qdf/inc/qdf_trace.h
+  fixed include: drivers/staging/qca-wifi-host-cmn/qdf/inc/osdep.h
+  fixed include: drivers/staging/qca-wifi-host-cmn/qdf/inc/qdf_lock.h
+  fixed include: drivers/staging/qca-wifi-host-cmn/qdf/inc/qdf_timer.h
+  fixed include: drivers/staging/qca-wifi-host-cmn/qdf/inc/qdf_threads.h
+  fixed include: drivers/staging/qca-wifi-host-cmn/qdf/inc/qdf_defer.h
+  fixed include: drivers/staging/qca-wifi-host-cmn/qdf/inc/qdf_types.h
+  fixed include: drivers/staging/qca-wifi-host-cmn/qdf/inc/qdf_debugfs.h
+  fixed include: drivers/staging/qca-wifi-host-cmn/qdf/inc/qdf_event.h
+  fixed include: drivers/staging/qca-wifi-host-cmn/qdf/inc/qdf_list.h
+  fixed include: drivers/staging/qca-wifi-host-cmn/qdf/inc/qdf_mc_timer.h
+  fixed include: drivers/staging/qca-wifi-host-cmn/qdf/inc/qdf_mem.h
+  fixed include: drivers/staging/qca-wifi-host-cmn/qdf/inc/qdf_net_types.h
+  fixed include: drivers/staging/qca-wifi-host-cmn/qdf/inc/qdf_idr.h
+  fixed include: drivers/staging/qca-wifi-host-cmn/qdf/linux/src/qdf_debugfs.c
+  fixed include: drivers/staging/qca-wifi-host-cmn/qdf/linux/src/qdf_lock.c
+  fixed include: drivers/staging/qca-wifi-host-cmn/dp/inc/cdp_txrx_pflow.h
+  fixed include: drivers/staging/qca-wifi-host-cmn/dp/inc/cdp_txrx_host_stats.h
+  fixed include: drivers/staging/qca-wifi-host-cmn/hif/inc/hif_napi.h
+  fixed include: drivers/staging/qca-wifi-host-cmn/hif/src/hif_napi.c
+  fixed include: drivers/staging/qca-wifi-host-cmn/hif/src/usb/hif_usb.c
+  fixed include: drivers/staging/rtl8188eu/include/phy.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_sreset.h
+  fixed include: drivers/staging/rtl8188eu/include/xmit_osdep.h
+  fixed include: drivers/staging/rtl8188eu/include/recv_osdep.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_ioctl.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_mlme.h
+  fixed include: drivers/staging/rtl8188eu/include/rtl8188e_led.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_efuse.h
+  fixed include: drivers/staging/rtl8188eu/include/sta_info.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_qos.h
+  fixed include: drivers/staging/rtl8188eu/include/ieee80211.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_cmd.h
+  fixed include: drivers/staging/rtl8188eu/include/ieee80211_ext.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_event.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_debug.h
+  fixed include: drivers/staging/rtl8188eu/include/hal_intf.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_ioctl_rtl.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_ht.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_iol.h
+  fixed include: drivers/staging/rtl8188eu/include/osdep_service.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_led.h
+  fixed include: drivers/staging/rtl8188eu/include/drv_types.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_ap.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_pwrctrl.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_xmit.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_security.h
+  fixed include: drivers/staging/rtl8188eu/include/odm_precomp.h
+  fixed include: drivers/staging/rtl8188eu/include/osdep_intf.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_recv.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_ioctl_set.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_eeprom.h
+  fixed include: drivers/staging/rtl8188eu/include/mlme_osdep.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_mlme_ext.h
+  fixed include: drivers/staging/rtl8188eu/include/rtw_rf.h
+  fixed include: drivers/staging/rtl8188eu/include/pwrseqcmd.h
+  fixed include: drivers/gpu/msm/kgsl_events.c
+  fixed include: drivers/net/wireless/brcm80211/brcmsmac/dma.c
+  fixed include: drivers/net/wireless/brcm80211/brcmsmac/main.c
+  fixed include: drivers/net/wireless/brcm80211/brcmsmac/ucode_loader.c
+  fixed include: drivers/bluetooth/btfm_slim_wcn3990.c
+  fixed include: drivers/bluetooth/btfm_slim_wcn3990.h
+  fixed include: drivers/bluetooth/btfm_slim.c
+  fixed include: drivers/bluetooth/btfm_slim_codec.c
+  fixed include: drivers/platform/msm/mhi/mhi_ssr.c
+  fixed include: drivers/nubia_hw_version/nubia_hw_version.c
+  fixed include: fs/file_table.c
+  fixed include: fs/xfs/uuid.c
+  fixed include: arch/s390/include/asm/ebcdic.h
+  fixed include: arch/um/include/shared/longjmp.h
+  fixed include: arch/um/include/shared/os.h
+  fixed include: arch/mips/include/asm/rtlx.h
+  fixed include: arch/mips/include/asm/dma-mapping.h
+  fixed include: arch/mips/include/asm/irq.h
+  fixed include: arch/mips/include/asm/i8259.h
+  fixed include: arch/mips/include/asm/mmzone.h
+  fixed include: arch/mips/include/asm/mc146818rtc.h
+  fixed include: arch/mips/include/asm/ide.h
+  fixed include: arch/mips/include/asm/txx9irq.h
+  fixed include: arch/mips/include/asm/floppy.h
+  fixed include: arch/mips/include/asm/topology.h
+  fixed include: arch/mips/include/asm/war.h
+  fixed include: arch/mips/include/asm/mach-loongson32/loongson1.h
+  fixed include: arch/mips/include/asm/mach-pnx833x/irq-mapping.h
+  fixed include: arch/mips/include/asm/mach-pmcs-msp71xx/msp_gpio_macros.h
+  fixed include: arch/mips/include/asm/mach-bcm63xx/cpu-feature-overrides.h
+  fixed include: arch/mips/include/asm/mach-bcm63xx/board_bcm963xx.h
+  fixed include: arch/mips/include/asm/mach-bcm63xx/bcm63xx_dev_spi.h
+  fixed include: arch/mips/include/asm/mach-bcm63xx/bcm63xx_irq.h
+  fixed include: arch/mips/include/asm/mach-bcm63xx/bcm63xx_gpio.h
+  fixed include: arch/mips/include/asm/mach-bcm63xx/ioremap.h
+  fixed include: arch/mips/include/asm/mach-bcm63xx/bcm63xx_dev_enet.h
+  fixed include: arch/mips/include/asm/mach-rm/cpu-feature-overrides.h
+  fixed include: arch/mips/include/asm/mach-lantiq/xway/irq.h
+  fixed include: arch/mips/include/asm/mach-lantiq/falcon/irq.h
+  fixed include: arch/mips/include/asm/mach-loongson64/irq.h
+  fixed include: arch/mips/include/asm/mach-loongson64/mmzone.h
+  fixed include: arch/mips/include/asm/mach-loongson64/loongson.h
+  fixed include: arch/powerpc/boot/addnote.c
+  fixed include: arch/powerpc/boot/libfdt_env.h
+  fixed include: arch/powerpc/boot/mktree.c
+  fixed include: arch/powerpc/boot/hack-coff.c
+  fixed include: arch/powerpc/boot/ep8248e.c
+  fixed include: arch/powerpc/boot/libfdt-wrapper.c
+  fixed include: scripts/dtc/libfdt/fdt_ro.c
+  fixed include: scripts/dtc/libfdt/fdt_rw.c
+  fixed include: scripts/dtc/libfdt/fdt_empty_tree.c
+  fixed include: scripts/dtc/libfdt/fdt_sw.c
+  fixed include: scripts/dtc/libfdt/fdt_strerror.c
+  fixed include: scripts/dtc/libfdt/fdt_wip.c
+  fixed include: scripts/dtc/libfdt/fdt.c
+  fixed include: scripts/dtc/libfdt/libfdt_internal.h
+  fixed include: include/uapi/linux/shm.h
+  fixed include: include/uapi/linux/a.out.h
+  fixed include: include/uapi/linux/netfilter_decnet.h
+  fixed include: include/uapi/linux/atm.h
+  fixed include: include/uapi/linux/msm_ipa.h
+  fixed include: include/uapi/linux/netfilter_ipv6.h
+  fixed include: include/uapi/linux/netfilter_ipv4.h
+  fixed include: include/uapi/linux/string.h
+  fixed include: include/linux/auto_dev-ioctl.h
+  fixed include: sound/soc/msm/msm8996.c
+  fixed include: sound/soc/msm/apq8096-auto.c
+  fixed include: sound/soc/msm/msm8998.c
+  fixed include: tools/perf/util/thread.h
+  fixed include: tools/perf/util/perf_regs.h
+  fixed include: tools/perf/util/include/linux/bitmap.h
+  fixed include: tools/perf/util/include/linux/string.h
+  fixed files: 243
+  [1;32m[OK][0m include 修正完成
+
+[1;36m[4.6/5][0m 为 ftrace 头文件所在目录补充 -I$(src)
+  [1;32m[OK][0m Makefile 补充完成
+
+[1;36m[4.7/5][0m 让源码树内构建同样带上每目录 -I$(obj)（等价于 O= 构建）
+  patched scripts/Makefile.lib: in-tree build now adds -I$(obj)
+  [1;32m[OK][0m kbuild 路径补充完成
+
+[1;36m[5/5][0m 开始编译 Image.gz-dtb（首次约 5-15 分钟）
+  HOSTCC  scripts/basic/fixdep
+  HOSTCC  scripts/kconfig/conf.o
+  HOSTCC  scripts/kconfig/zconf.tab.o
+  HOSTLD  scripts/kconfig/conf
+scripts/kconfig/conf  --silentoldconfig Kconfig
+  CHK     include/config/kernel.release
+  WRAP    arch/arm64/include/generated/asm/bug.h
+  WRAP    arch/arm64/include/generated/asm/bugs.h
+  WRAP    arch/arm64/include/generated/asm/clkdev.h
+  WRAP    arch/arm64/include/generated/asm/cputime.h
+  WRAP    arch/arm64/include/generated/asm/current.h
+  CHK     include/generated/uapi/linux/version.h
+  WRAP    arch/arm64/include/generated/asm/delay.h
+  WRAP    arch/arm64/include/generated/asm/div64.h
+  WRAP    arch/arm64/include/generated/asm/dma.h
+  WRAP    arch/arm64/include/generated/asm/dma-contiguous.h
+  UPD     include/generated/uapi/linux/version.h
+  WRAP    arch/arm64/include/generated/asm/early_ioremap.h
+  WRAP    arch/arm64/include/generated/asm/emergency-restart.h
+  WRAP    arch/arm64/include/generated/asm/errno.h
+  UPD     include/config/kernel.release
+  WRAP    arch/arm64/include/generated/asm/ftrace.h
+  WRAP    arch/arm64/include/generated/asm/hash.h
+  WRAP    arch/arm64/include/generated/asm/hw_irq.h
+  WRAP    arch/arm64/include/generated/asm/ioctl.h
+  WRAP    arch/arm64/include/generated/asm/ioctls.h
+  WRAP    arch/arm64/include/generated/asm/ipcbuf.h
+  WRAP    arch/arm64/include/generated/asm/irq_regs.h
+  WRAP    arch/arm64/include/generated/asm/kmap_types.h
+  WRAP    arch/arm64/include/generated/asm/kdebug.h
+  WRAP    arch/arm64/include/generated/asm/kvm_para.h
+  WRAP    arch/arm64/include/generated/asm/local.h
+  WRAP    arch/arm64/include/generated/asm/mcs_spinlock.h
+  WRAP    arch/arm64/include/generated/asm/local64.h
+  WRAP    arch/arm64/include/generated/asm/mm-arch-hooks.h
+  HOSTCC  scripts/basic/fixdep
+  WRAP    arch/arm64/include/generated/asm/mman.h
+  WRAP    arch/arm64/include/generated/asm/msgbuf.h
+  WRAP    arch/arm64/include/generated/asm/msi.h
+  WRAP    arch/arm64/include/generated/asm/mutex.h
+  WRAP    arch/arm64/include/generated/asm/pci.h
+  WRAP    arch/arm64/include/generated/asm/pci-bridge.h
+  WRAP    arch/arm64/include/generated/asm/poll.h
+  WRAP    arch/arm64/include/generated/asm/preempt.h
+  WRAP    arch/arm64/include/generated/asm/resource.h
+  WRAP    arch/arm64/include/generated/asm/rwsem.h
+  WRAP    arch/arm64/include/generated/asm/segment.h
+  WRAP    arch/arm64/include/generated/asm/sembuf.h
+  WRAP    arch/arm64/include/generated/asm/serial.h
+  WRAP    arch/arm64/include/generated/asm/shmbuf.h
+  WRAP    arch/arm64/include/generated/asm/simd.h
+  WRAP    arch/arm64/include/generated/asm/sizes.h
+  WRAP    arch/arm64/include/generated/asm/socket.h
+  WRAP    arch/arm64/include/generated/asm/sockios.h
+  WRAP    arch/arm64/include/generated/asm/swab.h
+  WRAP    arch/arm64/include/generated/asm/switch_to.h
+  WRAP    arch/arm64/include/generated/asm/termbits.h
+  WRAP    arch/arm64/include/generated/asm/termios.h
+  WRAP    arch/arm64/include/generated/asm/topology.h
+  WRAP    arch/arm64/include/generated/asm/trace_clock.h
+  WRAP    arch/arm64/include/generated/asm/types.h
+  WRAP    arch/arm64/include/generated/asm/unaligned.h
+  WRAP    arch/arm64/include/generated/asm/user.h
+  WRAP    arch/arm64/include/generated/asm/vga.h
+  WRAP    arch/arm64/include/generated/asm/xor.h
+  WRAP    arch/arm64/include/generated/uapi/asm/kvm_para.h
+  CHK     include/generated/utsrelease.h
+  UPD     include/generated/utsrelease.h
+  HOSTCC  scripts/basic/bin2c
+  CHK     include/generated/timeconst.h
+  CC      kernel/bounds.s
+  HOSTCC  scripts/dtc/dtc.o
+  HOSTCC  scripts/genksyms/genksyms.o
+  UPD     include/generated/timeconst.h
+  SHIPPED scripts/genksyms/parse.tab.c
+  HOSTCC  scripts/dtc/flattree.o
+  CHK     include/generated/bounds.h
+  UPD     include/generated/bounds.h
+  CC      arch/arm64/kernel/asm-offsets.s
+  CC      scripts/mod/empty.o
+  HOSTCC  scripts/mod/mk_elfconfig
+  CC      scripts/mod/devicetable-offsets.s
+  SHIPPED scripts/genksyms/lex.lex.c
+  SHIPPED scripts/genksyms/keywords.hash.c
+  SHIPPED scripts/genksyms/parse.tab.h
+  HOSTCC  scripts/genksyms/parse.tab.o
+  MKELF   scripts/mod/elfconfig.h
+  CHK     scripts/mod/devicetable-offsets.h
+  UPD     scripts/mod/devicetable-offsets.h
+  HOSTCC  scripts/mod/sumversion.o
+  CHK     include/generated/asm-offsets.h
+  UPD     include/generated/asm-offsets.h
+  CALL    scripts/checksyscalls.sh
+  HOSTCC  scripts/dtc/fstree.o
+  HOSTCC  scripts/dtc/data.o
+  HOSTCC  scripts/genksyms/lex.lex.o
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/dtc/livetree.o
+  HOSTCC  scripts/dtc/treesource.o
+  HOSTLD  scripts/genksyms/genksyms
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/dtc/srcpos.o
+  HOSTCC  scripts/dtc/checks.o
+  HOSTCC  scripts/selinux/genheaders/genheaders
+  HOSTCC  scripts/selinux/mdp/mdp
+  HOSTCC  scripts/kallsyms
+  HOSTCC  scripts/dtc/util.o
+  LDS     arch/arm64/kernel/vdso/vdso.lds
+  VDSOA   arch/arm64/kernel/vdso/gettimeofday.o
+  VDSOA   arch/arm64/kernel/vdso/note.o
+  VDSOA   arch/arm64/kernel/vdso/sigreturn.o
+  SHIPPED scripts/dtc/dtc-lexer.lex.c
+  SHIPPED scripts/dtc/dtc-parser.tab.h
+  HOSTCC  scripts/pnmtologo
+  SHIPPED scripts/dtc/dtc-parser.tab.c
+  HOSTCC  scripts/dtc/dtc-lexer.lex.o
+  HOSTLD  scripts/mod/modpost
+  VDSOL   arch/arm64/kernel/vdso/vdso.so.dbg
+  HOSTCC  scripts/dtc/dtc-parser.tab.o
+  VDSOSYM include/generated/vdso-offsets.h
+  HOSTCC  scripts/sortextable
+  HOSTCC  scripts/asn1_compiler
+  HOSTCC  scripts/sign-file
+  HOSTCC  scripts/extract-cert
+  HOSTLD  scripts/dtc/dtc
+scripts/extract-cert.c: In function ‘display_openssl_errors’:
+scripts/extract-cert.c:46:9: warning: ‘ERR_get_error_line’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   46 |         while ((e = ERR_get_error_line(&file, &line))) {
+      |         ^~~~~
+In file included from scripts/extract-cert.c:23:
+/usr/include/openssl/err.h:411:15: note: declared here
+  411 | unsigned long ERR_get_error_line(const char **file, int *line);
+      |               ^~~~~~~~~~~~~~~~~~
+scripts/extract-cert.c: In function ‘drain_openssl_errors’:
+scripts/extract-cert.c:59:9: warning: ‘ERR_get_error_line’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   59 |         while (ERR_get_error_line(&file, &line)) {}
+      |         ^~~~~
+In file included from scripts/extract-cert.c:23:
+/usr/include/openssl/err.h:411:15: note: declared here
+  411 | unsigned long ERR_get_error_line(const char **file, int *line);
+      |               ^~~~~~~~~~~~~~~~~~
+scripts/extract-cert.c: In function ‘main’:
+scripts/extract-cert.c:124:17: warning: ‘ENGINE_load_builtin_engines’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  124 |                 ENGINE_load_builtin_engines();
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from scripts/extract-cert.c:24:
+/usr/include/openssl/engine.h:358:28: note: declared here
+  358 | OSSL_DEPRECATEDIN_3_0 void ENGINE_load_builtin_engines(void);
+      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+scripts/extract-cert.c:126:17: warning: ‘ENGINE_by_id’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  126 |                 e = ENGINE_by_id("pkcs11");
+      |                 ^
+In file included from scripts/extract-cert.c:24:
+/usr/include/openssl/engine.h:336:31: note: declared here
+  336 | OSSL_DEPRECATEDIN_3_0 ENGINE *ENGINE_by_id(const char *id);
+      |                               ^~~~~~~~~~~~
+scripts/extract-cert.c:128:17: warning: ‘ENGINE_init’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  128 |                 if (ENGINE_init(e))
+      |                 ^~
+In file included from scripts/extract-cert.c:24:
+/usr/include/openssl/engine.h:620:27: note: declared here
+  620 | OSSL_DEPRECATEDIN_3_0 int ENGINE_init(ENGINE *e);
+      |                           ^~~~~~~~~~~
+scripts/extract-cert.c:133:25: warning: ‘ENGINE_ctrl_cmd_string’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  133 |                         ERR(!ENGINE_ctrl_cmd_string(e, "PIN", key_pass, 0), "Set PKCS#11 PIN");
+      |                         ^~~
+In file included from scripts/extract-cert.c:24:
+/usr/include/openssl/engine.h:479:5: note: declared here
+  479 | int ENGINE_ctrl_cmd_string(ENGINE *e, const char *cmd_name, const char *arg,
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+scripts/extract-cert.c:134:17: warning: ‘ENGINE_ctrl_cmd’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  134 |                 ENGINE_ctrl_cmd(e, "LOAD_CERT_CTRL", 0, &parms, NULL, 1);
+      |                 ^~~~~~~~~~~~~~~
+In file included from scripts/extract-cert.c:24:
+/usr/include/openssl/engine.h:450:27: note: declared here
+  450 | OSSL_DEPRECATEDIN_3_0 int ENGINE_ctrl_cmd(ENGINE *e, const char *cmd_name,
+      |                           ^~~~~~~~~~~~~~~
+scripts/sign-file.c: In function ‘display_openssl_errors’:
+scripts/sign-file.c:83:9: warning: ‘ERR_get_error_line’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   83 |         while ((e = ERR_get_error_line(&file, &line))) {
+      |         ^~~~~
+In file included from scripts/sign-file.c:27:
+/usr/include/openssl/err.h:411:15: note: declared here
+  411 | unsigned long ERR_get_error_line(const char **file, int *line);
+      |               ^~~~~~~~~~~~~~~~~~
+scripts/sign-file.c: In function ‘drain_openssl_errors’:
+scripts/sign-file.c:96:9: warning: ‘ERR_get_error_line’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+   96 |         while (ERR_get_error_line(&file, &line)) {}
+      |         ^~~~~
+In file included from scripts/sign-file.c:27:
+/usr/include/openssl/err.h:411:15: note: declared here
+  411 | unsigned long ERR_get_error_line(const char **file, int *line);
+      |               ^~~~~~~~~~~~~~~~~~
+scripts/sign-file.c: In function ‘main’:
+scripts/sign-file.c:207:17: warning: ‘ENGINE_load_builtin_engines’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  207 |                 ENGINE_load_builtin_engines();
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from scripts/sign-file.c:28:
+/usr/include/openssl/engine.h:358:28: note: declared here
+  358 | OSSL_DEPRECATEDIN_3_0 void ENGINE_load_builtin_engines(void);
+      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+scripts/sign-file.c:209:17: warning: ‘ENGINE_by_id’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  209 |                 e = ENGINE_by_id("pkcs11");
+      |                 ^
+In file included from scripts/sign-file.c:28:
+/usr/include/openssl/engine.h:336:31: note: declared here
+  336 | OSSL_DEPRECATEDIN_3_0 ENGINE *ENGINE_by_id(const char *id);
+      |                               ^~~~~~~~~~~~
+scripts/sign-file.c:211:17: warning: ‘ENGINE_init’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  211 |                 if (ENGINE_init(e))
+      |                 ^~
+In file included from scripts/sign-file.c:28:
+/usr/include/openssl/engine.h:620:27: note: declared here
+  620 | OSSL_DEPRECATEDIN_3_0 int ENGINE_init(ENGINE *e);
+      |                           ^~~~~~~~~~~
+scripts/sign-file.c:216:25: warning: ‘ENGINE_ctrl_cmd_string’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  216 |                         ERR(!ENGINE_ctrl_cmd_string(e, "PIN", key_pass, 0), "Set PKCS#11 PIN");
+      |                         ^~~
+In file included from scripts/sign-file.c:28:
+/usr/include/openssl/engine.h:479:5: note: declared here
+  479 | int ENGINE_ctrl_cmd_string(ENGINE *e, const char *cmd_name, const char *arg,
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+scripts/sign-file.c:217:17: warning: ‘ENGINE_load_private_key’ is deprecated: Since OpenSSL 3.0 [-Wdeprecated-declarations]
+  217 |                 private_key = ENGINE_load_private_key(e, private_key_name, NULL,
+      |                 ^~~~~~~~~~~
+In file included from scripts/sign-file.c:28:
+/usr/include/openssl/engine.h:638:11: note: declared here
+  638 | EVP_PKEY *ENGINE_load_private_key(ENGINE *e, const char *key_id,
+      |           ^~~~~~~~~~~~~~~~~~~~~~~
+  CC      init/main.o
+  CHK     include/generated/compile.h
+  CC      init/do_mounts.o
+  HOSTCC  usr/gen_init_cpio
+  UPD     include/generated/compile.h
+  CC      arch/arm64/kernel/debug-monitors.o
+  GEN     usr/initramfs_data.cpio.gz
+  AS      usr/initramfs_data.o
+  LD      usr/built-in.o
+  CC      arch/arm64/mm/dma-mapping.o
+  AS      arch/arm64/kernel/entry.o
+  CC      arch/arm64/kernel/irq.o
+  CC      arch/arm64/kernel/fpsimd.o
+  LD      arch/arm64/net/built-in.o
+  CC      arch/arm64/mm/extable.o
+  CC      init/do_mounts_rd.o
+  CC      arch/arm64/mm/fault.o
+  AS      arch/arm64/kernel/entry-fpsimd.o
+  CC      arch/arm64/kernel/process.o
+  CC      init/do_mounts_initrd.o
+  CC      arch/arm64/mm/init.o
+  CC      arch/arm64/crypto/sha1-ce-glue.o
+  CC      init/do_mounts_md.o
+  AS      arch/arm64/crypto/sha1-ce-core.o
+  CC      arch/arm64/crypto/sha2-ce-glue.o
+  AS      arch/arm64/mm/cache.o
+  CC      arch/arm64/kernel/ptrace.o
+  CC      arch/arm64/mm/copypage.o
+  CC      init/do_mounts_dm.o
+  AS      arch/arm64/crypto/sha2-ce-core.o
+  CC      arch/arm64/crypto/ghash-ce-glue.o
+  CC      arch/arm64/mm/flush.o
+  CC      init/noinitramfs.o
+  AS      arch/arm64/crypto/ghash-ce-core.o
+  CC      arch/arm64/crypto/poly-hash-ce-glue.o
+  CC      arch/arm64/mm/ioremap.o
+  CC      init/initramfs.o
+  CC      arch/arm64/kernel/setup.o
+  AS      arch/arm64/crypto/poly-hash-ce-core.o
+  CC      arch/arm64/crypto/aes-ce-cipher.o
+  CC      arch/arm64/mm/mmap.o
+  CC      init/calibrate.o
+  CC      init/init_task.o
+  CC      arch/arm64/crypto/aes-ce-ccm-glue.o
+  CC      arch/arm64/kernel/signal.o
+  CC      arch/arm64/mm/pgd.o
+  CC      arch/arm64/mm/mmu.o
+  AS      arch/arm64/crypto/aes-ce-ccm-core.o
+  CC      arch/arm64/crypto/aes-glue-ce.o
+  CC      init/version.o
+  CC      arch/arm64/kernel/sys.o
+  AS      arch/arm64/crypto/aes-ce.o
+  LD      init/mounts.o
+  LD      init/built-in.o
+  CC      arch/arm64/kernel/stacktrace.o
+  CC      kernel/fork.o
+  CC      arch/arm64/crypto/aes-glue-neon.o
+  CC      arch/arm64/mm/context.o
+  AS      arch/arm64/crypto/aes-neon.o
+  CC      arch/arm64/kernel/time.o
+  CC      arch/arm64/crypto/crc32-arm64.o
+  AS      arch/arm64/mm/proc.o
+  CC      arch/arm64/mm/pageattr.o
+  LD      arch/arm64/crypto/sha1-ce.o
+  LD      arch/arm64/crypto/sha2-ce.o
+  LD      arch/arm64/crypto/ghash-ce.o
+  LD      arch/arm64/crypto/poly-hash-ce.o
+  LD      arch/arm64/crypto/aes-ce-ccm.o
+  LD      arch/arm64/crypto/aes-ce-blk.o
+  LD      arch/arm64/crypto/aes-neon-blk.o
+  LD      arch/arm64/crypto/built-in.o
+  CC      arch/arm64/kernel/traps.o
+  CC      certs/system_keyring.o
+  LD      arch/arm64/mm/built-in.o
+  CC      kernel/exec_domain.o
+  CC      arch/arm64/kernel/io.o
+  EXTRACT_CERTS   ./certs/"verity.x509.pem"
+Generating X.509 key generation config
+  CC      kernel/panic.o
+###
+  CC      arch/arm64/kernel/vdso.o
+### Now generating an X.509 key pair to be used for signing modules.
+###
+### If this takes a long time, you might wish to run rngd in the
+### background to keep the supply of entropy topped up.  It
+### needs to be run as root, and uses a hardware random
+### number generator if one is available.
+###
+....+.........+....+..+...+....+..+.+..+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*...........+.+........+.+...........+.......+...+..+............+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.+.+.........+.....+.+.....+...+.......+.....+.........+....+...........+.......+.........+...............+........+......+.+........+......+.+..  CC      kernel/cpu.o
+....+.........+......+..+..........+..+  AS      arch/arm64/kernel/hyp-stub.o
+.+........+....+...+..+...+...........  CC      arch/arm64/kernel/psci.o
+..+.........+......+.........+..+...+.+.....+...............+....+...+..+...+.............+........................+......+..+.............+...........+...+.+.....+......+...+.+....  CC      arch/arm64/kernel/cpu_ops.o
+.............+....+...+...........+............+.............+..+.......+...+.....  CC      mm/filemap.o
+....+...+...........+................+.....+.............+...+.....+.........+...+.......+........+.......+.........+..+.........+..........  CC      arch/arm64/kernel/insn.o
++.....+....+......+.....+..........+.....+.+............+............+.....+...+.+..+.......+......+...........+.+..+...........................+......+...+.........................+......+........+.+..+...+....+....................+..........  CC      kernel/exit.o
+........+..........+.....+....+..............+......+...................+.........+...+...+.....+.......+..+.+......+.....+...+...+  CC      arch/arm64/kernel/return_address.o
+.........+...+.......+.........+..+...+............+....+.........+..+...................+...+..+................+.....+.......+...........+....+.................+.+..................+......+...+......+.....+.....................+......+.......+.....+......+.+.........+..+..........+..  CC      arch/arm64/kernel/cpuinfo.o
+.+......+.....+...+...+...+.........+.+.........+...+...+......+........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++  CC      mm/mempool.o
+++++++++
+...........+.+......+...+.....+.........+...+...+....+.....+......+.+.........+.....+.........+.......+...+......+...............+...........+.+..+.......+.....+.+..+.......+...+.....+.......+...+..+.+...+..+.........+....+..+....+...+.....+.+.........+...+........+.+......+..............+.+..+.+......+........+.......+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*...+......+......+..........+.....+.+..+..........+........+...+..........+...............+..+...+....+...+...+...........+.+..+............+.+.....+..........+.....+....+.........+.....+.........+...............+.+..+.......+...+..+......................+..................+..+.+.....+.............+............+..+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.....+......+....+...+...+......+..............+....+...+........+.+.....+......+...........  CC      arch/arm64/kernel/cpu_errata.o
+...........+..+..................+............+...+.......+......+...+..............+..........+..+.............+...+..+............+++++++++++++++++++++++++++++++++  CC      arch/arm64/kernel/cpufeature.o
+++++++++++++++++++++++++++++++++
+-----
+  CC      kernel/softirq.o
+  CC      mm/oom_kill.o
+###
+### Key pair generated.
+###
+  EXTRACT_CERTS   certs/signing_key.pem
+  AS      certs/system_certificates.o
+  LD      certs/built-in.o
+  CC      fs/open.o
+  CC      arch/arm64/kernel/alternative.o
+  CC      arch/arm64/kernel/cacheinfo.o
+  CC      mm/maccess.o
+  CC      kernel/resource.o
+  CC      arch/arm64/kernel/smp.o
+  CC      fs/read_write.o
+  CC      mm/page_alloc.o
+  CC      kernel/sysctl.o
+  CC      arch/arm64/kernel/smp_spin_table.o
+  CC      fs/file_table.o
+  CC      arch/arm64/kernel/topology.o
+  AS      arch/arm64/kernel/smccc-call.o
+  CC      arch/arm64/kernel/sys32.o
+  CC      fs/super.o
+  CC      kernel/sysctl_binary.o
+  AS      arch/arm64/kernel/kuser32.o
+  CC      arch/arm64/kernel/signal32.o
+  CC      mm/page-writeback.o
+  CC      kernel/capability.o
+  CC      fs/char_dev.o
+  CC      kernel/ptrace.o
+  CC      arch/arm64/kernel/sys_compat.o
+  AS      arch/arm64/kernel/entry32.o
+  CC      fs/stat.o
+  CC      arch/arm64/kernel/arm64ksyms.o
+  CC      mm/readahead.o
+  CC      arch/arm64/kernel/module.o
+  CC      kernel/user.o
+  CC      fs/exec.o
+  CC      arch/arm64/kernel/module-plts.o
+  CC      kernel/signal.o
+  CC      mm/swap.o
+  CC      arch/arm64/kernel/perf_regs.o
+  CC      arch/arm64/kernel/perf_callchain.o
+  CC      arch/arm64/kernel/perf_debug.o
+  CC      fs/pipe.o
+  CC      arch/arm64/kernel/perf_trace_counters.o
+  CC      mm/truncate.o
+  CC      arch/arm64/kernel/perf_trace_user.o
+  CC      fs/namei.o
+  CC      mm/vmscan.o
+  CC      kernel/sys.o
+  CC      arch/arm64/kernel/hw_breakpoint.o
+  AS      arch/arm64/kernel/sleep.o
+  CC      arch/arm64/kernel/suspend.o
+  CC      arch/arm64/kernel/cpuidle.o
+  CC      arch/arm64/kernel/pci.o
+  CC      arch/arm64/kernel/armv8_deprecated.o
+  CC      kernel/kmod.o
+  CC      fs/fcntl.o
+  CC      mm/shmem.o
+  CC      arch/arm64/kernel/acpi.o
+  CC      kernel/workqueue.o
+  CC      fs/ioctl.o
+  CC      arch/arm64/kernel/kaslr.o
+  LD      arch/arm64/kernel/probes/built-in.o
+  OBJCOPY arch/arm64/kernel/vdso/vdso.so
+  AS      arch/arm64/kernel/vdso/vdso.o
+  LD      arch/arm64/kernel/vdso/built-in.o
+  AS      arch/arm64/kernel/head.o
+  LDS     arch/arm64/kernel/vmlinux.lds
+  LD      arch/arm64/kernel/built-in.o
+  CC      mm/util.o
+  CC      fs/readdir.o
+  CC      mm/mmzone.o
+  CC      kernel/pid.o
+  CC      mm/vmstat.o
+  CC      fs/select.o
+  CC      kernel/task_work.o
+  CC      ipc/compat.o
+  CC      kernel/extable.o
+  CC      mm/backing-dev.o
+  CC      kernel/params.o
+  CC      fs/dcache.o
+  CC      kernel/kthread.o
+  CC      mm/mm_init.o
+  CC      ipc/util.o
+  CC      mm/mmu_context.o
+  CC      kernel/sys_ni.o
+  CC      kernel/nsproxy.o
+  CC      mm/percpu.o
+  CC      ipc/msgutil.o
+  CC      fs/inode.o
+  CC      kernel/notifier.o
+  CC      ipc/msg.o
+  CC      kernel/ksysfs.o
+  CC      ipc/sem.o
+  CC      mm/slab_common.o
+  CC      kernel/cred.o
+  CC      fs/attr.o
+  CC      ipc/shm.o
+  CC      fs/bad_inode.o
+  CC      kernel/reboot.o
+  CC      fs/file.o
+  CC      ipc/syscall.o
+  CC      ipc/ipc_sysctl.o
+  CC      kernel/async.o
+  CC      mm/compaction.o
+  CC      ipc/mqueue.o
+  CC      kernel/range.o
+  CC      fs/filesystems.o
+  CC      kernel/smpboot.o
+  CC      ipc/compat_mq.o
+  CC      fs/namespace.o
+  CC      kernel/groups.o
+  CC      ipc/namespace.o
+  CC      mm/vmacache.o
+  CC      ipc/mq_sysctl.o
+  CC      mm/interval_tree.o
+  LD      ipc/built-in.o
+  CC      fs/seq_file.o
+  CC      kernel/bpf/core.o
+  CC      mm/list_lru.o
+  CC      kernel/events/core.o
+  CC      fs/xattr.o
+  CC      mm/workingset.o
+  LD      kernel/bpf/built-in.o
+  CC      kernel/irq/irqdesc.o
+  CC      mm/debug.o
+  CC      fs/libfs.o
+  CC      kernel/irq/handle.o
+  CC      mm/gup.o
+  CC      kernel/irq/manage.o
+  CC      mm/highmem.o
+  CC      fs/fs-writeback.o
+  CC      mm/memory.o
+  CC      kernel/irq/spurious.o
+  CC      kernel/irq/resend.o
+  CC      kernel/irq/chip.o
+  CC      kernel/events/ring_buffer.o
+  CC      kernel/irq/dummychip.o
+  CC      mm/mincore.o
+  CC      fs/pnode.o
+  CC      kernel/events/callchain.o
+  CC      kernel/irq/devres.o
+  CC      mm/mlock.o
+  CC      fs/splice.o
+  CC      kernel/events/hw_breakpoint.o
+  CC      kernel/irq/autoprobe.o
+  CC      mm/mmap.o
+  CC      kernel/irq/irqdomain.o
+  LD      kernel/events/built-in.o
+  LD      kernel/livepatch/built-in.o
+  CC      mm/mprotect.o
+  CC      fs/sync.o
+  CC      security/integrity/iint.o
+  CC      kernel/irq/proc.o
+  CC      security/integrity/integrity_audit.o
+  CC      kernel/irq/cpuhotplug.o
+  CC      fs/utimes.o
+  LD      security/integrity/integrity.o
+  LD      security/integrity/built-in.o
+  CC      security/keys/gc.o
+  CC      mm/mremap.o
+  CC      kernel/irq/pm.o
+  CC      fs/stack.o
+  CC      security/keys/key.o
+  CC      mm/msync.o
+  CC      fs/fs_struct.o
+  CC      kernel/irq/msi.o
+  CC      mm/rmap.o
+  CC      fs/statfs.o
+  CC      security/keys/keyring.o
+  LD      kernel/irq/built-in.o
+  CC      kernel/locking/mutex.o
+  CC      fs/fs_pin.o
+  CC      mm/vmalloc.o
+  CC      security/keys/keyctl.o
+  CC      kernel/locking/semaphore.o
+  CC      fs/nsfs.o
+  CC      fs/buffer.o
+  CC      kernel/locking/rwsem.o
+  CC      security/keys/permission.o
+  CC      kernel/locking/percpu-rwsem.o
+  CC      security/keys/process_keys.o
+  CC      mm/pagewalk.o
+  CC      kernel/locking/spinlock.o
+  CC      mm/pgtable-generic.o
+  CC      kernel/locking/osq_lock.o
+  CC      security/keys/request_key.o
+  CC      kernel/locking/lglock.o
+  CC      mm/process_vm_access.o
+  CC      security/keys/request_key_auth.o
+  CC      fs/block_dev.o
+  CC      mm/showmem.o
+  CC      kernel/locking/rtmutex.o
+  CC      security/keys/user_defined.o
+  CC      mm/vmpressure.o
+  CC      mm/init-mm.o
+  CC      kernel/locking/rwsem-xadd.o
+  CC      security/keys/compat.o
+  CC      mm/nobootmem.o
+  CC      security/keys/proc.o
+  LD      kernel/locking/built-in.o
+  CC      fs/direct-io.o
+  CC      kernel/power/qos.o
+  CC      security/keys/sysctl.o
+  CC      mm/fadvise.o
+  CC      security/keys/encrypted-keys/encrypted.o
+  CC      mm/madvise.o
+  CC      kernel/power/main.o
+  CC      mm/memblock.o
+  CC      security/keys/encrypted-keys/ecryptfs_format.o
+  CC      fs/mpage.o
+  CC      kernel/power/process.o
+  LD      security/keys/encrypted-keys/encrypted-keys.o
+  LD      security/keys/encrypted-keys/built-in.o
+  LD      security/keys/built-in.o
+  CC      security/pfe/pfk.o
+  CC      mm/page_io.o
+  CC      kernel/power/suspend.o
+  CC      security/pfe/pfk_kc.o
+  CC      fs/proc_namespace.o
+  CC      mm/swap_state.o
+  CC      security/pfe/pfk_ice.o
+  CC      fs/configfs/inode.o
+  CC      mm/swapfile.o
+  CC      kernel/power/autosleep.o
+  CC      security/pfe/pfk_ext4.o
+  CC      fs/configfs/file.o
+  CC      kernel/power/wakelock.o
+  CC      security/pfe/pfk_ecryptfs.o
+  CC      fs/configfs/dir.o
+  CC      kernel/power/poweroff.o
+  CC      kernel/power/wakeup_reason.o
+  LD      security/pfe/built-in.o
+  GEN     security/selinux/flask.h security/selinux/av_permissions.h
+  CC      security/selinux/avc.o
+  LD      kernel/power/built-in.o
+  CC      kernel/printk/printk.o
+  CC      fs/configfs/symlink.o
+  CC      mm/swap_ratio.o
+  CC      mm/dmapool.o
+  CC      fs/configfs/mount.o
+  CC      security/selinux/hooks.o
+  CC      fs/configfs/item.o
+  CC      mm/sparse.o
+  LD      fs/configfs/configfs.o
+  LD      fs/configfs/built-in.o
+  CC      fs/debugfs/inode.o
+  LD      kernel/printk/built-in.o
+  CC      kernel/rcu/update.o
+  CC      mm/sparse-vmemmap.o
+  CC      fs/debugfs/file.o
+  CC      mm/slub.o
+  CC      kernel/rcu/sync.o
+  CC      kernel/rcu/srcu.o
+  LD      fs/debugfs/debugfs.o
+  LD      fs/debugfs/built-in.o
+  CC      fs/devpts/inode.o
+  CC      kernel/rcu/tree.o
+  CC      security/selinux/selinuxfs.o
+  LD      fs/devpts/devpts.o
+  LD      fs/devpts/built-in.o
+  CC      fs/ecryptfs/dentry.o
+  CC      fs/ecryptfs/file.o
+  CC      mm/migrate.o
+  CC      security/selinux/netlink.o
+  CC      fs/ecryptfs/inode.o
+  CC      security/selinux/nlmsgtab.o
+  CC      fs/ecryptfs/main.o
+  CC      security/selinux/netif.o
+  LD      kernel/rcu/built-in.o
+  CC      kernel/sched/core.o
+  CC      mm/page_isolation.o
+  CC      mm/zsmalloc.o
+  CC      security/selinux/netnode.o
+  CC      fs/ecryptfs/super.o
+  CC      fs/ecryptfs/mmap.o
+  CC      security/selinux/netport.o
+  CC      fs/ecryptfs/read_write.o
+  CC      mm/early_ioremap.o
+  CC      security/selinux/exports.o
+  CC      fs/ecryptfs/events.o
+  CC      mm/cma.o
+  CC      security/selinux/ss/ebitmap.o
+  CC      fs/ecryptfs/crypto.o
+  CC      mm/cma_debug.o
+  CC      security/selinux/ss/hashtab.o
+  CC      mm/usercopy.o
+  CC      security/selinux/ss/symtab.o
+  CC      fs/ecryptfs/keystore.o
+  CC      security/selinux/ss/sidtab.o
+  LD      mm/built-in.o
+  CC      security/smack/smack_lsm.o
+  CC      security/selinux/ss/avtab.o
+  CC      fs/ecryptfs/kthread.o
+  CC      fs/ecryptfs/debug.o
+  CC      security/selinux/ss/policydb.o
+  CC      fs/ecryptfs/messaging.o
+  CC      security/smack/smack_access.o
+  CC      fs/ecryptfs/miscdev.o
+  CC      security/smack/smackfs.o
+  CC      kernel/sched/loadavg.o
+  LD      fs/ecryptfs/ecryptfs.o
+  LD      fs/ecryptfs/built-in.o
+  LD      fs/exofs/built-in.o
+  CC      fs/ext4/balloc.o
+  CC      security/selinux/ss/services.o
+  CC      kernel/sched/clock.o
+  CC      kernel/sched/cputime.o
+  CC      fs/ext4/bitmap.o
+  LD      security/smack/smack.o
+  LD      security/smack/built-in.o
+  CC      kernel/time/time.o
+  CC      fs/ext4/dir.o
+  CC      kernel/sched/idle_task.o
+  CC      security/selinux/ss/conditional.o
+  CC      kernel/sched/fair.o
+  CC      kernel/time/timer.o
+  CC      fs/ext4/file.o
+  CC      security/selinux/ss/mls.o
+  CC      fs/ext4/fsync.o
+  CC      fs/ext4/ialloc.o
+  CC      security/selinux/ss/status.o
+  CC      kernel/time/hrtimer.o
+  CC      security/selinux/netlabel.o
+  CC      fs/ext4/inode.o
+  LD      security/selinux/selinux.o
+  CC      kernel/time/itimer.o
+  LD      security/selinux/built-in.o
+  CC      security/commoncap.o
+  CC      kernel/time/posix-timers.o
+  CC      security/min_addr.o
+  CC      security/security.o
+  CC      kernel/time/posix-cpu-timers.o
+  CC      kernel/time/timekeeping.o
+  CC      kernel/sched/rt.o
+  CC      fs/ext4/page-io.o
+  CC      security/lsm_audit.o
+  CC      fs/ext4/ioctl.o
+  CC      kernel/time/ntp.o
+  CC      kernel/sched/deadline.o
+  CC      security/device_cgroup.o
+  CC      kernel/time/clocksource.o
+  CC      fs/ext4/namei.o
+  LD      security/built-in.o
+  CC      kernel/sched/stop_task.o
+  CC      crypto/api.o
+  CC      kernel/time/jiffies.o
+  CC      kernel/sched/wait.o
+  CC      kernel/time/timer_list.o
+  CC      crypto/cipher.o
+  CC      kernel/sched/completion.o
+  CC      kernel/time/timeconv.o
+  CC      fs/ext4/super.o
+  CC      crypto/compress.o
+  CC      kernel/sched/idle.o
+  CC      kernel/time/timecounter.o
+  CC      kernel/time/posix-clock.o
+  CC      crypto/memneq.o
+  CC      kernel/sched/sched_avg.o
+  CC      kernel/time/alarmtimer.o
+  CC      crypto/crypto_wq.o
+  CC      kernel/sched/cpupri.o
+  CC      crypto/algapi.o
+  CC      kernel/sched/cpudeadline.o
+  CC      kernel/time/clockevents.o
+  CC      kernel/sched/energy.o
+  CC      kernel/sched/hmp.o
+  CC      kernel/time/tick-common.o
+  CC      crypto/scatterwalk.o
+  CC      kernel/time/tick-broadcast.o
+  CC      crypto/proc.o
+  CC      crypto/aead.o
+  CC      kernel/time/tick-broadcast-hrtimer.o
+  CC      kernel/sched/boost.o
+  CC      kernel/time/sched_clock.o
+  CC      kernel/time/tick-oneshot.o
+  CC      kernel/sched/auto_group.o
+  CC      crypto/ablkcipher.o
+  CC      kernel/time/tick-sched.o
+  CC      fs/ext4/symlink.o
+  CC      kernel/sched/stats.o
+  CC      fs/ext4/hash.o
+  CC      crypto/blkcipher.o
+  CC      kernel/sched/debug.o
+  CC      kernel/time/timekeeping_debug.o
+  CC      fs/ext4/resize.o
+  LD      kernel/time/built-in.o
+  CC      fs/f2fs/dir.o
+  CC      crypto/skcipher.o
+  CC      kernel/sched/tune.o
+  CC      fs/f2fs/file.o
+  CC      fs/ext4/extents.o
+  CC      kernel/sched/cpuacct.o
+  CC      crypto/chainiv.o
+  CC      kernel/sched/core_ctl.o
+  CC      crypto/eseqiv.o
+  CC      crypto/seqiv.o
+  CC      fs/f2fs/inode.o
+  CC      kernel/sched/cpufreq.o
+  CC      crypto/echainiv.o
+  CC      crypto/ahash.o
+  LD      kernel/sched/built-in.o
+  CC      fs/ext4/ext4_jbd2.o
+  CC      kernel/trace/trace_clock.o
+  CC      fs/f2fs/namei.o
+  CC      kernel/trace/ring_buffer.o
+  CC      fs/ext4/migrate.o
+  CC      crypto/shash.o
+  CC      fs/f2fs/hash.o
+  CC      fs/ext4/mballoc.o
+  CC      fs/f2fs/super.o
+  CC      crypto/pcompress.o
+  CC      kernel/trace/trace.o
+  CC      crypto/akcipher.o
+  CC      crypto/algboss.o
+  CC      crypto/testmgr.o
+  CC      fs/ext4/block_validity.o
+  CC      fs/ext4/move_extent.o
+  CC      crypto/cmac.o
+  CC      fs/f2fs/inline.o
+  CC      kernel/trace/trace_output.o
+  CC      crypto/hmac.o
+  CC      fs/ext4/mmp.o
+  CC      crypto/xcbc.o
+  CC      fs/f2fs/checkpoint.o
+  CC      fs/ext4/indirect.o
+  CC      crypto/crypto_null.o
+  CC      kernel/trace/trace_seq.o
+  CC      kernel/trace/trace_stat.o
+  CC      crypto/md4.o
+  CC      fs/ext4/extents_status.o
+  CC      fs/f2fs/gc.o
+  CC      kernel/trace/trace_printk.o
+  CC      crypto/md5.o
+  CC      crypto/sha1_generic.o
+  CC      fs/ext4/xattr.o
+  CC      kernel/trace/trace_sched_switch.o
+  CC      fs/f2fs/data.o
+  CC      kernel/trace/trace_cpu_freq_switch.o
+  CC      crypto/sha256_generic.o
+  CC      fs/ext4/xattr_user.o
+  CC      kernel/trace/trace_nop.o
+  CC      kernel/trace/blktrace.o
+  CC      fs/ext4/xattr_trusted.o
+  CC      crypto/sha512_generic.o
+  CC      fs/ext4/inline.o
+  CC      kernel/trace/trace_events.o
+  CC      crypto/gf128mul.o
+  CC      fs/f2fs/node.o
+  CC      fs/ext4/readpage.o
+  CC      crypto/ecb.o
+  CC      fs/ext4/sysfs.o
+  CC      crypto/cbc.o
+  CC      kernel/trace/trace_export.o
+  CC      fs/ext4/xattr_security.o
+  CC      crypto/heh.o
+  CC      kernel/trace/trace_event_perf.o
+  CC      fs/ext4/crypto_policy.o
+  CC      crypto/cts.o
+  CC      fs/f2fs/segment.o
+  CC      kernel/trace/trace_events_filter.o
+  CC      fs/ext4/crypto.o
+  CC      crypto/xts.o
+  CC      fs/ext4/crypto_key.o
+  CC      crypto/ctr.o
+  CC      fs/ext4/crypto_fname.o
+  CC      kernel/trace/trace_events_trigger.o
+  CC      crypto/gcm.o
+  CC      fs/ext4/ext4_ice.o
+  LD      fs/ext4/ext4.o
+  LD      fs/ext4/built-in.o
+  CC      kernel/trace/power-traces.o
+  CC      fs/f2fs/recovery.o
+  CC      crypto/cryptd.o
+  CC      block/bio.o
+  CC      fs/f2fs/shrinker.o
+  CC      crypto/des_generic.o
+  CC      fs/f2fs/extent_cache.o
+  CC      block/elevator.o
+  CC      crypto/twofish_generic.o
+  CC      kernel/trace/rpm-traces.o
+  CC      fs/f2fs/sysfs.o
+  CC      crypto/twofish_common.o
+  CC      block/blk-core.o
+  CC      kernel/trace/ipc_logging.o
+  CC      fs/f2fs/debug.o
+  CC      crypto/aes_generic.o
+  CC      kernel/trace/ipc_logging_debug.o
+  CC      fs/f2fs/xattr.o
+  LD      kernel/trace/built-in.o
+  CC      kernel/freezer.o
+  CC      crypto/arc4.o
+  CC      fs/f2fs/acl.o
+  CC      crypto/deflate.o
+  CC      kernel/profile.o
+  LD      fs/f2fs/f2fs.o
+  LD      fs/f2fs/built-in.o
+  CC      fs/fat/cache.o
+  CC      crypto/crc32c_generic.o
+  CC      fs/fat/dir.o
+  CC      block/blk-tag.o
+  CC      crypto/crc32.o
+  CC      kernel/stacktrace.o
+  CC      crypto/authenc.o
+  CC      kernel/futex.o
+  CC      block/blk-sysfs.o
+  CC      fs/fat/fatent.o
+  CC      block/blk-flush.o
+  CC      crypto/authencesn.o
+  CC      kernel/futex_compat.o
+  CC      crypto/lzo.o
+  CC      block/blk-settings.o
+  CC      fs/fat/file.o
+  CC      kernel/smp.o
+  CC      crypto/rng.o
+  CC      block/blk-ioc.o
+  CC      kernel/uid16.o
+  CC      fs/fat/inode.o
+  CC      crypto/ansi_cprng.o
+  CC      kernel/module.o
+  CC      block/blk-map.o
+  CC      crypto/drbg.o
+  CC      crypto/jitterentropy.o
+  CC      fs/fat/misc.o
+  CC      block/blk-exec.o
+  CC      crypto/jitterentropy-kcapi.o
+  CC      crypto/ghash-generic.o
+  CC      fs/fat/nfs.o
+  CC      block/blk-merge.o
+  CC      crypto/asymmetric_keys/asymmetric_type.o
+  CC      fs/fat/namei_vfat.o
+  CC      kernel/module_signing.o
+  CC      crypto/asymmetric_keys/signature.o
+  CC      kernel/kallsyms.o
+  CC      fs/fat/namei_msdos.o
+  CC      block/blk-softirq.o
+  CC      crypto/asymmetric_keys/public_key.o
+  LD      fs/fat/fat.o
+  CC      kernel/compat.o
+  LD      fs/fat/vfat.o
+  LD      fs/fat/msdos.o
+  LD      fs/fat/built-in.o
+  CC      fs/fuse/dev.o
+  CC      block/blk-timeout.o
+  CC      crypto/asymmetric_keys/rsa.o
+  CC      block/blk-iopoll.o
+  ASN.1   crypto/asymmetric_keys/x509-asn1.c
+  ASN.1   crypto/asymmetric_keys/x509_akid-asn1.c
+  ASN.1   crypto/asymmetric_keys/x509_rsakey-asn1.c
+  CC      crypto/asymmetric_keys/x509_public_key.o
+  CC      block/blk-lib.o
+  CC      fs/fuse/dir.o
+  ASN.1   crypto/asymmetric_keys/pkcs7-asn1.c
+  CC      crypto/asymmetric_keys/pkcs7_trust.o
+  CC      kernel/cgroup.o
+  CC      crypto/asymmetric_keys/pkcs7_verify.o
+  CC      block/blk-mq.o
+  CC      fs/fuse/file.o
+  LD      crypto/asymmetric_keys/asymmetric_keys.o
+  CC      crypto/asymmetric_keys/x509-asn1.o
+  CC      crypto/asymmetric_keys/x509_akid-asn1.o
+  CC      crypto/asymmetric_keys/x509_rsakey-asn1.o
+  CC      crypto/asymmetric_keys/x509_cert_parser.o
+  CC      crypto/asymmetric_keys/pkcs7-asn1.o
+  CC      crypto/asymmetric_keys/pkcs7_parser.o
+  CC      block/blk-mq-tag.o
+  LD      crypto/asymmetric_keys/x509_key_parser.o
+  CC      fs/fuse/inode.o
+  LD      crypto/asymmetric_keys/pkcs7_message.o
+  LD      crypto/asymmetric_keys/built-in.o
+  CC      crypto/hash_info.o
+  CC      crypto/ablk_helper.o
+  CC      kernel/cgroup_freezer.o
+  CC      block/blk-mq-sysfs.o
+  CC      kernel/cgf_notify.o
+  LD      crypto/crypto.o
+  LD      crypto/crypto_algapi.o
+  LD      crypto/crypto_blkcipher.o
+  LD      crypto/crypto_hash.o
+  LD      crypto/cryptomgr.o
+  LD      crypto/jitterentropy_rng.o
+  LD      crypto/built-in.o
+  CC      fs/fuse/control.o
+  CC      fs/jbd2/transaction.o
+  CC      kernel/cpuset.o
+  CC      block/blk-mq-cpu.o
+  CC      fs/fuse/passthrough.o
+  CC      block/blk-mq-cpumap.o
+  LD      fs/fuse/fuse.o
+  LD      fs/fuse/built-in.o
+  CC      drivers/acpi/tables.o
+  CC      block/ioctl.o
+  CC      drivers/acpi/osl.o
+  CC      fs/jbd2/commit.o
+  CC      kernel/utsname.o
+  CC      kernel/user_namespace.o
+  CC      block/genhd.o
+  CC      fs/jbd2/recovery.o
+  CC      drivers/acpi/utils.o
+  CC      kernel/pid_namespace.o
+  CC      fs/jbd2/checkpoint.o
+  CC      block/scsi_ioctl.o
+  GZIP    kernel/config_data.gz
+  CC      kernel/stop_machine.o
+  CC      drivers/acpi/reboot.o
+  CC      fs/jbd2/revoke.o
+  CC      drivers/acpi/nvs.o
+  CC      kernel/audit.o
+  CC      drivers/acpi/wakeup.o
+  CC      fs/jbd2/journal.o
+  CC      block/partition-generic.o
+  CC      drivers/acpi/device_sysfs.o
+  CC      block/ioprio.o
+  CC      drivers/acpi/device_pm.o
+  CC      kernel/auditfilter.o
+  CC      block/partitions/check.o
+  CC      drivers/acpi/bus.o
+  CC      block/partitions/msdos.o
+  LD      fs/jbd2/jbd2.o
+  LD      fs/jbd2/built-in.o
+  CC      fs/kernfs/mount.o
+  CC      kernel/seccomp.o
+  CC      fs/kernfs/inode.o
+  CC      block/partitions/efi.o
+  CC      drivers/acpi/glue.o
+  CC      fs/kernfs/dir.o
+  LD      block/partitions/built-in.o
+  CC      kernel/utsname_sysctl.o
+  CC      block/bounce.o
+  CC      kernel/taskstats.o
+  CC      drivers/acpi/scan.o
+  CC      fs/kernfs/file.o
+  CC      block/bsg.o
+  CC      kernel/tsacct.o
+  CC      kernel/tracepoint.o
+  CC      fs/kernfs/symlink.o
+  CC      drivers/acpi/resource.o
+  CC      kernel/elfcore.o
+  CC      block/noop-iosched.o
+  LD      fs/kernfs/built-in.o
+  CC      fs/nls/nls_base.o
+  CC      kernel/irq_work.o
+  CC      block/deadline-iosched.o
+  CC      fs/nls/nls_cp437.o
+  CC      drivers/acpi/acpi_processor.o
+  CC      kernel/cpu_pm.o
+  CC      fs/nls/nls_iso8859-1.o
+  CC      block/cfq-iosched.o
+  CC      fs/nls/nls_utf8.o
+  CC      kernel/memremap.o
+  CC      drivers/acpi/processor_core.o
+  LD      fs/nls/built-in.o
+  CC      fs/notify/fsnotify.o
+  CHK     kernel/config_data.h
+  UPD     kernel/config_data.h
+  CC      kernel/configs.o
+  CC      drivers/acpi/ec.o
+  CC      fs/notify/notification.o
+  CC      block/compat_ioctl.o
+  LD      kernel/built-in.o
+  CC      fs/overlayfs/super.o
+  CC      fs/notify/group.o
+  LD      block/built-in.o
+  CC      drivers/acpi/pci_root.o
+  CC      fs/proc/task_mmu.o
+  CC      fs/notify/inode_mark.o
+  CC      fs/overlayfs/inode.o
+  CC      fs/notify/mark.o
+  CC      fs/overlayfs/dir.o
+  CC      fs/proc/inode.o
+  CC      drivers/acpi/pci_link.o
+  CC      fs/notify/vfsmount_mark.o
+  CC      fs/overlayfs/readdir.o
+  CC      fs/proc/root.o
+  CC      fs/notify/fdinfo.o
+  CC      drivers/acpi/pci_irq.o
+  CC      fs/notify/dnotify/dnotify.o
+  CC      fs/proc/base.o
+  CC      fs/overlayfs/copy_up.o
+  LD      fs/notify/dnotify/built-in.o
+  CC      drivers/acpi/acpi_lpss.o
+  LD      fs/notify/fanotify/built-in.o
+  CC      fs/notify/inotify/inotify_fsnotify.o
+  LD      fs/overlayfs/overlay.o
+  LD      fs/overlayfs/built-in.o
+  CC      drivers/amba/bus.o
+  CC      fs/notify/inotify/inotify_user.o
+  CC      drivers/acpi/acpi_apd.o
+  CC      drivers/acpi/acpi_platform.o
+  LD      fs/notify/inotify/built-in.o
+  LD      fs/notify/built-in.o
+  CC      sound/sound_core.o
+  LD      drivers/amba/built-in.o
+  LD      firmware/built-in.o
+  CC      fs/proc/generic.o
+  LD      sound/arm/built-in.o
+  CC      fs/pstore/inode.o
+  CC      drivers/acpi/acpi_pnp.o
+  LD      sound/atmel/built-in.o
+  CC      sound/core/sound.o
+  CC      fs/pstore/platform.o
+  CC      fs/proc/array.o
+  CC      drivers/acpi/int340x_thermal.o
+  CC      sound/core/init.o
+  CC      fs/pstore/pmsg.o
+  CC      fs/proc/fd.o
+  CC      drivers/acpi/power.o
+  CC      fs/pstore/ram.o
+  CC      fs/proc/proc_tty.o
+  CC      sound/core/memory.o
+  CC      drivers/acpi/event.o
+  CC      fs/pstore/ram_core.o
+  CC      fs/proc/cmdline.o
+  CC      sound/core/control.o
+  CC      fs/proc/consoles.o
+  LD      fs/pstore/pstore.o
+  LD      fs/pstore/ramoops.o
+  LD      fs/pstore/built-in.o
+  LD      sound/drivers/mpu401/built-in.o
+  LD      sound/drivers/opl3/built-in.o
+  LD      sound/drivers/opl4/built-in.o
+  LD      sound/drivers/pcsp/built-in.o
+  LD      sound/drivers/vx/built-in.o
+  LD      sound/drivers/built-in.o
+  CC      fs/proc/cpuinfo.o
+  CC      drivers/acpi/sysfs.o
+  CC      sound/core/misc.o
+  CC      fs/proc/devices.o
+  CC      drivers/acpi/property.o
+  CC      fs/proc/interrupts.o
+  CC      drivers/android/binder.o
+  CC      fs/proc/loadavg.o
+  CC      fs/proc/meminfo.o
+  CC      sound/core/device.o
+  CC      drivers/acpi/debugfs.o
+  CC      fs/proc/stat.o
+  CC      sound/core/info.o
+  CC      fs/proc/uptime.o
+  CC      drivers/acpi/acpi_lpat.o
+  CC      fs/proc/version.o
+  CC      fs/proc/softirqs.o
+  CC      drivers/acpi/gsi.o
+  CC      sound/core/ctljack.o
+  CC      fs/proc/namespaces.o
+  CC      sound/core/jack.o
+  CC      drivers/acpi/acpica/dsargs.o
+  CC      fs/proc/self.o
+  CC      drivers/acpi/acpica/dscontrol.o
+  CC      sound/core/hwdep.o
+  CC      fs/proc/thread_self.o
+  CC      drivers/acpi/acpica/dsdebug.o
+  CC      fs/proc/uid.o
+  CC      drivers/android/binder_alloc.o
+  CC      drivers/acpi/acpica/dsfield.o
+  CC      fs/proc/proc_sysctl.o
+  CC      sound/core/timer.o
+  CC      drivers/acpi/acpica/dsinit.o
+  CC      drivers/acpi/acpica/dsmethod.o
+  LD      drivers/android/built-in.o
+  CC      drivers/acpi/button.o
+  CC      drivers/acpi/acpica/dsmthdat.o
+  CC      drivers/acpi/acpica/dsobject.o
+  CC      fs/proc/proc_net.o
+  CC      fs/quota/dquot.o
+  CC      sound/core/pcm.o
+  CC      drivers/acpi/acpica/dsopcode.o
+  CC      drivers/acpi/acpica/dsutils.o
+  CC      fs/proc/kmsg.o
+  CC      fs/proc/page.o
+  CC      drivers/acpi/acpica/dswexec.o
+  CC      sound/core/pcm_native.o
+  CC      drivers/acpi/acpica/dswload.o
+  LD      fs/proc/proc.o
+  LD      fs/proc/built-in.o
+  CC      net/socket.o
+  CC      drivers/acpi/acpica/dswload2.o
+  CC      fs/quota/quota_v2.o
+  CC      drivers/acpi/acpica/dswscope.o
+  CC      fs/quota/quota_tree.o
+  CC      drivers/acpi/acpica/dswstate.o
+  CC      drivers/acpi/acpica/evevent.o
+  CC      fs/quota/quota.o
+  CC      drivers/acpi/acpica/evgpe.o
+  CC      drivers/acpi/acpica/evgpeblk.o
+  CC      drivers/acpi/acpica/evgpeinit.o
+  CC      fs/quota/kqid.o
+  CC      drivers/acpi/acpica/evgpeutil.o
+  CC      fs/quota/netlink.o
+  CC      drivers/acpi/acpica/evglock.o
+  CC      sound/core/pcm_lib.o
+  CC      net/802/p8022.o
+  CC      drivers/acpi/acpica/evhandler.o
+  CC      drivers/acpi/acpica/evmisc.o
+  LD      fs/quota/built-in.o
+  CC      fs/ramfs/inode.o
+  CC      drivers/acpi/acpica/evregion.o
+  CC      net/802/psnap.o
+  CC      drivers/acpi/acpica/evrgnini.o
+  CC      fs/ramfs/file-mmu.o
+  LD      fs/ramfs/ramfs.o
+  LD      fs/ramfs/built-in.o
+  CC      fs/sdcardfs/dentry.o
+  CC      sound/core/pcm_misc.o
+  CC      drivers/acpi/acpica/evsci.o
+  CC      drivers/acpi/acpica/evxface.o
+  CC      net/802/stp.o
+  CC      fs/sdcardfs/file.o
+  CC      sound/core/pcm_memory.o
+  CC      drivers/acpi/acpica/evxfevnt.o
+  CC      fs/sdcardfs/inode.o
+  CC      drivers/acpi/acpica/evxfgpe.o
+  LD      net/802/built-in.o
+  CC      net/bluetooth/af_bluetooth.o
+  CC      drivers/acpi/acpica/evxfregn.o
+  CC      sound/core/memalloc.o
+  CC      fs/sdcardfs/main.o
+  CC      drivers/acpi/acpica/exconfig.o
+  CC      sound/core/pcm_timer.o
+  CC      drivers/acpi/acpica/exconvrt.o
+  CC      fs/sdcardfs/super.o
+  CC      net/bluetooth/hci_core.o
+  CC      sound/core/rawmidi.o
+  CC      drivers/acpi/acpica/excreate.o
+  CC      fs/sdcardfs/lookup.o
+  CC      drivers/acpi/acpica/exdebug.o
+  CC      fs/sdcardfs/mmap.o
+  CC      drivers/acpi/acpica/exdump.o
+  CC      drivers/acpi/acpica/exfield.o
+  CC      fs/sdcardfs/packagelist.o
+  CC      drivers/acpi/acpica/exfldio.o
+  CC      sound/core/compress_offload.o
+  CC      drivers/acpi/acpica/exmutex.o
+  CC      drivers/acpi/acpica/exnames.o
+  LD      sound/core/snd.o
+  CC      drivers/acpi/acpica/exoparg1.o
+  LD      sound/core/snd-hwdep.o
+  LD      sound/core/snd-timer.o
+  LD      sound/core/snd-pcm.o
+  LD      sound/core/snd-rawmidi.o
+  LD      sound/core/snd-compress.o
+  LD      sound/core/built-in.o
+  LD      sound/firewire/built-in.o
+  LD      sound/hda/built-in.o
+  CC      net/bluetooth/hci_conn.o
+  LD      sound/i2c/other/built-in.o
+  LD      sound/i2c/built-in.o
+  LD      sound/isa/ad1816a/built-in.o
+  LD      sound/isa/ad1848/built-in.o
+  LD      sound/isa/cs423x/built-in.o
+  LD      sound/isa/es1688/built-in.o
+  LD      sound/isa/galaxy/built-in.o
+  LD      sound/isa/gus/built-in.o
+  LD      sound/isa/msnd/built-in.o
+  LD      sound/isa/opti9xx/built-in.o
+  LD      sound/isa/sb/built-in.o
+  LD      sound/isa/wavefront/built-in.o
+  LD      sound/isa/wss/built-in.o
+  LD      sound/isa/built-in.o
+  LD      sound/mips/built-in.o
+  LD      sound/parisc/built-in.o
+  LD      sound/pci/ac97/built-in.o
+  LD      sound/pci/ali5451/built-in.o
+  LD      sound/pci/asihpi/built-in.o
+  LD      sound/pci/au88x0/built-in.o
+  LD      sound/pci/aw2/built-in.o
+  CC      drivers/acpi/acpica/exoparg2.o
+  LD      sound/pci/ca0106/built-in.o
+  CC      fs/sdcardfs/derived_perm.o
+  LD      sound/pci/cs46xx/built-in.o
+  LD      sound/pci/cs5535audio/built-in.o
+  LD      sound/pci/ctxfi/built-in.o
+  LD      sound/pci/echoaudio/built-in.o
+  LD      sound/pci/emu10k1/built-in.o
+  LD      sound/pci/hda/built-in.o
+  LD      sound/pci/ice1712/built-in.o
+  LD      sound/pci/korg1212/built-in.o
+  LD      sound/pci/lola/built-in.o
+  LD      sound/pci/lx6464es/built-in.o
+  LD      sound/pci/mixart/built-in.o
+  LD      sound/pci/nm256/built-in.o
+  LD      sound/pci/oxygen/built-in.o
+  LD      sound/pci/pcxhr/built-in.o
+  LD      sound/pci/riptide/built-in.o
+  LD      sound/pci/rme9652/built-in.o
+  LD      sound/pci/trident/built-in.o
+  LD      sound/pci/vx222/built-in.o
+  LD      sound/pci/ymfpci/built-in.o
+  LD      sound/pci/built-in.o
+  LD      sound/pcmcia/pdaudiocf/built-in.o
+  LD      sound/pcmcia/vx/built-in.o
+  LD      sound/pcmcia/built-in.o
+  LD      sound/ppc/built-in.o
+  LD      sound/sh/built-in.o
+  CC      drivers/acpi/acpica/exoparg3.o
+  CC      sound/soc/soc-core.o
+  LD      fs/sdcardfs/sdcardfs.o
+  LD      fs/sdcardfs/built-in.o
+  CC      fs/sysfs/file.o
+  CC      drivers/acpi/acpica/exoparg6.o
+  CC      drivers/acpi/acpica/exprep.o
+  CC      fs/sysfs/dir.o
+  CC      drivers/acpi/acpica/exmisc.o
+  CC      net/bluetooth/hci_event.o
+  CC      drivers/acpi/acpica/exregion.o
+  CC      fs/sysfs/symlink.o
+  CC      drivers/acpi/acpica/exresnte.o
+  CC      drivers/acpi/acpica/exresolv.o
+  CC      fs/sysfs/mount.o
+  CC      drivers/acpi/acpica/exresop.o
+  CC      fs/sysfs/group.o
+  CC      sound/soc/soc-dapm.o
+  CC      drivers/acpi/acpica/exstore.o
+  CC      drivers/acpi/acpica/exstoren.o
+  LD      fs/sysfs/built-in.o
+  CC      fs/tracefs/inode.o
+  CC      drivers/acpi/acpica/exstorob.o
+  CC      net/bluetooth/mgmt.o
+  LD      fs/tracefs/tracefs.o
+  LD      fs/tracefs/built-in.o
+  CC      fs/eventpoll.o
+  CC      drivers/acpi/acpica/exsystem.o
+  CC      drivers/acpi/acpica/exutils.o
+  CC      drivers/acpi/acpica/hwacpi.o
+  CC      drivers/acpi/acpica/hwesleep.o
+  CC      fs/anon_inodes.o
+  CC      sound/soc/soc-jack.o
+  CC      drivers/acpi/acpica/hwgpe.o
+  CC      fs/signalfd.o
+  CC      drivers/acpi/acpica/hwpci.o
+  CC      drivers/acpi/acpica/hwregs.o
+  CC      sound/soc/soc-cache.o
+  CC      drivers/acpi/acpica/hwsleep.o
+  CC      fs/timerfd.o
+  CC      sound/soc/soc-utils.o
+  CC      drivers/acpi/acpica/hwvalid.o
+  CC      drivers/acpi/acpica/hwxface.o
+  CC      fs/eventfd.o
+  CC      net/bluetooth/hci_sock.o
+  CC      sound/soc/soc-pcm.o
+  CC      drivers/acpi/acpica/hwxfsleep.o
+  CC      fs/aio.o
+  CC      drivers/acpi/acpica/nsaccess.o
+  CC      drivers/acpi/acpica/nsalloc.o
+  CC      net/bluetooth/hci_sysfs.o
+  CC      drivers/acpi/acpica/nsarguments.o
+  CC      drivers/acpi/acpica/nsconvert.o
+  CC      sound/soc/soc-io.o
+  CC      net/bluetooth/l2cap_core.o
+  CC      fs/locks.o
+  CC      drivers/acpi/acpica/nsdump.o
+  CC      drivers/acpi/acpica/nseval.o
+  CC      sound/soc/soc-devres.o
+  CC      drivers/acpi/acpica/nsinit.o
+  CC      drivers/acpi/acpica/nsload.o
+  CC      drivers/acpi/acpica/nsnames.o
+  CC      sound/soc/soc-ops.o
+  CC      drivers/acpi/acpica/nsobject.o
+  CC      fs/compat.o
+  CC      drivers/acpi/acpica/nsparse.o
+  CC      drivers/acpi/acpica/nspredef.o
+  CC      sound/soc/soc-compress.o
+  CC      drivers/acpi/acpica/nsprepkg.o
+  CC      drivers/acpi/acpica/nsrepair.o
+  LD      sound/soc/adi/built-in.o
+  LD      sound/soc/atmel/built-in.o
+  CC      drivers/acpi/acpica/nsrepair2.o
+  LD      sound/soc/au1x/built-in.o
+  LD      sound/soc/bcm/built-in.o
+  CC      net/bluetooth/l2cap_sock.o
+  LD      sound/soc/blackfin/built-in.o
+  LD      sound/soc/cirrus/built-in.o
+  CC      sound/soc/codecs/msm_hdmi_codec_rx.o
+  CC      fs/compat_ioctl.o
+  CC      drivers/acpi/acpica/nssearch.o
+  CC      sound/soc/codecs/wcd9335.o
+  CC      drivers/acpi/acpica/nsutils.o
+  CC      drivers/acpi/acpica/nswalk.o
+  CC      drivers/acpi/acpica/nsxfeval.o
+  CC      net/bluetooth/smp.o
+  CC      fs/binfmt_script.o
+  CC      drivers/acpi/acpica/nsxfname.o
+  CC      fs/binfmt_elf.o
+  CC      drivers/acpi/acpica/nsxfobj.o
+  CC      drivers/acpi/acpica/psargs.o
+  CC      net/bluetooth/lib.o
+  CC      fs/compat_binfmt_elf.o
+  CC      drivers/acpi/acpica/psloop.o
+  CC      drivers/acpi/acpica/psobject.o
+  CC      net/bluetooth/ecc.o
+  CC      drivers/acpi/acpica/psopcode.o
+  CC      fs/mbcache.o
+  CC      sound/soc/codecs/tas2555-core.o
+  CC      drivers/acpi/acpica/psopinfo.o
+  CC      net/bluetooth/hci_request.o
+  CC      drivers/acpi/acpica/psparse.o
+  CC      drivers/acpi/acpica/psscope.o
+  CC      fs/mbcache2.o
+  CC      sound/soc/codecs/tas2555-regmap.o
+  CC      drivers/acpi/acpica/pstree.o
+  CC      net/bluetooth/mgmt_util.o
+  CC      drivers/acpi/acpica/psutils.o
+  CC      sound/soc/codecs/tas2555-codec.o
+  CC      fs/posix_acl.o
+  CC      drivers/acpi/acpica/pswalk.o
+  CC      net/bluetooth/sco.o
+  CC      drivers/acpi/acpica/psxface.o
+  CC      sound/soc/codecs/tas2555-misc.o
+  CC      drivers/acpi/acpica/rsaddr.o
+  CC      fs/coredump.o
+  CC      drivers/acpi/acpica/rscalc.o
+  CC      sound/soc/codecs/tiload.o
+  CC      drivers/acpi/acpica/rscreate.o
+  CC      net/bluetooth/a2mp.o
+  LD      sound/soc/codecs/msm_sdw/built-in.o
+  LD      sound/soc/codecs/sdm660_cdc/built-in.o
+  CC      sound/soc/codecs/wcd934x/wcd934x.o
+  CC      drivers/acpi/acpica/rsdumpinfo.o
+  CC      fs/drop_caches.o
+  CC      drivers/acpi/acpica/rsinfo.o
+  CC      net/bluetooth/amp.o
+  CC      drivers/acpi/acpica/rsio.o
+  CC      fs/dcookies.o
+  CC      drivers/acpi/acpica/rsirq.o
+  CC      drivers/acpi/acpica/rslist.o
+  CC      net/bluetooth/hci_debugfs.o
+  LD      fs/built-in.o
+  CC      drivers/acpi/acpica/rsmemory.o
+  CC      sound/soc/codecs/wcd934x/wcd934x-dsp-cntl.o
+  CC      drivers/acpi/acpica/rsmisc.o
+  CC      drivers/acpi/acpica/rsserial.o
+  LD      net/bluetooth/bluetooth.o
+  LD      net/bluetooth/built-in.o
+  CC      net/bridge/br.o
+  CC      drivers/acpi/acpica/rsutils.o
+  CC      drivers/acpi/acpica/rsxface.o
+  CC      sound/soc/codecs/audio-ext-clk.o
+  CC      net/bridge/br_device.o
+  LD      sound/sparc/built-in.o
+  CC      drivers/acpi/fan.o
+  CC      drivers/acpi/acpica/tbdata.o
+  CC      sound/soc/codecs/wcd934x/wcd934x-mbhc.o
+  CC      drivers/acpi/acpica/tbfadt.o
+  LD      arch/arm64/lib/built-in.o
+  AS      arch/arm64/lib/bitops.o
+  AS      arch/arm64/lib/clear_page.o
+  AS      arch/arm64/lib/clear_user.o
+  AS      arch/arm64/lib/copy_from_user.o
+  CC      drivers/acpi/acpica/tbfind.o
+  AS      arch/arm64/lib/copy_in_user.o
+  AS      arch/arm64/lib/copy_page.o
+  CC      net/bridge/br_fdb.o
+  AS      arch/arm64/lib/copy_to_user.o
+  CC      arch/arm64/lib/delay.o
+  CC      drivers/acpi/acpica/tbinstal.o
+  CC      sound/soc/codecs/wcd934x/wcd934x-dsd.o
+  CC      drivers/acpi/acpica/tbprint.o
+  AS      arch/arm64/lib/memchr.o
+  AS      arch/arm64/lib/memcmp.o
+  AS      arch/arm64/lib/memcpy.o
+  AS      arch/arm64/lib/memmove.o
+  AS      arch/arm64/lib/memset.o
+  CC      drivers/acpi/acpica/tbutils.o
+  AS      arch/arm64/lib/strchr.o
+  AS      arch/arm64/lib/strcmp.o
+  AS      arch/arm64/lib/strlen.o
+  CC      net/bridge/br_forward.o
+  AS      arch/arm64/lib/strncmp.o
+  CC      drivers/acpi/acpica/tbxface.o
+  AS      arch/arm64/lib/strnlen.o
+  AS      arch/arm64/lib/strrchr.o
+  AR      arch/arm64/lib/lib.a
+  LD      drivers/auxdisplay/built-in.o
+  CC      drivers/acpi/acpica/tbxfload.o
+  LD      sound/soc/codecs/wcd934x/snd-soc-wcd934x.o
+  LD      sound/soc/codecs/wcd934x/snd-soc-wcd934x-mbhc.o
+  LD      sound/soc/codecs/wcd934x/snd-soc-wcd934x-dsd.o
+  LD      sound/soc/codecs/wcd934x/built-in.o
+  CC      sound/soc/codecs/wcd9xxx-resmgr.o
+  LD      sound/soc/davinci/built-in.o
+  CC      net/core/sock.o
+  CC      drivers/acpi/acpica/tbxfroot.o
+  CC      drivers/acpi/acpica/utaddress.o
+  CC      net/bridge/br_if.o
+  CC      sound/soc/codecs/wcd9xxx-mbhc.o
+  CC      drivers/acpi/acpica/utalloc.o
+  CC      drivers/acpi/acpica/utbuffer.o
+  CC      net/bridge/br_input.o
+  CC      drivers/acpi/acpica/utcopy.o
+  CC      drivers/acpi/acpica/utexcep.o
+  CC      drivers/acpi/acpica/utdebug.o
+  CC      net/core/request_sock.o
+  CC      net/bridge/br_ioctl.o
+  CC      drivers/acpi/acpica/utdecode.o
+  CC      drivers/acpi/acpica/utdelete.o
+  CC      sound/soc/codecs/wcd9xxx-common.o
+  CC      net/bridge/br_stp.o
+  CC      net/core/skbuff.o
+  CC      drivers/acpi/acpica/uterror.o
+  CC      drivers/acpi/acpica/uteval.o
+  CC      drivers/acpi/acpica/utglobal.o
+  CC      sound/soc/codecs/wcdcal-hwdep.o
+  CC      net/bridge/br_stp_bpdu.o
+  CC      drivers/acpi/acpica/uthex.o
+  CC      net/bridge/br_stp_if.o
+  CC      drivers/acpi/acpica/utids.o
+  CC      sound/soc/codecs/wcd9xxx-common-v2.o
+  CC      drivers/acpi/acpica/utinit.o
+  CC      drivers/acpi/acpica/utlock.o
+  CC      net/bridge/br_stp_timer.o
+  CC      drivers/acpi/acpica/utmath.o
+  CC      sound/soc/codecs/wcd9xxx-resmgr-v2.o
+  CC      drivers/acpi/acpica/utmisc.o
+  CC      net/bridge/br_netlink.o
+  CC      drivers/acpi/acpica/utmutex.o
+  CC      net/core/datagram.o
+  CC      drivers/acpi/acpica/utnonansi.o
+  CC      sound/soc/codecs/wcd_cpe_services.o
+  CC      drivers/acpi/acpica/utobject.o
+  CC      net/bridge/br_sysfs_if.o
+  CC      drivers/acpi/acpica/utosi.o
+  CC      net/core/stream.o
+  CC      drivers/acpi/acpica/utownerid.o
+  CC      net/bridge/br_sysfs_br.o
+  CC      sound/soc/codecs/wcd_cpe_core.o
+  CC      drivers/acpi/acpica/utpredef.o
+  CC      drivers/acpi/acpica/utresrc.o
+  CC      drivers/acpi/acpica/utstate.o
+  CC      net/core/scm.o
+  CC      net/bridge/br_nf_core.o
+  CC      drivers/acpi/acpica/utstring.o
+  CC      drivers/acpi/acpica/utxface.o
+  CC      net/bridge/br_multicast.o
+  CC      sound/soc/codecs/wcd-mbhc-v2.o
+  CC      drivers/acpi/acpica/utxfinit.o
+  CC      net/core/gen_stats.o
+  CC      drivers/acpi/acpica/utxferror.o
+  CC      drivers/acpi/acpica/utxfmutex.o
+  CC      net/core/gen_estimator.o
+  LD      drivers/acpi/acpica/acpi.o
+  LD      drivers/acpi/acpica/built-in.o
+  CC      drivers/acpi/processor_driver.o
+  CC      net/bridge/br_mdb.o
+  CC      drivers/acpi/processor_perflib.o
+  CC      sound/soc/codecs/wsa881x.o
+  CC      net/core/net_namespace.o
+  CC      net/bridge/netfilter/ebtables.o
+  CC      drivers/acpi/container.o
+  CC      sound/soc/codecs/wsa881x-tables.o
+  CC      drivers/acpi/thermal.o
+  CC      sound/soc/codecs/wsa881x-regmap.o
+  CC      net/core/secure_seq.o
+  CC      drivers/acpi/acpi_memhotplug.o
+  CC      sound/soc/codecs/wsa881x-temp-sensor.o
+  CC      net/core/flow_dissector.o
+  LD      drivers/acpi/acpi.o
+  LD      drivers/acpi/processor.o
+  LD      drivers/acpi/built-in.o
+  CC      net/bridge/netfilter/ebtable_broute.o
+  CC      drivers/base/component.o
+  CC      sound/soc/codecs/wcd-dsp-mgr.o
+  LD      net/bridge/netfilter/built-in.o
+  LD      net/bridge/bridge.o
+  LD      net/bridge/built-in.o
+  CC      drivers/base/core.o
+  CC      net/ethernet/eth.o
+  CC      sound/soc/codecs/wcd-dsp-utils.o
+  CC      net/core/sysctl_net_core.o
+  CC      sound/soc/codecs/wcd-spi.o
+  CC      net/core/dev.o
+  LD      net/ethernet/built-in.o
+  CC      drivers/block/brd.o
+  CC      drivers/base/bus.o
+  CC      sound/soc/codecs/msm_stub.o
+  CC      drivers/block/loop.o
+  LD      sound/soc/codecs/snd-soc-wcd9335.o
+  LD      sound/soc/codecs/snd-soc-tas2555-generic.o
+  LD      sound/soc/codecs/audio-ext-clock.o
+  LD      sound/soc/codecs/snd-soc-wcd9xxx.o
+  LD      sound/soc/codecs/snd-soc-wcd9xxx-v2.o
+  LD      sound/soc/codecs/snd-soc-wcd-cpe.o
+  LD      sound/soc/codecs/snd-soc-wcd-mbhc.o
+  LD      sound/soc/codecs/snd-soc-wsa881x.o
+  LD      sound/soc/codecs/snd-soc-wcd-dsp-mgr.o
+  LD      sound/soc/codecs/snd-soc-wcd-dsp-utils.o
+  LD      sound/soc/codecs/snd-soc-wcd-spi.o
+  LD      sound/soc/codecs/snd-soc-msm-stub.o
+  LD      sound/soc/codecs/built-in.o
+  LD      sound/soc/dwc/built-in.o
+  LD      sound/soc/fsl/built-in.o
+  LD      sound/soc/generic/built-in.o
+  LD      sound/soc/intel/boards/built-in.o
+  LD      sound/soc/intel/built-in.o
+  LD      sound/soc/jz4740/built-in.o
+  LD      sound/soc/kirkwood/built-in.o
+  LD      sound/soc/mediatek/built-in.o
+  CC      drivers/base/dd.o
+  CC      sound/soc/msm/msm-pcm-hostless.o
+  CC      sound/soc/msm/qdsp6v2/msm-dai-slim.o
+  CC      drivers/base/syscore.o
+  CC      drivers/block/zram/zcomp.o
+  CC      sound/soc/msm/qdsp6v2/audio_slimslave.o
+  CC      drivers/block/zram/zram_drv.o
+  CC      sound/soc/msm/qdsp6v2/msm-dai-q6-v2.o
+  CC      drivers/base/driver.o
+  CC      drivers/base/class.o
+  LD      drivers/block/zram/zram.o
+  LD      drivers/block/zram/built-in.o
+  LD      drivers/block/built-in.o
+  CC      drivers/bluetooth/bluetooth-power.o
+  CC      drivers/bluetooth/btfm_slim.o
+  CC      drivers/base/platform.o
+  CC      sound/soc/msm/qdsp6v2/msm-pcm-q6-v2.o
+  CC      net/core/ethtool.o
+  CC      drivers/bluetooth/btfm_slim_codec.o
+  CC      drivers/base/cpu.o
+  CC      drivers/bluetooth/btfm_slim_wcn3990.o
+  LD      drivers/bluetooth/built-in.o
+  LD      sound/spi/built-in.o
+  CC      lib/lockref.o
+  CC      sound/soc/msm/qdsp6v2/msm-pcm-routing-v2.o
+  CC      lib/bcd.o
+  CC      drivers/base/firmware.o
+  CC      net/core/dev_addr_lists.o
+  CC      lib/div64.o
+  CC      lib/sort.o
+  CC      lib/parser.o
+  CC      drivers/base/init.o
+  CC      drivers/base/map.o
+  CC      lib/halfmd4.o
+  CC      net/core/dst.o
+  CC      lib/debug_locks.o
+  CC      drivers/base/devres.o
+  CC      lib/random32.o
+  CC      lib/bust_spinlocks.o
+  CC      drivers/base/attribute_container.o
+  CC      lib/kasprintf.o
+  CC      net/core/netevent.o
+  CC      drivers/base/transport_class.o
+  CC      lib/bitmap.o
+  CC      sound/soc/msm/qdsp6v2/msm-compress-q6-v2.o
+  CC      drivers/base/topology.o
+  CC      net/core/neighbour.o
+  CC      lib/scatterlist.o
+  CC      drivers/base/container.o
+  CC      drivers/base/property.o
+  CC      lib/gcd.o
+  CC      lib/lcm.o
+  CC      sound/soc/msm/qdsp6v2/msm-pcm-afe-v2.o
+  CC      lib/list_sort.o
+  CC      lib/uuid.o
+  CC      drivers/base/cacheinfo.o
+  CC      lib/flex_array.o
+  CC      sound/soc/msm/qdsp6v2/msm-pcm-voip-v2.o
+  CC      drivers/base/devtmpfs.o
+  CC      lib/iov_iter.o
+  CC      net/core/rtnetlink.o
+  CC      drivers/base/dma-contiguous.o
+  CC      sound/soc/msm/qdsp6v2/msm-pcm-voice-v2.o
+  CC      drivers/base/power/sysfs.o
+  CC      sound/soc/msm/qdsp6v2/msm-dai-q6-hdmi-v2.o
+  CC      lib/clz_ctz.o
+  CC      lib/bsearch.o
+  CC      drivers/base/power/generic_ops.o
+  CC      sound/soc/msm/qdsp6v2/msm-lsm-client.o
+  CC      lib/find_bit.o
+  CC      drivers/base/power/common.o
+  CC      lib/llist.o
+  CC      net/core/utils.o
+  CC      lib/memweight.o
+  CC      lib/kfifo.o
+  CC      sound/soc/msm/qdsp6v2/msm-pcm-host-voice-v2.o
+  CC      drivers/base/power/qos.o
+  CC      net/core/link_watch.o
+  CC      lib/percpu-refcount.o
+  CC      sound/soc/msm/qdsp6v2/msm-audio-effects-q6-v2.o
+  CC      lib/percpu_ida.o
+  CC      drivers/base/power/runtime.o
+  CC      net/core/filter.o
+  CC      lib/rhashtable.o
+  CC      sound/soc/msm/qdsp6v2/msm-pcm-loopback-v2.o
+  CC      drivers/base/power/wakeirq.o
+  CC      lib/reciprocal_div.o
+  CC      lib/once.o
+  CC      drivers/base/power/main.o
+  CC      sound/soc/msm/qdsp6v2/msm-transcode-loopback-q6-v2.o
+  CC      net/core/sock_diag.o
+  CC      lib/hash.o
+  CC      lib/string_helpers.o
+  CC      lib/hexdump.o
+  CC      sound/soc/msm/qdsp6v2/adsp_err.o
+  CC      lib/kstrtox.o
+  CC      sound/soc/msm/qdsp6v2/msm-pcm-dtmf-v2.o
+  CC      net/core/dev_ioctl.o
+  CC      drivers/base/power/wakeup.o
+  CC      lib/pci_iomap.o
+  CC      sound/soc/msm/qdsp6v2/msm-dai-stub-v2.o
+  CC      net/core/tso.o
+  CC      lib/iomap_copy.o
+  CC      sound/soc/msm/qdsp6v2/msm-pcm-routing-devdep.o
+  CC      lib/devres.o
+  CC      drivers/base/power/opp/core.o
+  CC      sound/soc/msm/qdsp6v2/msm-ds2-dap-config.o
+  CC      lib/hweight.o
+  CC      net/core/flow.o
+  CC      lib/assoc_array.o
+  CC      drivers/base/power/opp/cpu.o
+  CC      sound/soc/msm/qdsp6v2/msm-dts-srs-tm-config.o
+  CC      drivers/base/power/opp/debugfs.o
+  CC      sound/soc/msm/qdsp6v2/msm-qti-pp-config.o
+  CC      net/core/net-sysfs.o
+  CC      lib/bitrev.o
+  CC      lib/rational.o
+  CC      lib/crc-ccitt.o
+  LD      drivers/base/power/opp/built-in.o
+  CC      drivers/base/power/clock_ops.o
+  CC      lib/crc16.o
+  CC      sound/soc/msm/qdsp6v2/audio_calibration.o
+  LD      drivers/base/power/built-in.o
+  CC      drivers/base/regmap/regmap.o
+  HOSTCC  lib/gen_crc32table
+  CC      lib/libcrc32c.o
+  CC      sound/soc/msm/qdsp6v2/audio_cal_utils.o
+  CC      net/core/net-procfs.o
+  CC      lib/genalloc.o
+  CC      sound/soc/msm/qdsp6v2/q6adm.o
+  CC      net/core/fib_rules.o
+  CC      lib/lzo/lzo1x_compress.o
+  CC      drivers/base/regmap/regcache.o
+  CC      lib/lzo/lzo1x_decompress_safe.o
+  LD      lib/lzo/lzo_compress.o
+  LD      lib/lzo/lzo_decompress.o
+  LD      lib/lzo/built-in.o
+  CC      lib/mpi/generic_mpih-lshift.o
+  CC      net/core/net-traces.o
+  CC      drivers/base/regmap/regcache-rbtree.o
+  CC      lib/mpi/generic_mpih-mul1.o
+  CC      drivers/base/regmap/regcache-lzo.o
+  CC      lib/mpi/generic_mpih-mul2.o
+  CC      sound/soc/msm/qdsp6v2/q6afe.o
+  CC      lib/mpi/generic_mpih-mul3.o
+  CC      drivers/base/regmap/regcache-flat.o
+  CC      lib/mpi/generic_mpih-rshift.o
+  CC      drivers/base/regmap/regmap-debugfs.o
+  CC      lib/mpi/generic_mpih-sub1.o
+  CC      lib/mpi/generic_mpih-add1.o
+  CC      net/core/sockev_nlmcast.o
+  CC      drivers/base/regmap/regmap-i2c.o
+  CC      lib/mpi/mpicoder.o
+  CC      net/core/dst_cache.o
+  CC      drivers/base/regmap/regmap-spi.o
+  CC      lib/mpi/mpi-bit.o
+  CC      sound/soc/msm/qdsp6v2/q6asm.o
+  CC      drivers/base/regmap/regmap-spmi.o
+  CC      lib/mpi/mpi-cmp.o
+  LD      net/core/built-in.o
+  CC      net/ipc_router/ipc_router_core.o
+  CC      drivers/base/regmap/regmap-mmio.o
+  CC      lib/mpi/mpih-cmp.o
+  CC      lib/mpi/mpih-div.o
+  CC      drivers/base/regmap/regmap-swr.o
+  CC      lib/mpi/mpih-mul.o
+  LD      drivers/base/regmap/built-in.o
+  CC      drivers/base/dma-mapping.o
+  CC      lib/mpi/mpi-pow.o
+  CC      drivers/base/dma-coherent.o
+  CC      net/ipc_router/ipc_router_socket.o
+  CC      lib/mpi/mpiutil.o
+  LD      lib/mpi/mpi.o
+  CC      drivers/base/dma-removed.o
+  LD      lib/mpi/built-in.o
+  CC      lib/reed_solomon/reed_solomon.o
+  CC      net/ipc_router/ipc_router_security.o
+  CC      sound/soc/msm/qdsp6v2/q6audio-v2.o
+  LD      lib/reed_solomon/built-in.o
+  CC      lib/zlib_deflate/deflate.o
+  CC      drivers/base/firmware_class.o
+  CC      sound/soc/msm/qdsp6v2/q6voice.o
+  CC      lib/zlib_deflate/deftree.o
+  LD      net/ipc_router/built-in.o
+  CC      net/ipv4/route.o
+  CC      drivers/base/module.o
+  CC      lib/zlib_deflate/deflate_syms.o
+  CC      drivers/base/soc.o
+  LD      lib/zlib_deflate/zlib_deflate.o
+  LD      lib/zlib_deflate/built-in.o
+  CC      lib/zlib_inflate/inffast.o
+  CC      lib/zlib_inflate/inflate.o
+  CC      drivers/base/pinctrl.o
+  CC      drivers/base/devcoredump.o
+  CC      lib/zlib_inflate/infutil.o
+  CC      lib/zlib_inflate/inftrees.o
+  CC      drivers/base/platform-msi.o
+  CC      net/ipv4/inetpeer.o
+  CC      lib/zlib_inflate/inflate_syms.o
+  LD      drivers/base/built-in.o
+  LD      drivers/bus/built-in.o
+  LD      drivers/cdrom/built-in.o
+  CC      drivers/char/mem.o
+  LD      lib/zlib_inflate/zlib_inflate.o
+  LD      lib/zlib_inflate/built-in.o
+  CC      lib/textsearch.o
+  CC      sound/soc/msm/qdsp6v2/q6core.o
+  CC      drivers/char/random.o
+  CC      lib/ts_kmp.o
+  CC      net/ipv4/protocol.o
+  CC      lib/ts_bm.o
+  CC      sound/soc/msm/qdsp6v2/rtac.o
+  CC      lib/ts_fsm.o
+  CC      lib/percpu_counter.o
+  CC      net/ipv4/ip_input.o
+  CC      lib/audit.o
+  CC      drivers/char/misc.o
+  CC      sound/soc/msm/qdsp6v2/q6lsm.o
+  CC      lib/compat_audit.o
+  CC      lib/swiotlb.o
+  LD      drivers/char/agp/built-in.o
+  CC      drivers/char/diag/diagchar_core.o
+  CC      net/ipv4/ip_fragment.o
+  CC      sound/soc/msm/qdsp6v2/msm-pcm-q6-noirq.o
+  CC      lib/iommu-helper.o
+  CC      lib/iommu-common.o
+  CC      sound/soc/msm/qdsp6v2/q6common.o
+  CC      net/ipv4/ip_forward.o
+  LD      sound/soc/msm/qdsp6v2/snd-soc-qdsp6v2.o
+  LD      sound/soc/msm/qdsp6v2/built-in.o
+  CC      sound/soc/msm/msm-dai-fe.o
+  CC      lib/syscall.o
+  CC      drivers/char/diag/diagchar_hdlc.o
+  CC      net/ipv4/ip_options.o
+  CC      sound/soc/msm/msm-cpe-lsm.o
+  CC      lib/nlattr.o
+  CC      drivers/char/diag/diagfwd.o
+  CC      lib/checksum.o
+  CC      lib/cpu_rmap.o
+  CC      net/ipv4/ip_output.o
+  CC      sound/soc/msm/msm8998.o
+  CC      drivers/char/diag/diagfwd_glink.o
+  CC      lib/dynamic_queue_limits.o
+  CC      drivers/char/diag/diagfwd_peripheral.o
+  CC      lib/clz_tab.o
+  CC      lib/strncpy_from_user.o
+  CC      lib/strnlen_user.o
+  CC      lib/net_utils.o
+  CC      drivers/char/diag/diagfwd_smd.o
+  CC      net/ipv4/ip_sockglue.o
+  LD      sound/soc/msm/snd-soc-hostless-pcm.o
+  LD      sound/soc/msm/snd-soc-qdsp6v2.o
+  LD      sound/soc/msm/snd-soc-cpe.o
+  LD      sound/soc/msm/snd-soc-msm8998.o
+  LD      sound/soc/msm/built-in.o
+  CC      lib/asn1_decoder.o
+  CC      drivers/char/diag/diagfwd_socket.o
+  LD      sound/soc/mxs/built-in.o
+  LD      sound/soc/nuc900/built-in.o
+  LD      sound/soc/omap/built-in.o
+  LD      sound/soc/pxa/built-in.o
+  LD      sound/soc/qcom/built-in.o
+  LD      sound/soc/rockchip/built-in.o
+  LD      sound/soc/samsung/built-in.o
+  LD      sound/soc/sh/built-in.o
+  LD      sound/soc/sirf/built-in.o
+  LD      sound/soc/spear/built-in.o
+  LD      sound/soc/sti/built-in.o
+  LD      sound/soc/sunxi/built-in.o
+  LD      sound/soc/tegra/built-in.o
+  LD      sound/soc/txx9/built-in.o
+  LD      sound/soc/ux500/built-in.o
+  LD      sound/soc/xtensa/built-in.o
+  LD      sound/soc/zte/built-in.o
+  LD      sound/soc/snd-soc-core.o
+  GEN     lib/oid_registry_data.c
+  CC      lib/qmi_encdec.o
+  LD      sound/soc/built-in.o
+  LD      sound/synth/built-in.o
+  CC      sound/usb/card.o
+  CC      lib/argv_split.o
+  CC      drivers/char/diag/diag_mux.o
+  CC      sound/usb/clock.o
+  CC      net/ipv4/inet_hashtables.o
+  CC      lib/bug.o
+  CC      drivers/char/diag/diag_memorydevice.o
+  CC      sound/usb/endpoint.o
+  CC      lib/cmdline.o
+  CC      lib/cpumask.o
+  CC      drivers/char/diag/diag_usb.o
+  CC      sound/usb/format.o
+  CC      lib/ctype.o
+  CC      lib/dec_and_lock.o
+  CC      drivers/char/diag/diagmem.o
+  CC      net/ipv4/inet_timewait_sock.o
+  CC      lib/decompress.o
+  CC      lib/decompress_bunzip2.o
+  CC      sound/usb/helper.o
+  CC      drivers/char/diag/diagfwd_cntl.o
+  CC      sound/usb/mixer.o
+  CC      lib/decompress_inflate.o
+  CC      lib/decompress_unlzma.o
+  CC      net/ipv4/inet_connection_sock.o
+  CC      drivers/char/diag/diag_dci.o
+  CC      lib/dump_stack.o
+  CC      sound/usb/mixer_quirks.o
+  CC      lib/earlycpio.o
+  CC      lib/extable.o
+  CC      lib/fdt.o
+  CC      lib/fdt_empty_tree.o
+  CC      net/ipv4/tcp.o
+  CC      lib/fdt_ro.o
+  CC      drivers/char/diag/diag_masks.o
+  CC      sound/usb/mixer_scarlett.o
+  CC      lib/fdt_rw.o
+  CC      sound/usb/pcm.o
+  CC      lib/fdt_strerror.o
+  CC      lib/fdt_sw.o
+  CC      lib/fdt_wip.o
+  CC      lib/flex_proportions.o
+  CC      drivers/char/diag/diag_debugfs.o
+  CC      lib/idr.o
+  CC      sound/usb/proc.o
+  CC      sound/usb/quirks.o
+  CC      drivers/char/diag/diagfwd_bridge.o
+  CC      lib/int_sqrt.o
+  CC      lib/ioremap.o
+  CC      net/ipv4/tcp_input.o
+  CC      drivers/char/diag/diagfwd_mhi.o
+  CC      sound/usb/stream.o
+  CC      lib/irq_regs.o
+  CC      lib/is_single_threaded.o
+  LD      drivers/char/diag/diagchar.o
+  LD      drivers/char/diag/built-in.o
+  CC      sound/usb/badd.o
+  CC      drivers/char/hw_random/core.o
+  CC      lib/klist.o
+  CC      sound/usb/midi.o
+  CC      lib/kobject.o
+  CC      drivers/char/hw_random/msm_rng.o
+  CC      lib/kobject_uevent.o
+  LD      drivers/char/hw_random/rng-core.o
+  LD      drivers/char/hw_random/built-in.o
+  CC      drivers/char/adsprpc.o
+  LD      sound/usb/6fire/built-in.o
+  LD      sound/usb/bcd2000/built-in.o
+  LD      sound/usb/caiaq/built-in.o
+  LD      sound/usb/hiface/built-in.o
+  LD      sound/usb/misc/built-in.o
+  LD      sound/usb/usx2y/built-in.o
+  CC      sound/usb/usb_audio_qmi_v01.o
+  CC      sound/usb/usb_audio_qmi_svc.o
+  CC      lib/md5.o
+  CC      net/ipv4/tcp_output.o
+  CC      lib/nmi_backtrace.o
+  LD      sound/usb/snd-usb-audio.o
+  LD      sound/usb/snd-usbmidi-lib.o
+  LD      sound/usb/built-in.o
+  CC      sound/last.o
+  CC      lib/plist.o
+  CC      lib/proportions.o
+  LD      sound/soundcore.o
+  LD      sound/built-in.o
+  CC      drivers/char/adsprpc_compat.o
+  CC      net/ipv6/af_inet6.o
+  CC      lib/radix-tree.o
+  CC      lib/ratelimit.o
+  CC      lib/rbtree.o
+  LD      drivers/char/built-in.o
+  CC      net/ipv6/anycast.o
+  CC      drivers/clk/clk-devres.o
+  CC      net/ipv4/tcp_timer.o
+  CC      lib/seq_buf.o
+  CC      drivers/clk/clkdev.o
+  CC      lib/sha1.o
+  CC      net/ipv6/ip6_output.o
+  CC      lib/show_mem.o
+  CC      drivers/clk/clk.o
+  CC      lib/siphash.o
+  CC      net/ipv4/tcp_ipv4.o
+  LD      drivers/clk/bcm/built-in.o
+  CC      drivers/clk/msm/clock.o
+  CC      lib/string.o
+  CC      lib/timerqueue.o
+  CC      lib/vsprintf.o
+  CC      drivers/clk/msm/clock-dummy.o
+  CC      net/ipv6/ip6_input.o
+  CC      drivers/clk/msm/clock-generic.o
+  CC      net/ipv4/tcp_minisocks.o
+  CC      drivers/clk/msm/clock-local2.o
+  CC      net/ipv6/addrconf.o
+  GEN     lib/crc32table.h
+  CC      lib/oid_registry.o
+  CC      net/ipv4/tcp_cong.o
+  AR      lib/lib.a
+  CC      lib/crc32.o
+  CC      drivers/clk/msm/clock-pll.o
+  CC      drivers/clk/msm/clock-alpha-pll.o
+  LD      lib/built-in.o
+  CC      net/key/af_key.o
+  CC      net/ipv4/tcp_metrics.o
+  CC      drivers/clk/msm/clock-rpm.o
+  CC      drivers/clk/msm/clock-voter.o
+  CC      drivers/clk/msm/reset.o
+  CC      net/ipv6/addrlabel.o
+  CC      net/ipv4/tcp_fastopen.o
+  LD      net/key/built-in.o
+  CC      drivers/clk/msm/clock-debug.o
+  CC      drivers/clocksource/clksrc-probe.o
+  CC      drivers/clocksource/arm_arch_timer.o
+  CC      net/ipv6/route.o
+  CC      net/ipv4/tcp_recovery.o
+  CC      drivers/clk/msm/clock-gcc-8998.o
+  CC      drivers/clocksource/dummy_timer.o
+  CC      drivers/clk/msm/clock-gpu-8998.o
+  CC      net/ipv4/tcp_offload.o
+  LD      drivers/clocksource/built-in.o
+  LD      virt/lib/built-in.o
+  LD      virt/built-in.o
+  CC      net/l2tp/l2tp_core.o
+  CC      drivers/clk/msm/clock-mmss-8998.o
+  CC      drivers/clk/msm/clock-osm.o
+  CC      net/ipv4/datagram.o
+  CC      net/ipv6/ip6_fib.o
+  CC      net/l2tp/l2tp_ppp.o
+  CC      net/ipv4/raw.o
+  CC      drivers/clk/msm/gdsc.o
+  CC      drivers/clk/msm/mdss/mdss-pll-util.o
+  CC      net/l2tp/l2tp_ip.o
+  CC      net/ipv6/ipv6_sockglue.o
+  CC      drivers/clk/msm/mdss/mdss-pll.o
+  CC      net/ipv4/udp.o
+  CC      drivers/clk/msm/mdss/mdss-dsi-pll-8996.o
+  CC      drivers/clk/msm/mdss/mdss-dsi-pll-8996-util.o
+  CC      net/l2tp/l2tp_netlink.o
+  CC      drivers/clk/msm/mdss/mdss-dsi-pll-8998.o
+  CC      net/ipv6/ndisc.o
+  CC      drivers/clk/msm/mdss/mdss-dp-pll-8998.o
+  CC      net/l2tp/l2tp_eth.o
+  CC      drivers/clk/msm/mdss/mdss-dp-pll-8998-util.o
+  CC      net/ipv4/udplite.o
+  CC      net/l2tp/l2tp_ip6.o
+  CC      drivers/clk/msm/mdss/mdss-hdmi-pll-8996.o
+  CC      net/ipv6/udp.o
+  CC      net/ipv4/udp_offload.o
+  LD      net/l2tp/built-in.o
+  CC      net/llc/llc_core.o
+  CC      drivers/clk/msm/mdss/mdss-hdmi-pll-8998.o
+  LD      drivers/clk/msm/mdss/built-in.o
+  LD      drivers/clk/msm/built-in.o
+  LD      drivers/clk/built-in.o
+  CC      drivers/cpufreq/cpufreq.o
+  CC      net/llc/llc_input.o
+  CC      net/ipv4/arp.o
+  CC      net/ipv6/udplite.o
+  CC      net/llc/llc_output.o
+  CC      net/ipv6/raw.o
+  CC      drivers/cpufreq/freq_table.o
+  CC      net/ipv4/icmp.o
+  LD      net/llc/llc.o
+  LD      net/llc/built-in.o
+  CC      drivers/cpuidle/cpuidle.o
+  CC      drivers/cpufreq/cpufreq_governor_attr_set.o
+  CC      drivers/cpufreq/cpufreq_stats.o
+  CC      net/ipv6/icmp.o
+  CC      drivers/cpuidle/driver.o
+  CC      drivers/cpufreq/cpufreq_times.o
+  CC      net/ipv4/devinet.o
+  CC      drivers/cpuidle/governor.o
+  CC      drivers/cpufreq/cpufreq_performance.o
+  CC      drivers/cpuidle/sysfs.o
+  CC      drivers/cpufreq/cpufreq_powersave.o
+  CC      drivers/cpufreq/cpufreq_userspace.o
+  CC      net/ipv6/mcast.o
+  CC      drivers/cpuidle/governors/ladder.o
+  CC      drivers/cpufreq/cpufreq_ondemand.o
+  CC      drivers/cpuidle/governors/menu.o
+  CC      net/ipv4/af_inet.o
+  LD      drivers/cpuidle/governors/built-in.o
+  CC      drivers/cpuidle/lpm-levels.o
+  CC      drivers/cpufreq/cpufreq_conservative.o
+  CC      drivers/cpufreq/cpufreq_interactive.o
+  CC      net/ipv6/reassembly.o
+  CC      net/ipv4/igmp.o
+  CC      drivers/cpuidle/lpm-levels-of.o
+  CC      drivers/cpufreq/cpufreq_governor.o
+  CC      net/ipv6/tcp_ipv6.o
+  CC      drivers/cpufreq/cpu-boost.o
+  CC      drivers/cpuidle/lpm-workarounds.o
+  CC      drivers/cpufreq/qcom-cpufreq.o
+  LD      drivers/cpuidle/built-in.o
+  CC      drivers/crypto/msm/qcedev.o
+  CC      net/ipv4/fib_frontend.o
+  LD      drivers/cpufreq/built-in.o
+  DTC     arch/arm64/boot/dts/qcom/msm8998-v2.1-mtp-NX595J.dtb
+  CC      net/ipv6/ping.o
+Warning (reg_format): "reg" property in /soc/goodix_fp has invalid length (4 bytes) (#address-cells == 1, #size-cells == 1)
+  CC      drivers/crypto/msm/qce50.o
+  CC      net/ipv6/exthdrs.o
+  DTC     arch/arm64/boot/dts/qcom/msm8998-v2-mtp-NX595J.dtb
+  CC      net/ipv4/fib_semantics.o
+Warning (reg_format): "reg" property in /soc/goodix_fp has invalid length (4 bytes) (#address-cells == 1, #size-cells == 1)
+  DTC     arch/arm64/boot/dts/qcom/msm8998-mtp-NX595J.dtb
+  CC      net/ipv6/datagram.o
+Warning (reg_format): "reg" property in /soc/goodix_fp has invalid length (4 bytes) (#address-cells == 1, #size-cells == 1)
+  CC      net/ipv4/fib_trie.o
+  CC      net/multichannel/multi_channel_hook.o
+  CC      net/ipv6/ip6_flowlabel.o
+  CC      drivers/crypto/msm/compat_qcedev.o
+  LD      net/multichannel/built-in.o
+  CC      net/netfilter/core.o
+  CC      net/ipv4/inet_fragment.o
+  CC      net/ipv6/inet6_connection_sock.o
+  CC      net/netfilter/nf_log.o
+  CC      net/ipv4/ping.o
+  CC      net/ipv6/sysctl_net_ipv6.o
+  CC      drivers/crypto/msm/qcrypto.o
+  CC      net/ipv6/xfrm6_policy.o
+  CC      net/netfilter/nf_queue.o
+  CC      net/ipv4/ip_tunnel_core.o
+  CC      net/ipv6/xfrm6_state.o
+  CC      net/netfilter/nf_sockopt.o
+  CC      net/ipv6/xfrm6_input.o
+  CC      net/ipv4/gre_offload.o
+  CC      net/netfilter/nfnetlink.o
+  CC      drivers/crypto/msm/ota_crypto.o
+  CC      net/ipv4/ip_tunnel.o
+  CC      net/ipv6/xfrm6_output.o
+  CC      drivers/crypto/msm/ice.o
+  CC      net/netfilter/nfnetlink_queue.o
+  CC      net/ipv6/xfrm6_protocol.o
+  CC      net/ipv4/sysctl_net_ipv4.o
+  LD      drivers/crypto/msm/built-in.o
+  LD      drivers/crypto/built-in.o
+  CC      drivers/devfreq/devfreq.o
+  CC      net/netfilter/nfnetlink_log.o
+  CC      net/ipv4/sysfs_net_ipv4.o
+  CC      net/ipv6/netfilter.o
+  CC      drivers/devfreq/governor_simpleondemand.o
+  CC      drivers/devfreq/governor_performance.o
+  CC      net/ipv4/proc.o
+  CC      drivers/devfreq/governor_powersave.o
+  CC      net/netfilter/nf_conntrack_core.o
+  CC      drivers/devfreq/governor_userspace.o
+  CC      net/ipv6/fib6_rules.o
+  CC      net/ipv4/fib_rules.o
+  CC      drivers/devfreq/governor_msm_adreno_tz.o
+  CC      net/ipv6/proc.o
+  CC      drivers/devfreq/governor_cpufreq.o
+  CC      net/ipv4/udp_tunnel.o
+  CC      net/ipv6/ah6.o
+  CC      net/netfilter/nf_conntrack_standalone.o
+  CC      drivers/devfreq/bimc-bwmon.o
+  CC      drivers/devfreq/arm-memlat-mon.o
+  CC      net/ipv4/ip_vti.o
+  CC      net/ipv6/esp6.o
+  CC      net/netfilter/nf_conntrack_expect.o
+  CC      drivers/devfreq/governor_bw_hwmon.o
+  CC      net/ipv4/ah4.o
+  CC      net/ipv6/ipcomp6.o
+  CC      drivers/devfreq/governor_spdm_bw_hyp.o
+  CC      net/netfilter/nf_conntrack_helper.o
+  CC      drivers/devfreq/governor_gpubw_mon.o
+  CC      net/ipv6/xfrm6_tunnel.o
+  CC      net/ipv4/esp4.o
+  CC      drivers/devfreq/governor_bw_vbif.o
+  CC      drivers/devfreq/governor_memlat.o
+  CC      net/netfilter/nf_conntrack_proto.o
+  CC      net/ipv4/ipcomp.o
+  CC      net/ipv6/tunnel6.o
+  CC      drivers/devfreq/devfreq_devbw.o
+  CC      drivers/devfreq/devfreq_spdm.o
+  CC      net/ipv4/xfrm4_tunnel.o
+  CC      net/netfilter/nf_conntrack_l3proto_generic.o
+  CC      drivers/devfreq/devfreq_spdm_debugfs.o
+  CC      net/ipv6/xfrm6_mode_transport.o
+  CC      net/ipv4/xfrm4_mode_beet.o
+  LD      drivers/devfreq/built-in.o
+  CC      net/netfilter/nf_conntrack_proto_generic.o
+  CC      drivers/dma/dmaengine.o
+  CC      net/ipv6/xfrm6_mode_tunnel.o
+  CC      net/ipv4/tunnel4.o
+  CC      net/netfilter/nf_conntrack_proto_tcp.o
+  CC      net/ipv6/xfrm6_mode_beet.o
+  CC      drivers/dma/acpi-dma.o
+  CC      net/ipv4/xfrm4_mode_transport.o
+  CC      net/ipv6/mip6.o
+  CC      drivers/dma/of-dma.o
+  CC      net/netfilter/nf_conntrack_proto_udp.o
+  CC      net/ipv4/xfrm4_mode_tunnel.o
+  CC      net/ipv6/netfilter/ip6_tables.o
+  CC      drivers/dma/qcom-sps-dma.o
+  CC      net/ipv4/ipconfig.o
+  LD      drivers/dma/xilinx/built-in.o
+  LD      drivers/dma/built-in.o
+  CC      net/netfilter/nf_conntrack_extend.o
+  CC      drivers/dma-buf/dma-buf.o
+  CC      net/ipv4/netfilter.o
+  CC      drivers/dma-buf/fence.o
+  CC      net/netfilter/nf_conntrack_acct.o
+  CC      net/ipv6/netfilter/ip6table_filter.o
+  CC      net/ipv6/netfilter/ip6table_mangle.o
+  CC      net/netfilter/nf_conntrack_seqadj.o
+  CC      net/ipv4/netfilter/nf_conntrack_l3proto_ipv4_compat.o
+  CC      drivers/dma-buf/reservation.o
+  CC      net/ipv6/netfilter/ip6table_raw.o
+  CC      net/ipv4/netfilter/nf_conntrack_l3proto_ipv4.o
+  CC      drivers/dma-buf/seqno-fence.o
+  CC      net/ipv6/netfilter/nf_conntrack_l3proto_ipv6.o
+  CC      net/netfilter/nf_conntrack_ecache.o
+  LD      drivers/dma-buf/built-in.o
+  CC      drivers/esoc/esoc_bus.o
+  CC      net/ipv4/netfilter/nf_conntrack_proto_icmp.o
+  CC      net/ipv6/netfilter/nf_conntrack_proto_icmpv6.o
+  CC      drivers/esoc/esoc_dev.o
+  CC      net/netfilter/nf_conntrack_proto_dccp.o
+  CC      net/ipv4/netfilter/nf_nat_l3proto_ipv4.o
+  CC      net/ipv6/netfilter/nf_defrag_ipv6_hooks.o
+  CC      drivers/esoc/esoc_client.o
+  CC      net/netfilter/nf_conntrack_proto_gre.o
+  CC      drivers/esoc/esoc-mdm-pon.o
+  CC      net/ipv4/netfilter/nf_nat_proto_icmp.o
+  CC      net/ipv6/netfilter/nf_conntrack_reasm.o
+  CC      drivers/esoc/esoc-mdm-4x.o
+  CC      net/netfilter/nf_conntrack_proto_sctp.o
+  CC      net/ipv4/netfilter/nf_defrag_ipv4.o
+  CC      drivers/esoc/esoc-mdm-drv.o
+  CC      net/ipv6/netfilter/nf_log_ipv6.o
+  CC      net/netfilter/nf_conntrack_proto_udplite.o
+  LD      drivers/esoc/built-in.o
+  CC      drivers/extcon/extcon.o
+  CC      net/ipv4/netfilter/nf_log_ipv4.o
+  CC      net/netfilter/nf_conntrack_netlink.o
+  CC      net/ipv6/netfilter/nf_reject_ipv6.o
+  LD      drivers/extcon/built-in.o
+  LD      drivers/firewire/built-in.o
+  CC      drivers/firmware/psci.o
+  CC      net/ipv4/netfilter/nf_reject_ipv4.o
+  CC      drivers/firmware/qcom_scm.o
+  CC      drivers/firmware/qcom_scm-64.o
+  CC      net/ipv6/netfilter/nf_dup_ipv6.o
+  LD      drivers/firmware/broadcom/built-in.o
+  CC      drivers/firmware/qcom/tz_log.o
+  CC      net/ipv4/netfilter/nf_nat_h323.o
+  CC      net/netfilter/nf_conntrack_amanda.o
+  LD      drivers/firmware/qcom/built-in.o
+  LD      drivers/firmware/built-in.o
+  CC      drivers/gpio/devres.o
+  CC      net/ipv6/netfilter/ip6t_rpfilter.o
+  CC      net/ipv4/netfilter/nf_nat_pptp.o
+  CC      drivers/gpio/gpiolib.o
+  CC      net/netfilter/nf_conntrack_ftp.o
+  CC      net/ipv6/netfilter/ip6t_REJECT.o
+  CC      net/ipv4/netfilter/nf_nat_masquerade_ipv4.o
+  LD      net/ipv6/netfilter/nf_conntrack_ipv6.o
+  LD      net/ipv6/netfilter/nf_defrag_ipv6.o
+  LD      net/ipv6/netfilter/built-in.o
+  CC      net/ipv6/ip6_vti.o
+  CC      net/netfilter/nf_conntrack_h323_main.o
+  CC      net/ipv4/netfilter/nf_nat_proto_gre.o
+  CC      drivers/gpio/gpiolib-legacy.o
+  CC      net/ipv6/sit.o
+  CC      drivers/gpio/gpiolib-of.o
+  CC      net/ipv4/netfilter/ip_tables.o
+  CC      drivers/gpio/gpiolib-sysfs.o
+  CC      net/netfilter/nf_conntrack_h323_asn1.o
+  CC      net/ipv6/ip6_tunnel.o
+  CC      net/netfilter/nf_conntrack_irc.o
+  CC      drivers/gpio/gpiolib-acpi.o
+  CC      net/ipv4/netfilter/iptable_filter.o
+  CC      net/netfilter/nf_conntrack_broadcast.o
+  CC      drivers/gpio/qpnp-pin.o
+  CC      net/ipv4/netfilter/iptable_mangle.o
+  CC      net/ipv6/addrconf_core.o
+  CC      net/ipv4/netfilter/iptable_nat.o
+  CC      net/netfilter/nf_conntrack_netbios_ns.o
+  CC      drivers/gpio/gpio-msm-smp2p.o
+  CC      net/netfilter/nf_conntrack_pptp.o
+  CC      net/ipv6/exthdrs_core.o
+  CC      net/ipv4/netfilter/iptable_raw.o
+  LD      drivers/gpio/built-in.o
+  LD      drivers/gpu/drm/bridge/built-in.o
+  LD      drivers/gpu/drm/i2c/built-in.o
+  LD      drivers/gpu/drm/panel/built-in.o
+  LD      drivers/gpu/drm/tilcdc/built-in.o
+  LD      drivers/gpu/drm/built-in.o
+  CC      drivers/gpu/msm/kgsl.o
+  CC      net/ipv4/netfilter/iptable_security.o
+  CC      net/ipv6/ip6_checksum.o
+  CC      net/netfilter/nf_conntrack_sane.o
+  CC      net/ipv4/netfilter/ipt_ah.o
+  CC      net/netfilter/nf_conntrack_tftp.o
+  CC      net/ipv4/netfilter/ipt_rpfilter.o
+  CC      net/ipv6/ip6_icmp.o
+  CC      net/ipv4/netfilter/ipt_MASQUERADE.o
+  CC      net/netfilter/nf_log_common.o
+  CC      net/ipv6/output_core.o
+  CC      drivers/gpu/msm/kgsl_trace.o
+  CC      net/ipv4/netfilter/ipt_REJECT.o
+  CC      net/ipv4/netfilter/arp_tables.o
+  CC      net/netfilter/nf_nat_core.o
+  CC      net/ipv6/protocol.o
+  CC      net/ipv6/ip6_offload.o
+  CC      net/netfilter/nf_nat_proto_unknown.o
+  CC      net/ipv4/netfilter/arpt_mangle.o
+  CC      drivers/gpu/msm/kgsl_drawobj.o
+  CC      net/ipv6/tcpv6_offload.o
+  CC      net/netfilter/nf_nat_proto_common.o
+  CC      net/ipv4/netfilter/arptable_filter.o
+  CC      net/ipv6/udp_offload.o
+  CC      net/ipv4/netfilter/nf_dup_ipv4.o
+  CC      net/netfilter/nf_nat_proto_udp.o
+  CC      drivers/gpu/msm/kgsl_ioctl.o
+  CC      net/ipv6/exthdrs_offload.o
+  CC      drivers/gpu/msm/kgsl_sharedmem.o
+  CC      net/netfilter/nf_nat_proto_tcp.o
+  LD      net/ipv4/netfilter/nf_conntrack_ipv4.o
+  LD      net/ipv4/netfilter/nf_nat_ipv4.o
+  LD      net/ipv4/netfilter/built-in.o
+  CC      net/ipv4/inet_diag.o
+  CC      net/ipv6/inet6_hashtables.o
+  CC      net/netfilter/nf_nat_helper.o
+  CC      drivers/gpu/msm/kgsl_pwrctrl.o
+  CC      net/ipv6/ip6_udp_tunnel.o
+  CC      net/netfilter/nf_nat_redirect.o
+  CC      net/ipv4/tcp_diag.o
+  CC      net/ipv4/udp_diag.o
+  CC      net/ipv6/mcast_snoop.o
+  CC      net/netfilter/nf_nat_proto_dccp.o
+  CC      net/ipv4/tcp_cubic.o
+  CC      drivers/gpu/msm/kgsl_pwrscale.o
+  CC      net/netfilter/nf_nat_proto_udplite.o
+  LD      net/ipv6/ipv6.o
+  LD      net/ipv6/built-in.o
+  CC      net/ipv4/cipso_ipv4.o
+  CC      net/netfilter/nf_nat_proto_sctp.o
+  CC      drivers/hid/hid-core.o
+  CC      drivers/gpu/msm/kgsl_mmu.o
+  CC      net/netfilter/nf_nat_amanda.o
+  CC      net/ipv4/xfrm4_policy.o
+  CC      net/netfilter/nf_nat_ftp.o
+  CC      drivers/gpu/msm/kgsl_snapshot.o
+  CC      drivers/hid/hid-input.o
+  CC      net/netfilter/nf_nat_irc.o
+  CC      net/ipv4/xfrm4_state.o
+  CC      drivers/gpu/msm/kgsl_events.o
+  CC      net/netfilter/nf_nat_tftp.o
+  CC      net/ipv4/xfrm4_input.o
+  CC      net/netfilter/x_tables.o
+  CC      drivers/gpu/msm/kgsl_pool.o
+  CC      net/ipv4/xfrm4_output.o
+  CC      drivers/hid/hid-debug.o
+  CC      drivers/gpu/msm/kgsl_iommu.o
+  CC      drivers/hid/uhid.o
+  CC      net/netfilter/xt_tcpudp.o
+  CC      net/ipv4/xfrm4_protocol.o
+  CC      drivers/hid/hid-generic.o
+  CC      net/netfilter/xt_mark.o
+  CC      drivers/gpu/msm/kgsl_debugfs.o
+  CC      drivers/hid/hid-apple.o
+  LD      net/ipv4/built-in.o
+  CC      net/netfilter/xt_connmark.o
+  CC      drivers/hid/hid-elecom.o
+  CC      drivers/gpu/msm/kgsl_sync.o
+  CC      net/netlabel/netlabel_user.o
+  CC      drivers/hid/hid-magicmouse.o
+  CC      net/netfilter/xt_nat.o
+  CC      net/netlabel/netlabel_kapi.o
+  CC      drivers/gpu/msm/kgsl_compat.o
+  CC      drivers/hid/hid-microsoft.o
+  CC      net/netfilter/xt_CLASSIFY.o
+  CC      drivers/gpu/msm/adreno_ioctl.o
+  CC      drivers/hid/hid-multitouch.o
+  CC      net/netlabel/netlabel_domainhash.o
+  CC      net/netfilter/xt_CONNSECMARK.o
+  CC      drivers/gpu/msm/adreno_ringbuffer.o
+  CC      drivers/hid/hid-plantronics.o
+  CC      net/netfilter/xt_CT.o
+  CC      drivers/hid/usbhid/hid-core.o
+  CC      net/netlabel/netlabel_addrlist.o
+  CC      drivers/gpu/msm/adreno_drawctxt.o
+  CC      net/netfilter/xt_LOG.o
+  CC      net/netlabel/netlabel_mgmt.o
+  CC      drivers/hid/usbhid/hid-quirks.o
+  CC      net/netfilter/xt_NETMAP.o
+  CC      drivers/gpu/msm/adreno_dispatch.o
+  LD      drivers/hid/usbhid/usbhid.o
+  LD      drivers/hid/usbhid/built-in.o
+  LD      drivers/hid/hid.o
+  LD      drivers/hid/built-in.o
+  CC      net/netlabel/netlabel_unlabeled.o
+  LD      drivers/hsi/clients/built-in.o
+  LD      drivers/hsi/controllers/built-in.o
+  LD      drivers/hsi/built-in.o
+  CC      drivers/gpu/vga/vgaarb.o
+  CC      net/netfilter/xt_NFLOG.o
+  CC      net/netfilter/xt_NFQUEUE.o
+  CC      drivers/gpu/msm/adreno_snapshot.o
+  CC      net/netlabel/netlabel_cipso_v4.o
+  LD      drivers/gpu/vga/built-in.o
+  CC      net/netlink/af_netlink.o
+  CC      net/netfilter/xt_REDIRECT.o
+  CC      drivers/gpu/msm/adreno_coresight.o
+  CC      net/netfilter/xt_SECMARK.o
+  LD      net/netlabel/built-in.o
+  CC      net/packet/af_packet.o
+  CC      drivers/gpu/msm/adreno_trace.o
+  CC      net/netfilter/xt_TPROXY.o
+  CC      net/netfilter/xt_TCPMSS.o
+  CC      net/netlink/genetlink.o
+  CC      drivers/gpu/msm/adreno_a3xx.o
+  CC      net/netfilter/xt_TEE.o
+  LD      net/packet/built-in.o
+  CC      net/netfilter/xt_TRACE.o
+  LD      net/netlink/built-in.o
+  CC      drivers/hwmon/hwmon.o
+  CC      net/rfkill/core.o
+  CC      drivers/gpu/msm/adreno_a4xx.o
+  CC      net/netfilter/xt_IDLETIMER.o
+  CC      drivers/hwmon/qpnp-adc-voltage.o
+  LD      net/rfkill/rfkill.o
+  LD      net/rfkill/built-in.o
+  CC      net/rmnet_data/rmnet_data_main.o
+  CC      drivers/gpu/msm/adreno_a5xx.o
+  CC      net/netfilter/xt_HARDIDLETIMER.o
+  CC      net/netfilter/xt_addrtype.o
+  CC      net/rmnet_data/rmnet_data_config.o
+  CC      drivers/hwmon/qpnp-adc-common.o
+  CC      net/netfilter/xt_comment.o
+  CC      drivers/gpu/msm/adreno_a3xx_snapshot.o
+  CC      net/rmnet_data/rmnet_data_vnd.o
+  CC      net/netfilter/xt_connlimit.o
+  CC      drivers/gpu/msm/adreno_a4xx_snapshot.o
+  LD      drivers/hwmon/nubia_sensors/drv2605/built-in.o
+  LD      drivers/hwmon/nubia_sensors/fpc1020/built-in.o
+  CC      drivers/hwmon/nubia_sensors/gf5228/gf_spi.o
+  CC      drivers/gpu/msm/adreno_a5xx_snapshot.o
+  CC      net/netfilter/xt_conntrack.o
+  CC      net/rmnet_data/rmnet_data_handlers.o
+  CC      drivers/hwmon/nubia_sensors/gf5228/platform.o
+  CC      drivers/gpu/msm/adreno_a4xx_preempt.o
+  CC      drivers/hwmon/nubia_sensors/gf5228/netlink.o
+  CC      net/netfilter/xt_dscp.o
+  CC      net/rmnet_data/rmnet_map_data.o
+  CC      drivers/gpu/msm/adreno_a5xx_preempt.o
+  LD      drivers/hwmon/nubia_sensors/gf5228/built-in.o
+  CC      drivers/hwmon/nubia_sensors/txc_pa224.o
+  CC      net/netfilter/xt_ecn.o
+  CC      drivers/gpu/msm/adreno_sysfs.o
+  CC      net/rmnet_data/rmnet_map_command.o
+  CC      net/netfilter/xt_esp.o
+  CC      drivers/hwmon/nubia_sensors/rohm_bh1745.o
+  CC      drivers/gpu/msm/adreno.o
+  CC      net/rmnet_data/rmnet_data_stats.o
+  CC      net/netfilter/xt_hashlimit.o
+  LD      net/rmnet_data/rmnet_data.o
+  LD      net/rmnet_data/built-in.o
+  CC      drivers/hwspinlock/hwspinlock_core.o
+  CC      drivers/hwmon/nubia_sensors/left_optical_key.o
+  CC      net/netfilter/xt_helper.o
+  CC      drivers/hwspinlock/msm_remote_spinlock.o
+  CC      drivers/gpu/msm/adreno_cp_parser.o
+  CC      net/netfilter/xt_hl.o
+  CC      drivers/hwmon/nubia_sensors/right_optical_key.o
+  LD      drivers/hwspinlock/built-in.o
+  CC      drivers/hwtracing/coresight/coresight.o
+  CC      drivers/gpu/msm/adreno_perfcounter.o
+  CC      net/netfilter/xt_iprange.o
+  LD      drivers/hwmon/nubia_sensors/built-in.o
+  CC      drivers/hwtracing/coresight/of_coresight.o
+  LD      drivers/hwmon/built-in.o
+  CC      net/sched/sch_generic.o
+  CC      drivers/gpu/msm/adreno_iommu.o
+  CC      net/netfilter/xt_length.o
+  CC      drivers/hwtracing/coresight/coresight-csr.o
+  CC      net/netfilter/xt_limit.o
+  CC      drivers/gpu/msm/adreno_debugfs.o
+  CC      drivers/hwtracing/coresight/coresight-event.o
+  CC      net/sched/sch_mq.o
+  CC      net/netfilter/xt_mac.o
+  CC      drivers/gpu/msm/adreno_profile.o
+  CC      drivers/hwtracing/coresight/coresight-cti.o
+  CC      net/netfilter/xt_multiport.o
+  CC      net/sched/sch_api.o
+  CC      drivers/gpu/msm/adreno_compat.o
+  CC      net/netfilter/xt_pkttype.o
+  CC      drivers/hwtracing/coresight/coresight-tmc.o
+  LD      drivers/gpu/msm/msm_kgsl_core.o
+  LD      drivers/gpu/msm/msm_adreno.o
+  LD      drivers/gpu/msm/built-in.o
+  LD      drivers/gpu/built-in.o
+  LD      drivers/hwtracing/intel_th/built-in.o
+  CC      net/sched/sch_blackhole.o
+  CC      net/netfilter/xt_policy.o
+  CC      drivers/hwtracing/coresight/coresight-funnel.o
+  CC      net/sched/cls_api.o
+  CC      net/unix/af_unix.o
+  CC      net/netfilter/xt_qtaguid_print.o
+  CC      drivers/hwtracing/coresight/coresight-replicator.o
+  CC      drivers/hwtracing/coresight/coresight-replicator-qcom.o
+  CC      net/netfilter/xt_qtaguid.o
+  CC      drivers/hwtracing/coresight/coresight-stm.o
+  CC      net/sched/act_api.o
+  CC      drivers/hwtracing/coresight/coresight-tpda.o
+  CC      net/unix/garbage.o
+  CC      drivers/hwtracing/coresight/coresight-tpdm.o
+  CC      net/sched/act_gact.o
+  CC      net/netfilter/xt_quota.o
+  CC      net/unix/sysctl_net_unix.o
+  CC      net/sched/act_mirred.o
+  CC      net/netfilter/xt_quota2.o
+  LD      net/unix/unix.o
+  LD      net/unix/built-in.o
+  CC      drivers/hwtracing/coresight/coresight-qpdi.o
+  CC      net/sched/act_skbedit.o
+  CC      net/netfilter/xt_socket.o
+  CC      drivers/i2c/i2c-boardinfo.o
+  CC      drivers/hwtracing/coresight/coresight-hwevent.o
+  CC      net/sched/sch_fifo.o
+  CC      drivers/i2c/i2c-core.o
+  CC      drivers/hwtracing/coresight/coresight-dummy.o
+  LD      drivers/hwtracing/coresight/built-in.o
+  CC      net/netfilter/xt_state.o
+  CC      drivers/i2c/i2c-dev.o
+  CC      net/sched/sch_htb.o
+  CC      net/netfilter/xt_statistic.o
+  CC      net/wireless/core.o
+  CC      net/netfilter/xt_string.o
+  CC      net/netfilter/xt_time.o
+  CC      net/sched/sch_ingress.o
+  CC      drivers/i2c/i2c-mux.o
+  CC      net/netfilter/xt_u32.o
+  CC      net/sched/sch_prio.o
+  LD      drivers/i2c/algos/built-in.o
+  CC      drivers/i2c/busses/i2c-msm-v2.o
+  CC      net/wireless/sysfs.o
+  LD      net/netfilter/netfilter.o
+  LD      net/netfilter/nf_conntrack.o
+  LD      net/netfilter/nf_conntrack_h323.o
+  LD      net/netfilter/nf_nat.o
+  LD      net/netfilter/built-in.o
+  CC      net/sched/sch_multiq.o
+  LD      drivers/i2c/muxes/built-in.o
+  CC      net/wireless/radiotap.o
+  CC      net/sched/cls_u32.o
+  CC      net/wireless/util.o
+  LD      drivers/i2c/busses/built-in.o
+  LD      drivers/i2c/built-in.o
+  LD      drivers/idle/built-in.o
+  CC      drivers/iio/industrialio-core.o
+  CC      net/wireless/reg.o
+  CC      net/sched/cls_fw.o
+  CC      drivers/iio/industrialio-event.o
+  CC      net/sched/cls_flow.o
+  CC      drivers/iio/inkern.o
+  CC      net/xfrm/xfrm_policy.o
+  CC      net/sched/ematch.o
+  CC      net/wireless/scan.o
+  LD      drivers/iio/accel/built-in.o
+  CC      drivers/iio/adc/qcom-rradc.o
+  CC      drivers/iio/adc/qcom-tadc.o
+  CC      net/sched/em_cmp.o
+  LD      drivers/iio/adc/built-in.o
+  LD      drivers/iio/amplifiers/built-in.o
+  LD      drivers/iio/buffer/built-in.o
+  LD      drivers/iio/chemical/built-in.o
+  LD      drivers/iio/common/hid-sensors/built-in.o
+  LD      drivers/iio/common/ms_sensors/built-in.o
+  LD      drivers/iio/common/ssp_sensors/built-in.o
+  LD      drivers/iio/common/st_sensors/built-in.o
+  LD      drivers/iio/common/built-in.o
+  CC      net/sched/em_nbyte.o
+  LD      drivers/iio/dac/built-in.o
+  LD      drivers/iio/frequency/built-in.o
+  LD      drivers/iio/gyro/built-in.o
+  LD      drivers/iio/humidity/built-in.o
+  LD      drivers/iio/imu/inv_mpu6050/built-in.o
+  LD      drivers/iio/imu/built-in.o
+  LD      drivers/iio/light/built-in.o
+  LD      drivers/iio/magnetometer/built-in.o
+  LD      drivers/iio/orientation/built-in.o
+  LD      drivers/iio/potentiometer/built-in.o
+  LD      drivers/iio/pressure/built-in.o
+  LD      drivers/iio/proximity/built-in.o
+  LD      drivers/iio/temperature/built-in.o
+  LD      drivers/iio/trigger/built-in.o
+  LD      drivers/iio/industrialio.o
+  LD      drivers/iio/built-in.o
+  CC      drivers/input/input.o
+  CC      net/wireless/nl80211.o
+  CC      net/sched/em_u32.o
+  CC      net/xfrm/xfrm_state.o
+  CC      net/sched/em_meta.o
+  CC      drivers/input/input-compat.o
+  CC      net/sched/em_text.o
+  CC      drivers/input/input-mt.o
+  LD      net/sched/built-in.o
+  CC      net/compat.o
+  CC      net/xfrm/xfrm_hash.o
+  CC      drivers/input/ff-core.o
+  CC      net/xfrm/xfrm_input.o
+  CC      drivers/input/input-leds.o
+  CC      drivers/input/mousedev.o
+  CC      net/sysctl_net.o
+  CC      net/xfrm/xfrm_output.o
+  CC      drivers/input/evdev.o
+  CC      drivers/input/keyboard/atkbd.o
+  CC      drivers/input/keyboard/gpio_keys.o
+  CC      net/xfrm/xfrm_sysctl.o
+  CC      drivers/input/serio/serio.o
+  LD      drivers/input/keyboard/built-in.o
+  CC      net/xfrm/xfrm_replay.o
+  CC      drivers/input/misc/qpnp-power-on.o
+  CC      drivers/input/serio/libps2.o
+  CC      drivers/input/misc/uinput.o
+  CC      net/xfrm/xfrm_proc.o
+  LD      drivers/input/serio/built-in.o
+  CC      drivers/input/touchscreen/nubia_synaptics_dsx/synaptics_dsx_i2c.o
+  CC      net/xfrm/xfrm_algo.o
+  LD      drivers/input/misc/built-in.o
+  CC      net/wireless/mlme.o
+  CC      drivers/input/touchscreen/nubia_synaptics_dsx/synaptics_dsx_core.o
+  CC      drivers/iommu/iommu.o
+  CC      net/xfrm/xfrm_user.o
+  CC      drivers/iommu/iommu-traces.o
+  CC      net/wireless/ibss.o
+  CC      drivers/input/touchscreen/nubia_synaptics_dsx/synaptics_dsx_rmi_dev.o
+  CC      drivers/iommu/iommu-sysfs.o
+  CC      net/xfrm/xfrm_ipcomp.o
+  CC      drivers/input/touchscreen/nubia_synaptics_dsx/synaptics_dsx_fw_update.o
+  CC      drivers/iommu/msm_dma_iommu_mapping.o
+  CC      net/wireless/sme.o
+  CC      drivers/iommu/io-pgtable.o
+  LD      net/xfrm/built-in.o
+  LD      drivers/input/input-core.o
+  CC      drivers/irqchip/irqchip.o
+  CC      drivers/iommu/io-pgtable-arm.o
+  CC      drivers/irqchip/irq-gic.o
+  CC      drivers/input/touchscreen/nubia_synaptics_dsx/synaptics_dsx_test_reporting.o
+  CC      drivers/iommu/io-pgtable-fast.o
+  CC      net/wireless/chan.o
+  CC      drivers/irqchip/irq-gic-common.o
+  CC      drivers/iommu/dma-mapping-fast.o
+  CC      drivers/irqchip/irq-gic-v2m.o
+  LD      drivers/input/touchscreen/nubia_synaptics_dsx/built-in.o
+  LD      drivers/input/touchscreen/built-in.o
+  CC      drivers/irqchip/irq-gic-v3.o
+  LD      drivers/input/built-in.o
+  CC      drivers/leds/led-core.o
+  CC      drivers/iommu/of_iommu.o
+  CC      drivers/leds/led-class.o
+  CC      net/wireless/ethtool.o
+  CC      drivers/irqchip/irq-gic-v3-its.o
+  CC      drivers/iommu/iommu-debug.o
+  CC      drivers/leds/led-triggers.o
+  CC      drivers/irqchip/irq-gic-v3-its-pci-msi.o
+  CC      net/wireless/mesh.o
+  CC      drivers/leds/leds-qpnp.o
+  CC      drivers/irqchip/irq-gic-v3-its-platform-msi.o
+  CC      drivers/irqchip/msm_show_resume_irq.o
+  CC      drivers/iommu/arm-smmu.o
+  LD      drivers/irqchip/built-in.o
+  CC      drivers/leds/leds-qpnp-flash-v2.o
+  CC      net/wireless/ap.o
+  CC      drivers/leds/leds-qpnp-wled.o
+  CC      net/wireless/trace.o
+  CC      drivers/leds/leds-syscon.o
+  LD      drivers/iommu/built-in.o
+  CC      net/wireless/ocb.o
+  LD      drivers/lguest/built-in.o
+  LD      drivers/leds/trigger/built-in.o
+  CC      net/wireless/wext-core.o
+  LD      drivers/leds/built-in.o
+  LD      drivers/macintosh/built-in.o
+  CC      drivers/md/linear.o
+  LD      drivers/media/common/b2c2/built-in.o
+  LD      drivers/media/common/saa7146/built-in.o
+  LD      drivers/media/common/siano/built-in.o
+  LD      drivers/media/common/built-in.o
+  CC      drivers/md/md.o
+  CC      drivers/media/dvb-core/dvbdev.o
+  LD      drivers/media/dvb-frontends/built-in.o
+  CC      drivers/mfd/mfd-core.o
+  CC      drivers/media/dvb-core/dmxdev.o
+  CC      drivers/mfd/qcom-spmi-pmic.o
+  CC      drivers/mfd/qcom-i2c-pmic.o
+  CC      drivers/mfd/syscon.o
+  CC      drivers/mfd/msm-cdc-pinctrl.o
+  CC      drivers/media/dvb-core/dvb_demux.o
+  CC      drivers/mfd/msm-cdc-supply.o
+  CC      drivers/mfd/wcd9xxx-utils.o
+  CC      drivers/md/bitmap.o
+  CC      net/wireless/wext-proc.o
+  CC      drivers/media/dvb-core/dvb_filter.o
+  CC      net/wireless/wext-spy.o
+  CC      drivers/media/dvb-core/dvb_ca_en50221.o
+  CC      drivers/mfd/wcd9xxx-core.o
+  CC      drivers/md/dm-uevent.o
+  CC      net/wireless/wext-priv.o
+  CC      drivers/media/dvb-core/dvb_frontend.o
+  CC      drivers/mfd/wcd9xxx-irq.o
+  CC      net/wireless/regdb.o
+  CC      drivers/md/dm.o
+  CC      drivers/mfd/wcd9xxx-slimslave.o
+  LD      net/wireless/cfg80211.o
+  LD      net/wireless/built-in.o
+  LD      net/built-in.o
+  CC      drivers/media/dvb-core/dvb_net.o
+  CC      drivers/mfd/wcd9335-regmap.o
+  LD      drivers/misc/cb710/built-in.o
+  LD      drivers/misc/eeprom/built-in.o
+  LD      drivers/misc/lis3lv02d/built-in.o
+  LD      drivers/misc/mic/bus/built-in.o
+  LD      drivers/misc/mic/built-in.o
+  CC      drivers/misc/qcom/qdsp6v2/aac_in.o
+  CC      drivers/md/dm-table.o
+  CC      drivers/mfd/wcd9335-tables.o
+  CC      drivers/media/dvb-core/dvb_ringbuffer.o
+  CC      drivers/mfd/wcd934x-regmap.o
+  CC      drivers/misc/qcom/qdsp6v2/qcelp_in.o
+  CC      drivers/media/dvb-core/dvb_math.o
+  CC      drivers/mfd/wcd934x-tables.o
+  LD      drivers/mfd/built-in.o
+  CC      drivers/mmc/card/block.o
+  CC      drivers/misc/qcom/qdsp6v2/evrc_in.o
+  LD      drivers/media/dvb-core/dvb-core.o
+  LD      drivers/media/dvb-core/built-in.o
+  LD      drivers/media/firewire/built-in.o
+  LD      drivers/media/i2c/soc_camera/built-in.o
+  LD      drivers/media/i2c/built-in.o
+  LD      drivers/media/mmc/siano/built-in.o
+  LD      drivers/media/mmc/built-in.o
+  LD      drivers/media/pci/b2c2/built-in.o
+  LD      drivers/media/pci/ddbridge/built-in.o
+  LD      drivers/media/pci/dm1105/built-in.o
+  CC      drivers/md/dm-target.o
+  LD      drivers/media/pci/mantis/built-in.o
+  LD      drivers/media/pci/netup_unidvb/built-in.o
+  LD      drivers/media/pci/ngene/built-in.o
+  LD      drivers/media/pci/pluto2/built-in.o
+  LD      drivers/media/pci/pt1/built-in.o
+  LD      drivers/media/pci/pt3/built-in.o
+  LD      drivers/media/pci/saa7146/built-in.o
+  LD      drivers/media/pci/smipcie/built-in.o
+  LD      drivers/media/pci/ttpci/built-in.o
+  LD      drivers/media/pci/built-in.o
+  LD      drivers/media/platform/msm/broadcast/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/al3200/basic_setting_cmd.o
+  CC      drivers/misc/qcom/qdsp6v2/amrnb_in.o
+  CC      drivers/media/platform/msm/camera_v2/al3200/bulk_data_cmd.o
+  CC      drivers/md/dm-linear.o
+  CC      drivers/misc/qcom/qdsp6v2/g711mlaw_in.o
+  CC      drivers/media/platform/msm/camera_v2/al3200/camera_profile_cmd.o
+  CC      drivers/misc/qcom/qdsp6v2/g711alaw_in.o
+  CC      drivers/media/platform/msm/camera_v2/al3200/ispctrl_if_master.o
+  CC      drivers/md/dm-stripe.o
+  CC      drivers/misc/qcom/qdsp6v2/audio_utils.o
+  CC      drivers/mmc/card/queue.o
+  CC      drivers/md/dm-ioctl.o
+  CC      drivers/media/platform/msm/camera_v2/al3200/miniisp.o
+  CC      drivers/misc/qcom/qdsp6v2/audio_wma.o
+  CC      drivers/md/dm-io.o
+  CC      drivers/mmc/card/mmc_test.o
+  CC      drivers/misc/qcom/qdsp6v2/audio_wmapro.o
+  CC      drivers/media/platform/msm/camera_v2/al3200/miniisp_ctrl.o
+  CC      drivers/misc/qcom/qdsp6v2/audio_aac.o
+  CC      drivers/md/dm-kcopyd.o
+  CC      drivers/misc/qcom/qdsp6v2/audio_multi_aac.o
+  CC      drivers/media/platform/msm/camera_v2/al3200/operation_cmd.o
+  LD      drivers/mmc/card/mmc_block.o
+  LD      drivers/mmc/card/built-in.o
+  CC      drivers/mmc/core/core.o
+  CC      drivers/media/platform/msm/camera_v2/al3200/sys_manage_cmd.o
+  CC      drivers/misc/qcom/qdsp6v2/audio_alac.o
+  CC      drivers/md/dm-sysfs.o
+  LD      drivers/media/platform/msm/camera_v2/al3200/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/camera/camera.o
+  CC      drivers/misc/qcom/qdsp6v2/audio_ape.o
+  CC      drivers/md/dm-stats.o
+  CC      drivers/misc/qcom/qdsp6v2/audio_utils_aio.o
+  LD      drivers/media/platform/msm/camera_v2/camera/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/common/msm_camera_io_util.o
+  CC      drivers/md/dm-builtin.o
+  CC      drivers/media/platform/msm/camera_v2/common/cam_smmu_api.o
+  CC      drivers/misc/qcom/qdsp6v2/q6audio_v2.o
+  CC      drivers/md/dm-bufio.o
+  CC      drivers/misc/qcom/qdsp6v2/q6audio_v2_aio.o
+  CC      drivers/mmc/core/bus.o
+  CC      drivers/misc/qcom/qdsp6v2/audio_g711mlaw.o
+  CC      drivers/misc/qcom/qdsp6v2/audio_g711alaw.o
+  CC      drivers/mmc/core/host.o
+  CC      drivers/media/platform/msm/camera_v2/common/cam_hw_ops.o
+  CC      drivers/md/dm-crypt.o
+  CC      drivers/misc/qcom/qdsp6v2/audio_mp3.o
+  CC      drivers/media/platform/msm/camera_v2/common/cam_soc_api.o
+  CC      drivers/misc/qcom/qdsp6v2/audio_amrnb.o
+  CC      drivers/mmc/core/mmc.o
+  CC      drivers/misc/qcom/qdsp6v2/audio_amrwb.o
+  CC      drivers/md/dm-verity-fec.o
+  CC      drivers/misc/qcom/qdsp6v2/audio_amrwbplus.o
+  CC      drivers/media/platform/msm/camera_v2/common/msm_camera_tz_util.o
+  CC      drivers/md/dm-verity-target.o
+  CC      drivers/misc/qcom/qdsp6v2/audio_evrc.o
+  LD      drivers/media/platform/msm/camera_v2/common/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/fd/msm_fd_dev.o
+  CC      drivers/misc/qcom/qdsp6v2/audio_qcelp.o
+  CC      drivers/mmc/core/mmc_ops.o
+  CC      drivers/misc/qcom/qdsp6v2/amrwb_in.o
+  CC      drivers/media/platform/msm/camera_v2/fd/msm_fd_hw.o
+  CC      drivers/md/dm-req-crypt.o
+  CC      drivers/misc/qcom/qdsp6v2/audio_hwacc_effects.o
+  CC      drivers/mmc/core/sd.o
+  LD      drivers/media/platform/msm/camera_v2/fd/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/isp/msm_buf_mgr.o
+  CC      drivers/misc/qcom/qdsp6v2/ultrasound/usf.o
+  CC      drivers/md/dm-android-verity.o
+  CC      drivers/mmc/core/sd_ops.o
+  CC      drivers/misc/qcom/qdsp6v2/ultrasound/usfcdev.o
+  CC      drivers/media/platform/msm/camera_v2/isp/msm_isp_util.o
+  LD      drivers/md/md-mod.o
+  LD      drivers/md/dm-mod.o
+  LD      drivers/md/dm-verity.o
+  LD      drivers/md/built-in.o
+  LD      drivers/media/platform/msm/dvb/built-in.o
+  LD      drivers/media/platform/msm/dvb/adapter/built-in.o
+  LD      drivers/media/platform/msm/dvb/demux/built-in.o
+  CC      drivers/media/platform/msm/sde/rotator/sde_rotator_dev.o
+  CC      drivers/mmc/core/sdio.o
+  CC      drivers/misc/qcom/qdsp6v2/ultrasound/q6usm.o
+  LD      drivers/misc/qcom/qdsp6v2/ultrasound/built-in.o
+  LD      drivers/misc/qcom/qdsp6v2/built-in.o
+  LD      drivers/misc/qcom/built-in.o
+  CC      drivers/mmc/core/sdio_ops.o
+  LD      drivers/misc/ti-st/built-in.o
+  CC      drivers/misc/qseecom.o
+  CC      drivers/media/platform/msm/sde/rotator/sde_rotator_core.o
+  CC      drivers/media/platform/msm/camera_v2/isp/msm_isp_axi_util.o
+  CC      drivers/mmc/core/sdio_bus.o
+  CC      drivers/mmc/core/sdio_cis.o
+  CC      drivers/media/platform/msm/sde/rotator/sde_rotator_base.o
+  CC      drivers/mmc/core/sdio_io.o
+  CC      drivers/media/platform/msm/camera_v2/isp/msm_isp_stats_util.o
+  CC      drivers/mmc/core/sdio_irq.o
+  CC      drivers/media/platform/msm/sde/rotator/sde_rotator_formats.o
+  CC      drivers/media/platform/msm/sde/rotator/sde_rotator_util.o
+  CC      drivers/mmc/core/quirks.o
+  CC      drivers/media/platform/msm/camera_v2/isp/msm_isp48.o
+  CC      drivers/misc/hdcp.o
+  CC      drivers/media/platform/msm/sde/rotator/sde_rotator_io_util.o
+  CC      drivers/mmc/core/slot-gpio.o
+  CC      drivers/media/platform/msm/sde/rotator/sde_rotator_smmu.o
+  CC      drivers/media/platform/msm/camera_v2/isp/msm_isp47.o
+  CC      drivers/mmc/core/pwrseq.o
+  CC      drivers/misc/compat_qseecom.o
+  CC      drivers/media/platform/msm/sde/rotator/sde_rotator_r1_wb.o
+  CC      drivers/mmc/core/pwrseq_simple.o
+  CC      drivers/media/platform/msm/sde/rotator/sde_rotator_r1_pipe.o
+  CC      drivers/mmc/core/pwrseq_emmc.o
+  CC      drivers/mmc/core/debugfs.o
+  CC      drivers/media/platform/msm/sde/rotator/sde_rotator_r1_ctl.o
+  CC      drivers/media/platform/msm/camera_v2/isp/msm_isp46.o
+  CC      drivers/media/platform/msm/sde/rotator/sde_rotator_r1.o
+  LD      drivers/mmc/core/mmc_core.o
+  LD      drivers/mmc/core/built-in.o
+  CC      drivers/mmc/host/sdhci.o
+  CC      drivers/misc/uid_sys_stats.o
+  CC      drivers/media/platform/msm/sde/rotator/sde_rotator_r3.o
+  CC      drivers/misc/qpnp-misc.o
+  LD      drivers/misc/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/isp/msm_isp44.o
+  LD      drivers/media/platform/omap/built-in.o
+  LD      drivers/media/radio/built-in.o
+  CC      drivers/media/platform/msm/vidc/msm_v4l2_vidc.o
+  CC      drivers/media/platform/msm/sde/rotator/sde_rotator_sync.o
+  CC      drivers/media/platform/msm/sde/rotator/sde_rotator_debug.o
+  CC      drivers/media/platform/msm/vidc/msm_vidc_common.o
+  CC      drivers/mmc/host/sdhci-pltfm.o
+  CC      drivers/media/platform/msm/camera_v2/isp/msm_isp40.o
+  CC      drivers/media/platform/msm/sde/rotator/sde_rotator_r1_debug.o
+  CC      drivers/mmc/host/sdhci-msm.o
+  CC      drivers/media/platform/msm/sde/rotator/sde_rotator_r3_debug.o
+  LD      drivers/media/platform/msm/sde/rotator/built-in.o
+  LD      drivers/media/platform/msm/sde/built-in.o
+  LD      drivers/media/rc/keymaps/built-in.o
+  LD      drivers/media/rc/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/ispif/msm_ispif.o
+  CC      drivers/media/platform/msm/camera_v2/isp/msm_isp.o
+  LD      drivers/media/platform/msm/camera_v2/isp/built-in.o
+  CC      drivers/net/bonding/bond_main.o
+  LD      drivers/mmc/host/built-in.o
+  LD      drivers/mmc/built-in.o
+  LD      drivers/net/ethernet/3com/built-in.o
+  LD      drivers/net/ethernet/8390/built-in.o
+  LD      drivers/net/ethernet/adaptec/built-in.o
+  LD      drivers/net/ethernet/agere/built-in.o
+  LD      drivers/media/platform/msm/camera_v2/ispif/built-in.o
+  LD      drivers/net/ethernet/alteon/built-in.o
+  LD      drivers/net/ethernet/amd/built-in.o
+  LD      drivers/net/ethernet/arc/built-in.o
+  LD      drivers/net/ethernet/atheros/built-in.o
+  LD      drivers/net/ethernet/broadcom/built-in.o
+  LD      drivers/net/ethernet/brocade/built-in.o
+  LD      drivers/net/ethernet/cadence/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/jpeg_10/msm_jpeg_dev.o
+  LD      drivers/net/ethernet/cavium/liquidio/built-in.o
+  LD      drivers/net/ethernet/cavium/thunder/built-in.o
+  LD      drivers/net/ethernet/cavium/built-in.o
+  LD      drivers/net/ethernet/chelsio/built-in.o
+  LD      drivers/net/ethernet/cisco/built-in.o
+  LD      drivers/net/ethernet/dec/built-in.o
+  LD      drivers/net/ethernet/dlink/built-in.o
+  LD      drivers/net/ethernet/emulex/built-in.o
+  LD      drivers/net/ethernet/ezchip/built-in.o
+  LD      drivers/net/ethernet/hisilicon/built-in.o
+  LD      drivers/net/ethernet/hp/built-in.o
+  LD      drivers/net/ethernet/i825xx/built-in.o
+  LD      drivers/net/ethernet/intel/built-in.o
+  CC      drivers/net/ethernet/marvell/sky2.o
+  CC      drivers/media/platform/msm/camera_v2/jpeg_10/msm_jpeg_sync.o
+  CC      drivers/media/platform/msm/vidc/msm_vidc.o
+  CC      drivers/media/platform/msm/camera_v2/jpeg_10/msm_jpeg_core.o
+  CC      drivers/net/bonding/bond_3ad.o
+  CC      drivers/media/platform/msm/camera_v2/jpeg_10/msm_jpeg_hw.o
+  CC      drivers/media/platform/msm/vidc/msm_vdec.o
+  LD      drivers/net/ethernet/marvell/built-in.o
+  LD      drivers/net/ethernet/mellanox/built-in.o
+  LD      drivers/net/ethernet/micrel/built-in.o
+  LD      drivers/net/ethernet/microchip/built-in.o
+  CC      drivers/net/ethernet/msm/msm_rmnet_mhi.o
+  CC      drivers/media/platform/msm/camera_v2/jpeg_10/msm_jpeg_platform.o
+  CC      drivers/net/bonding/bond_alb.o
+  LD      drivers/media/platform/msm/camera_v2/jpeg_10/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/jpeg_dma/msm_jpeg_dma_dev.o
+  CC      drivers/net/ethernet/msm/rndis_ipa.o
+  CC      drivers/net/bonding/bond_sysfs.o
+  CC      drivers/media/platform/msm/vidc/msm_venc.o
+  CC      drivers/media/platform/msm/camera_v2/jpeg_dma/msm_jpeg_dma_hw.o
+  CC      drivers/net/bonding/bond_sysfs_slave.o
+  LD      drivers/net/ethernet/msm/built-in.o
+  LD      drivers/net/ethernet/myricom/built-in.o
+  LD      drivers/net/ethernet/natsemi/built-in.o
+  LD      drivers/net/ethernet/neterion/built-in.o
+  LD      drivers/net/ethernet/nvidia/built-in.o
+  LD      drivers/net/ethernet/oki-semi/built-in.o
+  LD      drivers/net/ethernet/packetengines/built-in.o
+  LD      drivers/net/ethernet/qlogic/built-in.o
+  LD      drivers/media/platform/msm/camera_v2/jpeg_dma/built-in.o
+  LD      drivers/net/ethernet/qualcomm/built-in.o
+  LD      drivers/net/ethernet/rdc/built-in.o
+  CC      drivers/net/bonding/bond_debugfs.o
+  CC      drivers/media/platform/msm/camera_v2/msm_buf_mgr/msm_generic_buf_mgr.o
+  LD      drivers/net/ethernet/realtek/built-in.o
+  LD      drivers/net/ethernet/renesas/built-in.o
+  LD      drivers/net/ethernet/rocker/built-in.o
+  LD      drivers/net/ethernet/samsung/built-in.o
+  LD      drivers/net/ethernet/seeq/built-in.o
+  LD      drivers/net/ethernet/silan/built-in.o
+  LD      drivers/net/ethernet/sis/built-in.o
+  CC      drivers/net/ethernet/smsc/smsc911x.o
+  CC      drivers/net/bonding/bond_netlink.o
+  LD      drivers/media/platform/msm/camera_v2/msm_buf_mgr/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/msm_vb2/msm_vb2.o
+  CC      drivers/net/bonding/bond_options.o
+  LD      drivers/net/ethernet/smsc/built-in.o
+  LD      drivers/net/ethernet/stmicro/built-in.o
+  LD      drivers/net/ethernet/sun/built-in.o
+  LD      drivers/net/ethernet/synopsys/built-in.o
+  LD      drivers/net/ethernet/tehuti/built-in.o
+  LD      drivers/net/ethernet/ti/built-in.o
+  LD      drivers/net/ethernet/via/built-in.o
+  LD      drivers/net/ethernet/wiznet/built-in.o
+  LD      drivers/net/ethernet/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/pproc/cpp/msm_cpp_soc.o
+  LD      drivers/media/platform/msm/camera_v2/msm_vb2/built-in.o
+  CC      drivers/media/tuners/tuner-xc2028.o
+  CC      drivers/media/platform/msm/vidc/msm_smem.o
+  CC      drivers/net/bonding/bond_procfs.o
+  CC      drivers/media/platform/msm/camera_v2/pproc/cpp/msm_cpp.o
+  LD      drivers/net/bonding/bonding.o
+  LD      drivers/net/bonding/built-in.o
+  CC      drivers/media/platform/msm/vidc/msm_vidc_debug.o
+  CC      drivers/net/phy/phy.o
+  CC      drivers/media/tuners/tuner-simple.o
+  CC      drivers/net/phy/phy_device.o
+  CC      drivers/media/tuners/tuner-types.o
+  CC      drivers/media/platform/msm/vidc/msm_vidc_res_parse.o
+  LD      drivers/media/platform/msm/camera_v2/pproc/cpp/built-in.o
+  LD      drivers/media/platform/msm/camera_v2/pproc/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/sensor/actuator/msm_actuator.o
+  CC      drivers/media/tuners/mt20xx.o
+  CC      drivers/net/phy/mdio_bus.o
+  CC      drivers/media/tuners/tda8290.o
+  LD      drivers/media/platform/msm/camera_v2/sensor/actuator/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/sensor/cci/msm_cci.o
+  CC      drivers/media/platform/msm/vidc/venus_hfi.o
+  LD      drivers/net/phy/libphy.o
+  LD      drivers/net/phy/built-in.o
+  CC      drivers/net/ppp/ppp_generic.o
+  CC      drivers/media/tuners/tda9887.o
+  LD      drivers/media/platform/msm/camera_v2/sensor/cci/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/sensor/csid/msm_csid.o
+  CC      drivers/media/tuners/tda827x.o
+  LD      drivers/media/platform/msm/camera_v2/sensor/csid/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/sensor/csiphy/msm_csiphy.o
+  CC      drivers/media/tuners/tda18271-maps.o
+  CC      drivers/net/ppp/ppp_async.o
+  LD      drivers/media/platform/msm/camera_v2/sensor/csiphy/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/sensor/eeprom/msm_eeprom.o
+  CC      drivers/media/tuners/tda18271-common.o
+  CC      drivers/media/tuners/tda18271-fe.o
+  CC      drivers/net/ppp/bsd_comp.o
+  LD      drivers/media/platform/msm/camera_v2/sensor/eeprom/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/sensor/flash/msm_flash.o
+  CC      drivers/net/ppp/ppp_deflate.o
+  CC      drivers/net/ppp/ppp_mppe.o
+  CC      drivers/media/platform/msm/vidc/hfi_response_handler.o
+  CC      drivers/media/tuners/xc5000.o
+  LD      drivers/media/platform/msm/camera_v2/sensor/flash/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/sensor/io/msm_camera_cci_i2c.o
+  CC      drivers/net/ppp/ppp_synctty.o
+  CC      drivers/media/platform/msm/camera_v2/sensor/io/msm_camera_qup_i2c.o
+  CC      drivers/net/ppp/pppox.o
+  CC      drivers/media/tuners/xc4000.o
+  CC      drivers/media/platform/msm/camera_v2/sensor/io/msm_camera_spi.o
+  CC      drivers/media/platform/msm/vidc/hfi_packetization.o
+  CC      drivers/media/platform/msm/camera_v2/sensor/io/msm_camera_dt_util.o
+  CC      drivers/net/ppp/pppoe.o
+  CC      drivers/media/tuners/mc44s803.o
+  CC      drivers/media/platform/msm/vidc/vidc_hfi.o
+  CC      drivers/media/platform/msm/camera_v2/sensor/io/msm_camera_tz_i2c.o
+  LD      drivers/media/tuners/tda18271.o
+  LD      drivers/media/tuners/built-in.o
+  CC      drivers/net/slip/slhc.o
+  CC      drivers/net/ppp/pppolac.o
+  CC      drivers/media/platform/msm/vidc/venus_boot.o
+  LD      drivers/media/platform/msm/camera_v2/sensor/io/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/sensor/ir_cut/msm_ir_cut.o
+  CC      drivers/net/ppp/pppopns.o
+  CC      drivers/media/platform/msm/vidc/msm_vidc_dcvs.o
+  LD      drivers/media/platform/msm/camera_v2/sensor/ir_cut/built-in.o
+  LD      drivers/net/slip/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/sensor/ir_led/msm_ir_led.o
+  CC      drivers/nfc/bcm2079x-i2c.o
+  LD      drivers/net/ppp/built-in.o
+  CC      drivers/net/usb/asix_devices.o
+  CC      drivers/media/platform/msm/vidc/governors/msm_vidc_dyn_gov.o
+  LD      drivers/media/platform/msm/camera_v2/sensor/ir_led/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/sensor/laser_led/msm_laser_led.o
+  LD      drivers/nfc/built-in.o
+  CC      drivers/net/usb/asix_common.o
+  CC      drivers/media/platform/msm/camera_v2/msm.o
+  LD      drivers/media/platform/msm/camera_v2/sensor/laser_led/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/sensor/ois/msm_ois.o
+  CC      drivers/media/platform/msm/vidc/governors/msm_vidc_table_gov.o
+  CC      drivers/net/usb/ax88172a.o
+  LD      drivers/media/platform/msm/camera_v2/sensor/ois/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/sensor/msm_sensor_init.o
+  CC      drivers/net/usb/ax88179_178a.o
+  LD      drivers/media/platform/msm/vidc/governors/msm-vidc-dyn-gov.o
+  LD      drivers/media/platform/msm/vidc/governors/msm-vidc-table-gov.o
+  LD      drivers/media/platform/msm/vidc/governors/built-in.o
+  CC      drivers/media/platform/msm/vidc/vmem/vmem.o
+  LD      drivers/media/usb/b2c2/built-in.o
+  LD      drivers/media/usb/dvb-usb/built-in.o
+  LD      drivers/media/usb/dvb-usb-v2/built-in.o
+  LD      drivers/media/usb/s2255/built-in.o
+  LD      drivers/media/usb/siano/built-in.o
+  LD      drivers/media/usb/stkwebcam/built-in.o
+  LD      drivers/media/usb/ttusb-budget/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/sensor/msm_sensor_driver.o
+  LD      drivers/media/usb/ttusb-dec/built-in.o
+  LD      drivers/media/usb/zr364xx/built-in.o
+  LD      drivers/media/usb/built-in.o
+  CC      drivers/net/usb/cdc_ether.o
+  CC      drivers/media/platform/msm/vidc/vmem/vmem_debugfs.o
+  CC      drivers/nubia_hw_version/nubia_hw_version.o
+  LD      drivers/media/platform/msm/vidc/vmem/msm-vidc-vmem.o
+  LD      drivers/media/platform/msm/vidc/vmem/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/sensor/msm_sensor.o
+  LD      drivers/media/platform/msm/vidc/msm-vidc.o
+  LD      drivers/media/platform/msm/vidc/built-in.o
+  CC      drivers/media/platform/msm/camera_v2/sensor/hi846_otp.o
+  CC      drivers/net/usb/net1080.o
+  LD      drivers/nubia_hw_version/built-in.o
+  LD      drivers/net/wireless/ath/built-in.o
+  LD      drivers/net/wireless/ath/wil6210/built-in.o
+  CC      drivers/net/wireless/cnss_genl/cnss_nl.o
+  CC      drivers/media/v4l2-core/v4l2-dev.o
+  CC      drivers/net/usb/cdc_subset.o
+  LD      drivers/media/platform/msm/camera_v2/sensor/built-in.o
+  LD      drivers/media/platform/msm/camera_v2/built-in.o
+  LD      drivers/media/platform/msm/built-in.o
+  CC      drivers/net/usb/zaurus.o
+  LD      drivers/media/platform/built-in.o
+  LD      drivers/net/wireless/cnss_genl/built-in.o
+  CC      drivers/net/wireless/cnss_prealloc/cnss_prealloc.o
+  CC      drivers/net/dummy.o
+  CC      drivers/media/v4l2-core/v4l2-ioctl.o
+  CC      drivers/net/usb/usbnet.o
+  LD      drivers/net/wireless/cnss_prealloc/built-in.o
+  CC      drivers/net/wireless/cnss_utils/cnss_utils.o
+  LD      drivers/net/wireless/realtek/built-in.o
+  LD      drivers/nvme/host/built-in.o
+  LD      drivers/nvme/built-in.o
+  CC      drivers/media/media-device.o
+  CC      drivers/media/v4l2-core/v4l2-device.o
+  LD      drivers/net/wireless/cnss_utils/built-in.o
+  LD      drivers/net/wireless/built-in.o
+  CC      drivers/net/usb/cdc_ncm.o
+  CC      drivers/of/base.o
+  CC      drivers/net/mii.o
+  CC      drivers/media/v4l2-core/v4l2-fh.o
+  CC      drivers/media/v4l2-core/v4l2-event.o
+  LD      drivers/net/usb/asix.o
+  LD      drivers/net/usb/built-in.o
+  CC      drivers/media/media-devnode.o
+  CC      drivers/net/Space.o
+  CC      drivers/of/device.o
+  CC      drivers/media/v4l2-core/v4l2-ctrls.o
+  CC      drivers/pci/access.o
+  CC      drivers/net/loopback.o
+  CC      drivers/of/platform.o
+  CC      drivers/net/tun.o
+  CC      drivers/pci/bus.o
+  CC      drivers/of/fdt.o
+  CC      drivers/pci/probe.o
+  CC      drivers/media/v4l2-core/v4l2-subdev.o
+  CC      drivers/of/fdt_address.o
+  CC      drivers/net/veth.o
+  CC      drivers/of/address.o
+  CC      drivers/media/v4l2-core/v4l2-clk.o
+  CC      drivers/pci/host-bridge.o
+  LD      drivers/net/built-in.o
+  CC      drivers/perf/arm_pmu.o
+  CC      drivers/media/v4l2-core/v4l2-async.o
+  CC      drivers/of/irq.o
+  CC      drivers/pci/remove.o
+  CC      drivers/media/v4l2-core/v4l2-compat-ioctl32.o
+  CC      drivers/of/of_net.o
+  CC      drivers/pci/pci.o
+  CC      drivers/perf/perf_event_armv8.o
+  LD      drivers/perf/built-in.o
+  CC      drivers/pci/pci-driver.o
+  CC      drivers/of/of_mdio.o
+  CC      drivers/media/v4l2-core/v4l2-of.o
+  CC      drivers/of/of_pci.o
+  CC      drivers/phy/phy-core.o
+  CC      drivers/pci/search.o
+  CC      drivers/of/of_pci_irq.o
+  CC      drivers/media/v4l2-core/vb2-trace.o
+  CC      drivers/phy/phy-qcom-ufs.o
+  CC      drivers/of/of_reserved_mem.o
+  CC      drivers/pci/pci-sysfs.o
+  CC      drivers/media/v4l2-core/v4l2-trace.o
+  CC      drivers/of/of_slimbus.o
+  CC      drivers/phy/phy-qcom-ufs-qmp-20nm.o
+  CC      drivers/pci/rom.o
+  CC      drivers/of/of_batterydata.o
+  CC      drivers/phy/phy-qcom-ufs-qmp-14nm.o
+  CC      drivers/pci/setup-res.o
+  CC      drivers/media/v4l2-core/v4l2-common.o
+  CC      drivers/phy/phy-qcom-ufs-qmp-v3.o
+  LD      drivers/of/built-in.o
+  CC      drivers/pinctrl/core.o
+  CC      drivers/phy/phy-qcom-ufs-qrbtc-v2.o
+  CC      drivers/pci/irq.o
+  CC      drivers/media/v4l2-core/v4l2-dv-timings.o
+  CC      drivers/phy/phy-qcom-ufs-qmp-v3-660.o
+  LD      drivers/phy/built-in.o
+  CC      drivers/platform/msm/qpnp-revid.o
+  CC      drivers/pinctrl/pinctrl-utils.o
+  CC      drivers/media/v4l2-core/v4l2-mem2mem.o
+  CC      drivers/pci/vpd.o
+  CC      drivers/pinctrl/pinmux.o
+  CC      drivers/platform/msm/qpnp-coincell.o
+  CC      drivers/pci/setup-bus.o
+  CC      drivers/platform/msm/gsi/gsi.o
+  CC      drivers/media/v4l2-core/videobuf2-core.o
+  CC      drivers/pinctrl/pinconf.o
+  CC      drivers/pinctrl/devicetree.o
+  CC      drivers/pci/vc.o
+  CC      drivers/pinctrl/pinconf-generic.o
+  CC      drivers/pci/proc.o
+  LD      drivers/pinctrl/freescale/built-in.o
+  LD      drivers/pinctrl/nomadik/built-in.o
+  CC      drivers/pinctrl/qcom/pinctrl-msm.o
+  CC      drivers/media/v4l2-core/videobuf2-v4l2.o
+  CC      drivers/pci/slot.o
+  CC      drivers/platform/msm/gsi/gsi_dbg.o
+  CC      drivers/pinctrl/qcom/pinctrl-msm8998.o
+  CC      drivers/pci/quirks.o
+  LD      drivers/media/v4l2-core/videodev.o
+  LD      drivers/media/v4l2-core/built-in.o
+  CC      drivers/pinctrl/qcom/pinctrl-sdm660.o
+  CC      drivers/media/media-entity.o
+  LD      drivers/platform/msm/gsi/built-in.o
+  CC      drivers/platform/msm/ipa/ipa_clients/ipa_usb.o
+  CC      drivers/pinctrl/qcom/pinctrl-wcd.o
+  LD      drivers/media/media.o
+  LD      drivers/media/built-in.o
+  LD      drivers/pinctrl/qcom/built-in.o
+  LD      drivers/pinctrl/built-in.o
+  CC      drivers/platform/msm/ipa/ipa_v2/ipa.o
+  CC      drivers/pci/msi.o
+  CC      drivers/platform/msm/mhi/mhi_main.o
+  CC      drivers/pci/setup-irq.o
+  CC      drivers/platform/msm/ipa/ipa_clients/odu_bridge.o
+  CC      drivers/pci/pci-acpi.o
+  CC      drivers/platform/msm/mhi/mhi_iface.o
+  CC      drivers/pci/pci-label.o
+  CC      drivers/platform/msm/mhi/mhi_init.o
+  CC      drivers/platform/msm/ipa/ipa_clients/ipa_mhi_client.o
+  CC      drivers/pci/syscall.o
+  CC      drivers/pci/of.o
+  CC      drivers/platform/msm/mhi/mhi_isr.o
+  CC      drivers/platform/msm/ipa/ipa_v2/ipa_debugfs.o
+  CC      drivers/pci/host/pci-msm.o
+  CC      drivers/platform/msm/mhi/mhi_mmio_ops.o
+  CC      drivers/platform/msm/ipa/ipa_clients/ipa_uc_offload.o
+  CC      drivers/platform/msm/mhi/mhi_ring_ops.o
+  CC      drivers/platform/msm/ipa/ipa_v2/ipa_hdr.o
+  LD      drivers/platform/msm/ipa/ipa_clients/built-in.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal.o
+  CC      drivers/platform/msm/mhi/mhi_states.o
+  CC      drivers/platform/msm/mhi/mhi_sys.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_reg.o
+  CC      drivers/platform/msm/ipa/ipa_v2/ipa_flt.o
+  CC      drivers/platform/msm/mhi/mhi_bhi.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_fltrt.o
+  CC      drivers/platform/msm/mhi/mhi_pm.o
+  CC      drivers/platform/msm/ipa/ipa_v2/ipa_rt.o
+  CC      drivers/platform/msm/mhi/mhi_ssr.o
+  CC      drivers/platform/msm/mhi/mhi_event.o
+  LD      drivers/platform/msm/ipa/ipa_v3/ipahal/ipa_hal.o
+  LD      drivers/platform/msm/ipa/ipa_v3/ipahal/built-in.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa.o
+  LD      drivers/platform/msm/mhi/built-in.o
+  CC      drivers/pnp/core.o
+  CC      drivers/platform/msm/ipa/ipa_v2/ipa_dp.o
+  LD      drivers/pci/host/built-in.o
+  LD      drivers/pci/built-in.o
+  CC      drivers/platform/msm/mhi_uci/mhi_uci.o
+  CC      drivers/pnp/card.o
+  LD      drivers/platform/msm/mhi_uci/built-in.o
+  CC      drivers/platform/msm/ipa/ipa_v2/ipa_client.o
+  CC      drivers/pnp/driver.o
+  CC      drivers/pnp/resource.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_debugfs.o
+  CC      drivers/platform/msm/ipa/ipa_v2/ipa_utils.o
+  CC      drivers/pnp/manager.o
+  CC      drivers/pnp/support.o
+  CC      drivers/platform/msm/ipa/ipa_api.o
+  CC      drivers/pnp/interface.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_hdr.o
+  CC      drivers/pnp/quirks.o
+  CC      drivers/pnp/system.o
+  CC      drivers/pnp/pnpacpi/core.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_flt.o
+  CC      drivers/power/power_supply_core.o
+  CC      drivers/pnp/pnpacpi/rsparser.o
+  CC      drivers/platform/msm/ipa/ipa_v2/ipa_nat.o
+  CC      drivers/power/power_supply_sysfs.o
+  LD      drivers/pnp/pnpacpi/pnp.o
+  LD      drivers/pnp/pnpacpi/built-in.o
+  LD      drivers/pnp/pnp.o
+  LD      drivers/pnp/built-in.o
+  CC      drivers/pwm/core.o
+  CC      drivers/power/power_supply_leds.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_rt.o
+  CC      drivers/power/qcom/lpm-stats.o
+  CC      drivers/pwm/sysfs.o
+  CC      drivers/platform/msm/ipa/ipa_v2/ipa_intf.o
+  CC      drivers/pwm/pwm-qpnp.o
+  CC      drivers/power/qcom/msm-core.o
+  CC      drivers/platform/msm/ipa/ipa_v2/teth_bridge.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_dp.o
+  LD      drivers/pwm/built-in.o
+  CC      drivers/regulator/core.o
+  CC      drivers/power/qcom/debug_core.o
+  CC      drivers/platform/msm/ipa/ipa_v2/ipa_interrupts.o
+  CC      drivers/power/qcom/apm.o
+  CC      drivers/platform/msm/ipa/ipa_v2/ipa_uc.o
+  LD      drivers/power/qcom/built-in.o
+  CC      drivers/power/reset/msm-poweroff.o
+  CC      drivers/platform/msm/ipa/ipa_v2/ipa_uc_wdi.o
+  CC      drivers/regulator/dummy.o
+  CC      drivers/power/reset/xgene-reboot.o
+  CC      drivers/regulator/fixed-helper.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_client.o
+  CC      drivers/power/reset/syscon-reboot.o
+  CC      drivers/regulator/helpers.o
+  LD      drivers/power/reset/built-in.o
+  CC      drivers/power/supply/qcom/qpnp-fg-gen3.o
+  CC      drivers/regulator/devres.o
+  CC      drivers/platform/msm/ipa/ipa_v2/ipa_dma.o
+  CC      drivers/regulator/of_regulator.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_utils.o
+  CC      drivers/platform/msm/ipa/ipa_v2/ipa_uc_mhi.o
+  CC      drivers/regulator/fixed.o
+  CC      drivers/power/supply/qcom/fg-memif.o
+  CC      drivers/regulator/proxy-consumer.o
+  CC      drivers/platform/msm/ipa/ipa_v2/ipa_mhi.o
+  CC      drivers/power/supply/qcom/fg-util.o
+  CC      drivers/regulator/mem-acc-regulator.o
+  CC      drivers/platform/msm/ipa/ipa_v2/ipa_uc_ntn.o
+  CC      drivers/power/supply/qcom/msm_bcl.o
+  CC      drivers/regulator/rpm-smd-regulator.o
+  CC      drivers/power/supply/qcom/bcl_peripheral.o
+  CC      drivers/platform/msm/ipa/ipa_v2/rmnet_ipa.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_nat.o
+  CC      drivers/regulator/qpnp-regulator.o
+  CC      drivers/power/supply/qcom/battery_current_limit.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_intf.o
+  CC      drivers/regulator/spm-regulator.o
+  CC      drivers/platform/msm/ipa/ipa_v2/ipa_qmi_service_v01.o
+  CC      drivers/platform/msm/ipa/ipa_v2/ipa_qmi_service.o
+  CC      drivers/platform/msm/ipa/ipa_v3/teth_bridge.o
+  CC      drivers/power/supply/qcom/step-chg-jeita.o
+  CC      drivers/regulator/cpr3-regulator.o
+  CC      drivers/power/supply/qcom/battery.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_interrupts.o
+  CC      drivers/platform/msm/ipa/ipa_v2/rmnet_ipa_fd_ioctl.o
+  CC      drivers/power/supply/qcom/qpnp-smb2.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_uc.o
+  LD      drivers/platform/msm/ipa/ipa_v2/ipat.o
+  LD      drivers/platform/msm/ipa/ipa_v2/built-in.o
+  CC      drivers/platform/msm/ipa/ipa_rm.o
+  CC      drivers/power/supply/qcom/smb-lib.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_uc_wdi.o
+  LD      drivers/platform/msm/msm_11ad/built-in.o
+  CC      drivers/power/supply/qcom/pmic-voter.o
+  CC      drivers/regulator/cpr3-util.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_dma.o
+  CC      drivers/regulator/cpr3-hmss-regulator.o
+  CC      drivers/reset/core.o
+  CC      drivers/power/supply/qcom/storm-watch.o
+  CC      drivers/power/supply/qcom/qpnp-qnovo.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_uc_mhi.o
+  LD      drivers/reset/built-in.o
+  CC      drivers/platform/msm/ipa/ipa_rm_dependency_graph.o
+  CC      drivers/regulator/cpr3-mmss-regulator.o
+  LD      drivers/power/supply/qcom/built-in.o
+  LD      drivers/power/supply/built-in.o
+  LD      drivers/power/power_supply.o
+  LD      drivers/power/built-in.o
+  CC      drivers/rtc/rtc-lib.o
+  CC      drivers/platform/msm/seemp_core/seemp_logk.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_mhi.o
+  CC      drivers/regulator/cprh-kbss-regulator.o
+  CC      drivers/platform/msm/seemp_core/seemp_ringbuf.o
+  CC      drivers/rtc/hctosys.o
+  CC      drivers/rtc/systohc.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_uc_ntn.o
+  CC      drivers/platform/msm/seemp_core/seemp_event_encoder.o
+  CC      drivers/rtc/class.o
+  CC      drivers/regulator/qpnp-labibb-regulator.o
+  LD      drivers/platform/msm/seemp_core/seemp_core.o
+  LD      drivers/platform/msm/seemp_core/built-in.o
+  CC      drivers/scsi/scsi.o
+  CC      drivers/platform/msm/ipa/ipa_v3/rmnet_ipa.o
+  CC      drivers/rtc/interface.o
+  CC      drivers/rtc/rtc-dev.o
+  CC      drivers/scsi/hosts.o
+  CC      drivers/regulator/qpnp-lcdb-regulator.o
+  CC      drivers/rtc/rtc-proc.o
+  CC      drivers/rtc/rtc-sysfs.o
+  CC      drivers/scsi/scsi_ioctl.o
+  CC      drivers/rtc/qpnp-rtc.o
+  CC      drivers/regulator/stub-regulator.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_qmi_service_v01.o
+  CC      drivers/scsi/scsicam.o
+  LD      drivers/rtc/rtc-core.o
+  LD      drivers/rtc/built-in.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_qmi_service.o
+  LD      drivers/regulator/built-in.o
+  CC      drivers/platform/msm/ipa/ipa_rm_peers_list.o
+  CC      drivers/sensors/sensors_ssc.o
+  CC      drivers/scsi/scsi_error.o
+  LD      drivers/sensors/built-in.o
+  CC      drivers/slimbus/slimbus.o
+  CC      drivers/platform/msm/ipa/ipa_rm_resource.o
+  CC      drivers/platform/msm/ipa/ipa_v3/rmnet_ipa_fd_ioctl.o
+  CC      drivers/slimbus/slim-msm.o
+  CC      drivers/scsi/scsi_lib.o
+  LD      drivers/platform/msm/ipa/ipa_v3/ipat.o
+  LD      drivers/platform/msm/ipa/ipa_v3/built-in.o
+  CC      drivers/platform/msm/ipa/ipa_rm_inactivity_timer.o
+  CC      drivers/slimbus/slim-msm-ngd.o
+  CC      drivers/platform/msm/sps/bam.o
+  LD      drivers/platform/msm/ipa/ipa_common
+  LD      drivers/platform/msm/ipa/built-in.o
+  CC      drivers/soc/qcom/msm_smem.o
+  LD      drivers/slimbus/built-in.o
+  CC      drivers/platform/msm/sps/sps_bam.o
+  CC      drivers/scsi/scsi_common.o
+  CC      drivers/scsi/constants.o
+  CC      drivers/soc/qcom/smem_debug.o
+  CC      drivers/scsi/scsi_lib_dma.o
+  CC      drivers/soc/qcom/msm_smd.o
+  CC      drivers/platform/msm/gpio-usbdetect.o
+  CC      drivers/scsi/scsi_scan.o
+  CC      drivers/platform/msm/usb_bam.o
+  CC      drivers/soc/qcom/smd_debug.o
+  CC      drivers/scsi/scsi_sysfs.o
+  CC      drivers/soc/qcom/smd_private.o
+  CC      drivers/platform/msm/sps/sps.o
+  CC      drivers/soc/qcom/smd_init_dt.o
+  CC      drivers/scsi/scsi_devinfo.o
+  CC      drivers/soc/qcom/smsm_debug.o
+  CC      drivers/soc/qcom/glink.o
+  CC      drivers/platform/msm/msm_ext_display.o
+  CC      drivers/scsi/scsi_sysctl.o
+  CC      drivers/soundwire/soundwire.o
+  CC      drivers/scsi/scsi_proc.o
+  CC      drivers/platform/msm/sps/sps_dma.o
+  CC      drivers/scsi/scsi_trace.o
+  CC      drivers/platform/msm/sps/sps_map.o
+  CC      drivers/soundwire/swr-wcd-ctrl.o
+  CC      drivers/platform/msm/sps/sps_mem.o
+  CC      drivers/scsi/scsi_logging.o
+  CC      drivers/platform/msm/sps/sps_rm.o
+  LD      drivers/platform/msm/sps/built-in.o
+  CC      drivers/scsi/scsi_pm.o
+  LD      drivers/platform/msm/built-in.o
+  LD      drivers/soundwire/built-in.o
+  LD      drivers/platform/built-in.o
+  CC      drivers/spi/spi.o
+  CC      drivers/spmi/spmi.o
+  CC      drivers/soc/qcom/glink_debugfs.o
+  CC      drivers/scsi/ufs/ufs-qcom.o
+  CC      drivers/soc/qcom/glink_ssr.o
+  CC      drivers/spmi/spmi-pmic-arb.o
+  CC      drivers/scsi/ufs/ufs-qcom-ice.o
+  CC      drivers/spi/spidev.o
+  CC      drivers/soc/qcom/glink_loopback_server.o
+  CC      drivers/spmi/virtspmi-pmic-arb.o
+  CC      drivers/scsi/ufs/ufshcd.o
+  CC      drivers/spi/spi-qup.o
+  LD      drivers/spmi/built-in.o
+  CC      drivers/staging/staging.o
+  CC      drivers/soc/qcom/glink_smd_xprt.o
+  CC      drivers/staging/android/ion/ion.o
+  CC      drivers/spi/spi_qsd.o
+  CC      drivers/soc/qcom/glink_smem_native_xprt.o
+  CC      drivers/staging/android/ion/ion_heap.o
+  LD      drivers/spi/built-in.o
+  CC      drivers/scsi/sd.o
+  CC      drivers/soc/qcom/glink_spi_xprt.o
+  CC      drivers/staging/android/ion/ion_page_pool.o
+  CC      drivers/staging/android/ion/ion_system_heap.o
+  CC      drivers/soc/qcom/smem_log.o
+  CC      drivers/scsi/ufs/ufs_quirks.o
+  CC      drivers/soc/qcom/sysmon-glink.o
+  LD      drivers/staging/iio/accel/built-in.o
+  LD      drivers/staging/iio/adc/built-in.o
+  CC      drivers/staging/android/ion/ion_carveout_heap.o
+  LD      drivers/staging/iio/addac/built-in.o
+  LD      drivers/staging/iio/cdc/built-in.o
+  LD      drivers/staging/iio/frequency/built-in.o
+  LD      drivers/staging/iio/gyro/built-in.o
+  LD      drivers/staging/iio/impedance-analyzer/built-in.o
+  LD      drivers/staging/iio/light/built-in.o
+  LD      drivers/staging/iio/magnetometer/built-in.o
+  LD      drivers/staging/iio/meter/built-in.o
+  LD      drivers/staging/iio/resolver/built-in.o
+  LD      drivers/staging/iio/trigger/built-in.o
+  LD      drivers/staging/iio/built-in.o
+  CC      drivers/staging/android/ashmem.o
+  CC      drivers/scsi/ufs/ufshcd-pltfrm.o
+  CC      drivers/staging/android/ion/ion_chunk_heap.o
+  CC      drivers/soc/qcom/sysmon-qmi.o
+  CC      drivers/staging/android/timed_output.o
+  CC      drivers/staging/android/ion/ion_cma_heap.o
+  CC      drivers/scsi/ufs/ufs-debugfs.o
+  CC      drivers/soc/qcom/smp2p.o
+  CC      drivers/staging/android/timed_gpio.o
+  CC      drivers/staging/android/ion/ion_cma_secure_heap.o
+  CC      drivers/scsi/ufs/ufs-qcom-debugfs.o
+  LD      drivers/staging/media/built-in.o
+  CC      drivers/switch/switch_class.o
+  LD      drivers/scsi/ufs/built-in.o
+  CC      drivers/soc/qcom/smp2p_loopback.o
+  CC      drivers/scsi/sg.o
+  CC      drivers/staging/android/ion/compat_ion.o
+  LD      drivers/switch/built-in.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_assoc.o
+  CC      drivers/staging/android/ion/msm/msm_ion.o
+  CC      drivers/soc/qcom/smp2p_debug.o
+  CC      drivers/soc/qcom/smp2p_sleepstate.o
+  CC      drivers/soc/qcom/qmi_interface.o
+  CC      drivers/staging/android/ion/msm/compat_msm_ion.o
+  CC      drivers/scsi/ch.o
+  LD      drivers/staging/android/ion/msm/built-in.o
+  CC      drivers/staging/android/ion/ion_system_secure_heap.o
+  LD      drivers/scsi/scsi_mod.o
+  LD      drivers/scsi/sd_mod.o
+  CC      drivers/soc/qcom/rpm-smd.o
+  LD      drivers/scsi/built-in.o
+  CC      drivers/staging/android/lowmemorykiller.o
+  LD      drivers/staging/android/ion/built-in.o
+  CC      drivers/soc/qcom/rpm-smd-debug.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_cfg.o
+  CC      drivers/soc/qcom/ipc_router_smd_xprt.o
+  CC      drivers/staging/android/sync.o
+  CC      drivers/soc/qcom/ipc_router_glink_xprt.o
+  CC      drivers/thermal/thermal_core.o
+  CC      drivers/soc/qcom/spcom.o
+  CC      drivers/staging/android/sync_debug.o
+  CC      drivers/staging/android/sw_sync.o
+  CC      drivers/staging/android/oneshot_sync.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_data_stall_detection.o
+  CC      drivers/soc/qcom/spss_utils.o
+  CC      drivers/soc/qcom/memshare/heap_mem_ext_v01.o
+  CC      drivers/soc/qcom/memshare/msm_memshare.o
+  LD      drivers/staging/android/built-in.o
+  CC      drivers/thermal/thermal_hwmon.o
+  CC      drivers/soc/qcom/msm_bus/msm_bus_core.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_driver_ops.o
+  CC      drivers/thermal/of-thermal.o
+  CC      drivers/soc/qcom/msm_bus/msm_bus_client_api.o
+  LD      drivers/soc/qcom/memshare/built-in.o
+  CC      drivers/soc/qcom/qdsp6v2/apr.o
+  CC      drivers/thermal/step_wise.o
+  CC      drivers/soc/qcom/msm_bus/msm_bus_of.o
+  CC      drivers/thermal/cpu_cooling.o
+  CC      drivers/soc/qcom/qdsp6v2/apr_v2.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_ftm.o
+  CC      drivers/soc/qcom/msm_bus/msm_bus_rpm_smd.o
+  CC      drivers/soc/qcom/qdsp6v2/apr_tal_glink.o
+  CC      drivers/soc/qcom/msm_bus/msm_bus_fabric_adhoc.o
+  LD      drivers/thermal/samsung/built-in.o
+  CC      drivers/thermal/qpnp-temp-alarm.o
+  CC      drivers/soc/qcom/qdsp6v2/voice_svc.o
+  CC      drivers/thermal/qpnp-adc-tm.o
+  CC      drivers/soc/qcom/qdsp6v2/msm_audio_ion.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_hostapd.o
+  CC      drivers/soc/qcom/msm_bus/msm_bus_arb_adhoc.o
+  CC      drivers/soc/qcom/msm_bus/msm_bus_rules.o
+  CC      drivers/soc/qcom/qdsp6v2/adsp-loader.o
+  CC      drivers/soc/qcom/qdsp6v2/audio_ssr.o
+  CC      drivers/thermal/msm-tsens.o
+  CC      drivers/soc/qcom/msm_bus/msm_bus_bimc_adhoc.o
+  CC      drivers/soc/qcom/qdsp6v2/audio_pdr.o
+  CC      drivers/soc/qcom/qdsp6v2/audio_notifier.o
+  CC      drivers/soc/qcom/msm_bus/msm_bus_noc_adhoc.o
+  LD      drivers/soc/qcom/qdsp6v2/built-in.o
+  CC      drivers/tty/tty_io.o
+  CC      drivers/thermal/msm_thermal.o
+  CC      drivers/soc/qcom/msm_bus/msm_bus_of_adhoc.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_ioctl.o
+  CC      drivers/soc/qcom/msm_bus/msm_buspm_coresight_adhoc.o
+  CC      drivers/soc/qcom/msm_bus/msm_bus_dbg.o
+  CC      drivers/tty/n_tty.o
+  LD      drivers/soc/qcom/msm_bus/built-in.o
+  CC      drivers/soc/qcom/msm_glink_pkt.o
+  CC      drivers/tty/tty_ioctl.o
+  CC      drivers/thermal/msm_thermal-dev.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_main.o
+  CC      drivers/soc/qcom/subsys-pil-tz.o
+  CC      drivers/thermal/lmh_interface.o
+  CC      drivers/tty/tty_ldisc.o
+  CC      drivers/soc/qcom/pil-q6v5.o
+  CC      drivers/thermal/lmh_lite.o
+  CC      drivers/tty/tty_buffer.o
+  CC      drivers/soc/qcom/pil-msa.o
+  CC      drivers/tty/tty_port.o
+  CC      drivers/thermal/msm_lmh_dcvs.o
+  CC      drivers/soc/qcom/pil-q6v5-mss.o
+  CC      drivers/tty/tty_mutex.o
+  CC      drivers/soc/qcom/peripheral-loader.o
+  LD      drivers/thermal/thermal_sys.o
+  LD      drivers/thermal/built-in.o
+  CC      drivers/uio/uio.o
+  CC      drivers/tty/tty_ldsem.o
+  CC      drivers/tty/pty.o
+  CC      drivers/uio/msm_sharedmem/msm_sharedmem.o
+  CC      drivers/tty/tty_audit.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_memdump.o
+  CC      drivers/soc/qcom/msm_performance.o
+  CC      drivers/uio/msm_sharedmem/remote_filesystem_access_v01.o
+  CC      drivers/tty/sysrq.o
+  CC      drivers/uio/msm_sharedmem/sharedmem_qmi.o
+  LD      drivers/uio/msm_sharedmem/built-in.o
+  LD      drivers/uio/built-in.o
+  LD      drivers/tty/ipwireless/built-in.o
+  CC      drivers/soc/qcom/subsystem_notif.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_oemdata.o
+  CC      drivers/tty/serial/serial_core.o
+  CC      drivers/usb/common/common.o
+  CC      drivers/soc/qcom/subsystem_restart.o
+  LD      drivers/usb/common/usb-common.o
+  LD      drivers/usb/common/built-in.o
+  CC      drivers/usb/core/usb.o
+  CC      drivers/tty/serial/msm_serial_hs.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_packet_filter.o
+  CC      drivers/soc/qcom/ramdump.o
+  CC      drivers/usb/core/hub.o
+  CC      drivers/soc/qcom/qpnp-haptic.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_power.o
+  CC      drivers/tty/serial/msm_smd_tty.o
+  CC      drivers/usb/core/hcd.o
+  CC      drivers/soc/qcom/msm-spm.o
+  LD      drivers/tty/serial/built-in.o
+  LD      drivers/tty/vt/built-in.o
+  LD      drivers/tty/built-in.o
+  CC      drivers/usb/dwc3/core.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_regulatory.o
+  CC      drivers/soc/qcom/spm_devices.o
+  CC      drivers/soc/qcom/scm.o
+  CC      drivers/usb/core/urb.o
+  CC      drivers/usb/dwc3/debug.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_request_manager.o
+  CC      drivers/usb/dwc3/trace.o
+  CC      drivers/usb/core/message.o
+  CC      drivers/soc/qcom/scm-boot.o
+  CC      drivers/usb/dwc3/host.o
+  CC      drivers/soc/qcom/watchdog_v2.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_scan.o
+  CC      drivers/usb/dwc3/gadget.o
+  CC      drivers/soc/qcom/memory_dump_v2.o
+  CC      drivers/usb/core/driver.o
+  CC      drivers/soc/qcom/irq-helper.o
+  CC      drivers/soc/qcom/tracer_pkt.o
+  CC      drivers/usb/dwc3/ep0.o
+  CC      drivers/usb/core/config.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_softap_tx_rx.o
+  CC      drivers/soc/qcom/icnss.o
+  CC      drivers/usb/dwc3/debugfs.o
+  CC      drivers/usb/core/file.o
+  CC      drivers/usb/core/buffer.o
+  CC      drivers/usb/dwc3/dwc3-pci.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_tx_rx.o
+  CC      drivers/usb/core/sysfs.o
+  CC      drivers/usb/dwc3/dwc3-qcom.o
+  CC      drivers/usb/dwc3/dwc3-msm.o
+  CC      drivers/usb/core/endpoint.o
+  CC      drivers/soc/qcom/wlan_firmware_service_v01.o
+  CC      drivers/usb/core/devio.o
+  CC      drivers/soc/qcom/icnss_utils.o
+  CC      drivers/soc/qcom/socinfo.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_trace.o
+  CC      drivers/usb/dwc3/dbm.o
+  CC      drivers/soc/qcom/service-notifier.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_wext.o
+  LD      drivers/usb/dwc3/dwc3.o
+  LD      drivers/usb/dwc3/built-in.o
+  CC      drivers/soc/qcom/secure_buffer.o
+  CC      drivers/usb/core/notify.o
+  CC      drivers/usb/gadget/usbstring.o
+  CC      drivers/soc/qcom/mpm-of.o
+  CC      drivers/usb/core/generic.o
+  CC      drivers/usb/gadget/config.o
+  CC      drivers/usb/core/quirks.o
+  CC      drivers/soc/qcom/event_timer.o
+  CC      drivers/usb/gadget/epautoconf.o
+  CC      drivers/usb/core/devices.o
+  CC      drivers/usb/gadget/composite.o
+  CC      drivers/soc/qcom/msm_rq_stats.o
+  CC      drivers/usb/core/port.o
+  CC      drivers/soc/qcom/boot_stats.o
+  CC      drivers/usb/core/hcd-pci.o
+  CC      drivers/soc/qcom/avtimer.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_wmm.o
+  CC      drivers/usb/gadget/functions.o
+  CC      drivers/usb/core/usb-acpi.o
+  CC      drivers/soc/qcom/remoteqdss.o
+  CC      drivers/usb/gadget/configfs.o
+  CC      drivers/soc/qcom/service-locator.o
+  LD      drivers/usb/core/usbcore.o
+  LD      drivers/usb/core/built-in.o
+  CC      drivers/soc/qcom/rpm_rbcpr_stats_v2.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_wowl.o
+  CC      drivers/soc/qcom/rpm_stats.o
+  LD      drivers/video/backlight/built-in.o
+  CC      drivers/video/fbdev/core/fb_notify.o
+  CC      drivers/usb/gadget/u_f.o
+  CC      drivers/soc/qcom/rpm_master_stat.o
+  CC      drivers/video/fbdev/core/fb_cmdline.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_sysfs.o
+  CC      drivers/soc/qcom/rpm_rail_stats.o
+  CC      drivers/usb/gadget/function/u_ether.o
+  CC      drivers/video/fbdev/core/fbmem.o
+  CC      drivers/soc/qcom/system_stats.o
+  CC      drivers/soc/qcom/rpm_log.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_debugfs.o
+  CC      drivers/usb/gadget/function/f_ncm.o
+  CC      drivers/soc/qcom/qsee_ipc_irq_bridge.o
+  CC      drivers/video/fbdev/core/fbmon.o
+  CC      drivers/soc/qcom/wcd-dsp-glink.o
+  CC      drivers/usb/gadget/function/f_mass_storage.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_debugfs_llstat.o
+  CC      drivers/soc/qcom/smcinvoke.o
+  CC      drivers/video/fbdev/core/fbcmap.o
+  CC      drivers/soc/qcom/early_random.o
+  LD      drivers/soc/qcom/built-in.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_debugfs_csr.o
+  CC      drivers/video/fbdev/core/fbsysfs.o
+  LD      drivers/soc/built-in.o
+  CC      drivers/video/logo/logo.o
+  CC      drivers/usb/gadget/function/storage_common.o
+  LOGO    drivers/video/logo/logo_linux_clut224.c
+  LOGO    drivers/video/logo/logo_linux_mono.c
+  LOGO    drivers/video/logo/logo_superh_mono.c
+  LOGO    drivers/video/logo/clut_vga16.c
+  LOGO    drivers/video/logo/logo_blackfin_vga16.c
+  LOGO    drivers/video/logo/logo_linux_vga16.c
+  LOGO    drivers/video/logo/logo_superh_vga16.c
+  LOGO    drivers/video/logo/logo_blackfin_clut224.c
+  LOGO    drivers/video/logo/logo_dec_clut224.c
+  CC      drivers/video/fbdev/core/modedb.o
+  LOGO    drivers/video/logo/logo_m32r_clut224.c
+  LOGO    drivers/video/logo/logo_mac_clut224.c
+  LOGO    drivers/video/logo/logo_parisc_clut224.c
+  LOGO    drivers/video/logo/logo_sgi_clut224.c
+  LOGO    drivers/video/logo/logo_spe_clut224.c
+  LOGO    drivers/video/logo/logo_sun_clut224.c
+  LOGO    drivers/video/logo/logo_superh_clut224.c
+  CC      drivers/video/logo/logo_linux_clut224.o
+  LD      drivers/video/logo/built-in.o
+  CC      drivers/video/fbdev/msm/mdss_mdp.o
+  CC      drivers/usb/gadget/function/f_fs.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_debugfs_connect.o
+  CC      drivers/video/fbdev/core/fbcvt.o
+  CC      drivers/video/fbdev/core/cfbfillrect.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_debugfs_offload.o
+  CC      drivers/video/fbdev/core/cfbcopyarea.o
+  CC      drivers/usb/gadget/function/f_midi.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_debugfs_roam.o
+  CC      drivers/video/fbdev/core/cfbimgblt.o
+  CC      drivers/video/fbdev/msm/mdss_mdp_ctl.o
+  CC      drivers/usb/gadget/function/f_hid.o
+  LD      drivers/video/fbdev/core/fb.o
+  LD      drivers/video/fbdev/core/built-in.o
+  LD      drivers/video/fbdev/omap2/displays-new/built-in.o
+  LD      drivers/video/fbdev/omap2/dss/built-in.o
+  LD      drivers/video/fbdev/omap2/built-in.o
+  CC      drivers/usb/host/pci-quirks.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_lpass.o
+  CC      drivers/usb/gadget/function/f_mtp.o
+  CC      drivers/usb/host/ehci-hcd.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_napi.o
+  CC      drivers/usb/gadget/function/f_ptp.o
+  CC      drivers/usb/gadget/function/f_audio_source.o
+  CC      drivers/video/fbdev/msm/mdss_mdp_pipe.o
+  CC      drivers/usb/gadget/function/f_accessory.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_ipa.o
+  CC      drivers/usb/host/ehci-pci.o
+  CC      drivers/usb/gadget/function/f_diag.o
+  CC      drivers/usb/host/ehci-platform.o
+  CC      drivers/video/fbdev/msm/mdss_mdp_util.o
+  CC      drivers/usb/host/ohci-hcd.o
+  CC      drivers/usb/gadget/function/f_gsi.o
+  CC      drivers/video/fbdev/msm/dsi_status_6g.o
+  CC      drivers/video/fbdev/msm/mdss_mdp_pp.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_cfg80211.o
+  CC      drivers/usb/host/ohci-pci.o
+  CC      drivers/usb/gadget/function/rndis.o
+  CC      drivers/usb/host/ohci-platform.o
+  CC      drivers/usb/host/xhci.o
+  CC      drivers/usb/gadget/function/f_cdev.o
+  CC      drivers/video/fbdev/msm/mdss_mdp_pp_debug.o
+  CC      drivers/usb/gadget/function/f_qdss.o
+  CC      drivers/video/fbdev/msm/mdss_mdp_pp_cache_config.o
+  CC      drivers/usb/gadget/function/u_qdss.o
+  CC      drivers/usb/host/xhci-mem.o
+  CC      drivers/usb/gadget/function/f_ccid.o
+  CC      drivers/video/fbdev/msm/mdss_mdp_intf_video.o
+  LD      drivers/usb/gadget/function/usb_f_ncm.o
+  LD      drivers/usb/gadget/function/usb_f_mass_storage.o
+  LD      drivers/usb/gadget/function/usb_f_fs.o
+  LD      drivers/usb/gadget/function/usb_f_midi.o
+  LD      drivers/usb/gadget/function/usb_f_hid.o
+  LD      drivers/usb/gadget/function/usb_f_mtp.o
+  LD      drivers/usb/gadget/function/usb_f_ptp.o
+  LD      drivers/usb/gadget/function/usb_f_audio_source.o
+  LD      drivers/usb/gadget/function/usb_f_accessory.o
+  LD      drivers/usb/gadget/function/usb_f_diag.o
+  LD      drivers/usb/gadget/function/usb_f_gsi.o
+  LD      drivers/usb/gadget/function/usb_f_cdev.o
+  LD      drivers/usb/gadget/function/usb_f_qdss.o
+  LD      drivers/usb/gadget/function/usb_f_ccid.o
+  LD      drivers/usb/gadget/function/built-in.o
+  LD      drivers/usb/gadget/legacy/built-in.o
+  CC      drivers/usb/gadget/udc/udc-core.o
+  CC      drivers/usb/host/xhci-ring.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_ext_scan.o
+  CC      drivers/video/fbdev/msm/mdss_mdp_intf_cmd.o
+  LD      drivers/usb/gadget/udc/built-in.o
+  CC      drivers/usb/gadget/debug.o
+  LD      drivers/usb/gadget/libcomposite.o
+  LD      drivers/usb/gadget/built-in.o
+  CC      drivers/usb/isp1760/isp1760-core.o
+  CC      drivers/usb/isp1760/isp1760-if.o
+  CC      drivers/usb/host/xhci-hub.o
+  CC      drivers/usb/isp1760/isp1760-hcd.o
+  CC      drivers/video/fbdev/msm/mdss_mdp_intf_writeback.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_stats.o
+  CC      drivers/usb/host/xhci-dbg.o
+  CC      drivers/video/fbdev/msm/mdss_rotator.o
+  LD      drivers/usb/isp1760/isp1760.o
+  LD      drivers/usb/isp1760/built-in.o
+  CC      drivers/usb/misc/ehset.o
+  CC      drivers/usb/host/xhci-trace.o
+  LD      drivers/usb/misc/built-in.o
+  CC      drivers/video/display_timing.o
+  CC      drivers/video/fbdev/amba-clcd.o
+  CC      drivers/usb/host/xhci-pci.o
+  CC      drivers/usb/host/xhci-plat.o
+  CC      drivers/video/fbdev/msm/mdss_mdp_overlay.o
+  CC      drivers/usb/pd/policy_engine.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_p2p.o
+  LD      drivers/usb/host/xhci-hcd.o
+  LD      drivers/usb/host/xhci-plat-hcd.o
+  LD      drivers/usb/host/built-in.o
+  CC      drivers/usb/phy/phy.o
+  CC      drivers/usb/phy/of.o
+  CC      drivers/usb/phy/otg-wakelock.o
+  CC      drivers/usb/pd/qpnp-pdphy.o
+  CC      drivers/usb/phy/class-dual-role.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_green_ap.o
+  LD      drivers/usb/pd/built-in.o
+  CC      drivers/video/videomode.o
+  CC      drivers/video/fbdev/msm/mdss_mdp_layer.o
+  CC      drivers/usb/phy/phy-generic.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_nan.o
+  CC      drivers/usb/phy/phy-msm-ssusb-qmp.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_tdls.o
+  CC      drivers/usb/phy/phy-msm-qusb.o
+  CC      drivers/video/fbdev/msm/mdss_mdp_splash_logo.o
+  CC      drivers/usb/phy/phy-msm-qusb-v2.o
+  CC      drivers/usb/storage/scsiglue.o
+  CC      drivers/video/fbdev/msm/mdss_mdp_cdm.o
+  LD      drivers/usb/phy/built-in.o
+  CC      drivers/video/of_display_timing.o
+  CC      drivers/usb/storage/protocol.o
+  CC      drivers/video/fbdev/msm/mdss_smmu.o
+  CC      drivers/video/of_videomode.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_tsf.o
+  CC      drivers/usb/storage/transport.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_disa.o
+  CC      drivers/video/fbdev/msm/mdss_mdp_wfd.o
+  CC      drivers/usb/storage/usb.o
+  CC      drivers/video/fbdev/msm/mdss_mdp_pp_v1_7.o
+  CC      drivers/video/fbdev/msm/mdss_mdp_pp_v3.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_subnet_detect.o
+  CC      drivers/video/fbdev/msm/mdss_mdp_pp_common.o
+  CC      drivers/usb/storage/initializers.o
+  CC      drivers/video/fbdev/msm/mdss_mdp_pp_stub.o
+  CC      drivers/usb/storage/sierra_ms.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_spectral.o
+  CC      drivers/video/fbdev/msm/mdss_mdp_debug.o
+  CC      drivers/usb/storage/option_ms.o
+  CC      drivers/staging/qcacld-3.0/core/hdd/src/wlan_hdd_apf.o
+  CC      drivers/usb/storage/usual-tables.o
+  CC      drivers/video/fbdev/msm/mdss_debug.o
+  LD      drivers/usb/storage/usb-storage.o
+  LD      drivers/usb/storage/built-in.o
+  LD      drivers/usb/built-in.o
+  CC      drivers/staging/qcacld-3.0/core/utils/epping/src/epping_main.o
+  CC      drivers/video/fbdev/msm/mdss_debug_xlog.o
+  CC      drivers/staging/qcacld-3.0/core/utils/epping/src/epping_txrx.o
+  CC      drivers/video/fbdev/msm/mdss_dsi.o
+  CC      drivers/staging/qcacld-3.0/core/utils/epping/src/epping_tx.o
+  CC      drivers/video/fbdev/msm/mdss_dsi_host.o
+  CC      drivers/video/fbdev/msm/mdss_dsi_cmd.o
+  CC      drivers/staging/qcacld-3.0/core/utils/epping/src/epping_rx.o
+  CC      drivers/staging/qcacld-3.0/core/utils/epping/src/epping_helper.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/cfg/cfg_api.o
+  CC      drivers/video/fbdev/msm/mdss_dsi_status.o
+  CC      drivers/video/fbdev/msm/mdss_dsi_panel.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/cfg/cfg_param_name.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/cfg/cfg_proc_msg.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/cfg/cfg_send_msg.o
+  CC      drivers/video/fbdev/msm/msm_mdss_io_8974.o
+  CC      drivers/video/fbdev/msm/mdss_dsi_phy.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/dph/dph_hash_table.o
+  CC      drivers/video/fbdev/msm/mdss_dsi_phy_v3.o
+  CC      drivers/video/fbdev/msm/mdss_dsi_clk.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_aid_mgmt.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_admit_control.o
+  CC      drivers/video/fbdev/msm/mdss_panel.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_api.o
+  CC      drivers/video/fbdev/msm/mdss_hdmi_util.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_assoc_utils.o
+  CC      drivers/video/fbdev/msm/mdss_hdmi_edid.o
+  CC      drivers/video/fbdev/msm/mdss_cec_core.o
+  CC      drivers/video/fbdev/msm/mdss_dba_utils.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_ft.o
+  CC      drivers/video/fbdev/msm/mdss_hdcp_1x.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_ibss_peer_mgmt.o
+  CC      drivers/video/fbdev/msm/mdss_dp.o
+  CC      drivers/video/fbdev/msm/mdss_dp_util.o
+  CC      drivers/video/fbdev/msm/mdss_dp_aux.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_link_monitoring_algo.o
+  CC      drivers/video/fbdev/msm/mdss_dp_hdcp2p2.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_p2p.o
+  CC      drivers/video/fbdev/msm/mdss_io_util.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_process_action_frame.o
+  CC      drivers/video/fbdev/msm/mdss_hdmi_tx.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_process_assoc_req_frame.o
+  CC      drivers/video/fbdev/msm/mdss_hdmi_panel.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_process_assoc_rsp_frame.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_process_auth_frame.o
+  CC      drivers/video/fbdev/msm/mdss_hdmi_hdcp2p2.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_process_beacon_frame.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_process_cfg_updates.o
+  CC      drivers/video/fbdev/msm/mdss_hdmi_cec.o
+  CC      drivers/video/fbdev/msm/mdss_hdmi_audio.o
+  CC      drivers/video/fbdev/msm/mdss_wb.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_process_deauth_frame.o
+  CC      drivers/video/fbdev/msm/mdss_fb.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_process_disassoc_frame.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_process_message_queue.o
+  CC      drivers/video/fbdev/msm/mdss_util.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_process_mlm_req_messages.o
+  CC      drivers/video/fbdev/msm/mdss_compat_utils.o
+  CC      drivers/video/fbdev/msm/nubia_disp_preference.o
+  LD      drivers/video/fbdev/msm/mdss-mdp.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_process_mlm_rsp_messages.o
+  LD      drivers/video/fbdev/msm/mdss-dsi.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_process_probe_req_frame.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_process_probe_rsp_frame.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_process_sme_req_messages.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_prop_exts_utils.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_scan_result_utils.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_security_utils.o
+  LD      drivers/video/fbdev/msm/built-in.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_send_management_frames.o
+  LD      drivers/video/fbdev/built-in.o
+  LD      drivers/video/built-in.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_send_messages.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_send_sme_rsp_messages.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_ser_des_utils.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_session.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_session_utils.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_sme_req_utils.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_sta_hash_api.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_timer_utils.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_trace.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_utils.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_process_tdls.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_process_mlm_host_roam.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_send_frames_host_roam.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_roam_timer_utils.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_ft_preauth.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/lim/lim_reassoc_utils.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/sch/sch_api.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/sch/sch_beacon_gen.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/sch/sch_beacon_process.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/sch/sch_message.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/pe/rrm/rrm_api.o
+  CC      drivers/staging/qcacld-3.0/core/sap/src/sap_api_link_cntl.o
+  CC      drivers/staging/qcacld-3.0/core/sap/src/sap_ch_select.o
+  CC      drivers/staging/qcacld-3.0/core/sap/src/sap_fsm.o
+  CC      drivers/staging/qcacld-3.0/core/sap/src/sap_module.o
+  CC      drivers/staging/qcacld-3.0/core/sme/src/common/sme_api.o
+  CC      drivers/staging/qcacld-3.0/core/sme/src/common/sme_ft_api.o
+  CC      drivers/staging/qcacld-3.0/core/sme/src/common/sme_power_save.o
+  CC      drivers/staging/qcacld-3.0/core/sme/src/common/sme_trace.o
+  CC      drivers/staging/qcacld-3.0/core/sme/src/csr/csr_api_roam.o
+  CC      drivers/staging/qcacld-3.0/core/sme/src/csr/csr_api_scan.o
+  CC      drivers/staging/qcacld-3.0/core/sme/src/csr/csr_cmd_process.o
+  CC      drivers/staging/qcacld-3.0/core/sme/src/csr/csr_link_list.o
+  CC      drivers/staging/qcacld-3.0/core/sme/src/csr/csr_neighbor_roam.o
+  CC      drivers/staging/qcacld-3.0/core/sme/src/csr/csr_util.o
+  CC      drivers/staging/qcacld-3.0/core/sme/src/csr/csr_roam_preauth.o
+  CC      drivers/staging/qcacld-3.0/core/sme/src/csr/csr_host_scan_roam.o
+  CC      drivers/staging/qcacld-3.0/core/sme/src/csr/csr_tdls_process.o
+  CC      drivers/staging/qcacld-3.0/core/sme/src/p2p/p2p_api.o
+  CC      drivers/staging/qcacld-3.0/core/sme/src/qos/sme_qos.o
+  CC      drivers/staging/qcacld-3.0/core/sme/src/rrm/sme_rrm.o
+  CC      drivers/staging/qcacld-3.0/core/sme/src/nan/nan_api.o
+  CC      drivers/staging/qcacld-3.0/core/sme/src/spectralscan/spectral_scan_api.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/sys/common/src/wlan_qct_sys.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/sys/legacy/src/platform/src/sys_wrapper.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/sys/legacy/src/system/src/mac_init_api.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/sys/legacy/src/system/src/sys_entry_func.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/sys/legacy/src/utils/src/dot11f.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/sys/legacy/src/utils/src/mac_trace.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/sys/legacy/src/utils/src/parser_api.o
+  CC      drivers/staging/qcacld-3.0/core/mac/src/sys/legacy/src/utils/src/utils_parser.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/qdf/linux/src/qdf_defer.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/qdf/linux/src/qdf_event.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/qdf/linux/src/qdf_list.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/qdf/linux/src/qdf_lock.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/qdf/linux/src/qdf_mc_timer.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/qdf/linux/src/qdf_mem.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/qdf/linux/src/qdf_nbuf.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/qdf/linux/src/qdf_threads.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/qdf/linux/src/qdf_crypto.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/qdf/linux/src/qdf_trace.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/qdf/linux/src/qdf_idr.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/qdf/linux/src/qdf_debugfs.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/qdf/src/qdf_cpuhp.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/qdf/linux/src/qdf_cpuhp.o
+  CC      drivers/staging/qcacld-3.0/core/cds/src/cds_api.o
+  CC      drivers/staging/qcacld-3.0/core/cds/src/cds_reg_service.o
+  CC      drivers/staging/qcacld-3.0/core/cds/src/cds_mq.o
+  CC      drivers/staging/qcacld-3.0/core/cds/src/cds_packet.o
+  CC      drivers/staging/qcacld-3.0/core/cds/src/cds_regdomain.o
+  CC      drivers/staging/qcacld-3.0/core/cds/src/cds_sched.o
+  CC      drivers/staging/qcacld-3.0/core/cds/src/cds_concurrency.o
+  CC      drivers/staging/qcacld-3.0/core/cds/src/cds_utils.o
+  CC      drivers/staging/qcacld-3.0/core/cds/src/cds_mc_timer.o
+  CC      drivers/staging/qcacld-3.0/core/sap/dfs/src/dfs_bindetects.o
+  CC      drivers/staging/qcacld-3.0/core/sap/dfs/src/dfs.o
+  CC      drivers/staging/qcacld-3.0/core/sap/dfs/src/dfs_debug.o
+  CC      drivers/staging/qcacld-3.0/core/sap/dfs/src/dfs_fcc_bin5.o
+  CC      drivers/staging/qcacld-3.0/core/sap/dfs/src/dfs_init.o
+  CC      drivers/staging/qcacld-3.0/core/sap/dfs/src/dfs_misc.o
+  CC      drivers/staging/qcacld-3.0/core/sap/dfs/src/dfs_nol.o
+  CC      drivers/staging/qcacld-3.0/core/sap/dfs/src/dfs_phyerr_tlv.o
+  CC      drivers/staging/qcacld-3.0/core/sap/dfs/src/dfs_process_phyerr.o
+  CC      drivers/staging/qcacld-3.0/core/sap/dfs/src/dfs_process_radarevent.o
+  CC      drivers/staging/qcacld-3.0/core/sap/dfs/src/dfs_staggered.o
+  CC      drivers/staging/qcacld-3.0/core/wma/src/wma_main.o
+  CC      drivers/staging/qcacld-3.0/core/wma/src/wma_scan_roam.o
+  CC      drivers/staging/qcacld-3.0/core/wma/src/wma_dev_if.o
+  CC      drivers/staging/qcacld-3.0/core/wma/src/wma_mgmt.o
+  CC      drivers/staging/qcacld-3.0/core/wma/src/wma_power.o
+  CC      drivers/staging/qcacld-3.0/core/wma/src/wma_data.o
+  CC      drivers/staging/qcacld-3.0/core/wma/src/wma_utils.o
+  CC      drivers/staging/qcacld-3.0/core/wma/src/wma_features.o
+  CC      drivers/staging/qcacld-3.0/core/wma/src/wma_dfs_interface.o
+  CC      drivers/staging/qcacld-3.0/core/wma/src/wlan_qct_wma_legacy.o
+  CC      drivers/staging/qcacld-3.0/core/dp/txrx/ol_txrx.o
+  CC      drivers/staging/qcacld-3.0/core/dp/txrx/ol_cfg.o
+  CC      drivers/staging/qcacld-3.0/core/dp/txrx/ol_rx.o
+  CC      drivers/staging/qcacld-3.0/core/dp/txrx/ol_rx_fwd.o
+  CC      drivers/staging/qcacld-3.0/core/dp/txrx/ol_rx_defrag.o
+  CC      drivers/staging/qcacld-3.0/core/dp/txrx/ol_tx_desc.o
+  CC      drivers/staging/qcacld-3.0/core/dp/txrx/ol_tx.o
+  CC      drivers/staging/qcacld-3.0/core/dp/txrx/ol_rx_reorder_timeout.o
+  CC      drivers/staging/qcacld-3.0/core/dp/txrx/ol_rx_reorder.o
+  CC      drivers/staging/qcacld-3.0/core/dp/txrx/ol_rx_pn.o
+  CC      drivers/staging/qcacld-3.0/core/dp/txrx/ol_tx_queue.o
+  CC      drivers/staging/qcacld-3.0/core/dp/txrx/ol_txrx_peer_find.o
+  CC      drivers/staging/qcacld-3.0/core/dp/txrx/ol_txrx_event.o
+  CC      drivers/staging/qcacld-3.0/core/dp/txrx/ol_txrx_encap.o
+  CC      drivers/staging/qcacld-3.0/core/dp/txrx/ol_tx_send.o
+  CC      drivers/staging/qcacld-3.0/core/dp/txrx/ol_tx_sched.o
+  CC      drivers/staging/qcacld-3.0/core/dp/txrx/ol_tx_classify.o
+  CC      drivers/staging/qcacld-3.0/core/dp/txrx/ol_txrx_flow_control.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/wmi/src/wmi_unified.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/wmi/src/wmi_tlv_helper.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/wmi/src/wmi_unified_tlv.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/wmi/src/wmi_unified_api.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/wmi/src/wmi_unified_non_tlv.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/wmi/src/wmi_unified_apf_tlv.o
+  CC      drivers/staging/qcacld-3.0/core/utils/fwlog/dbglog_host.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/htc/htc.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/htc/htc_send.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/htc/htc_recv.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/htc/htc_services.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/hif/src/hif_napi.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/hif/src/dispatcher/multibus.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/hif/src/dispatcher/dummy.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/hif/src/snoc/if_snoc.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/hif/src/ath_procfs.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/hif/src/hif_main.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/hif/src/mp_dev.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/hif/src/ce/ce_bmi.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/hif/src/ce/ce_diag.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/hif/src/ce/ce_main.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/hif/src/ce/ce_service.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/hif/src/ce/ce_tasklet.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/hif/src/regtable.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/hif/src/dispatcher/multibus_snoc.o
+  CC      drivers/staging/qcacld-3.0/core/bmi/src/bmi.o
+  CC      drivers/staging/qcacld-3.0/core/bmi/src/ol_fw.o
+  CC      drivers/staging/qcacld-3.0/core/bmi/src/ol_fw_common.o
+  CC      drivers/staging/qcacld-3.0/core/bmi/src/bmi_1.o
+  CC      drivers/staging/qcacld-3.0/core/dp/htt/htt_tx.o
+  CC      drivers/staging/qcacld-3.0/core/dp/htt/htt.o
+  CC      drivers/staging/qcacld-3.0/core/dp/htt/htt_t2h.o
+  CC      drivers/staging/qcacld-3.0/core/dp/htt/htt_h2t.o
+  CC      drivers/staging/qcacld-3.0/core/dp/htt/htt_fw_stats.o
+  CC      drivers/staging/qcacld-3.0/core/dp/htt/htt_rx.o
+  CC      drivers/staging/qcacld-3.0/core/utils/logging/src/wlan_logging_sock_svc.o
+  CC      drivers/staging/qcacld-3.0/core/utils/nlink/src/wlan_nlink_srv.o
+  CC      drivers/staging/qcacld-3.0/core/utils/ptt/src/wlan_ptt_sock_svc.o
+  CC      drivers/staging/qcacld-3.0/core/pld/src/pld_common.o
+  CC      drivers/staging/qcacld-3.0/core/pld/src/pld_pcie.o
+  CC      drivers/staging/qcacld-3.0/core/pld/src/pld_snoc.o
+  CC      drivers/staging/qcacld-3.0/core/utils/pktlog/pktlog_ac.o
+  CC      drivers/staging/qcacld-3.0/core/utils/pktlog/pktlog_internal.o
+  CC      drivers/staging/qcacld-3.0/core/utils/pktlog/linux_ac.o
+  CC      drivers/staging/qcacld-3.0/core/utils/host_diag_log/src/host_diag_log.o
+  LD      drivers/staging/qcacld-3.0/wlan.o
+  LD      drivers/staging/qcacld-3.0/built-in.o
+  LD      drivers/staging/built-in.o
+  LD      drivers/built-in.o
+  LINK    vmlinux
+  LD      vmlinux.o
+  MODPOST vmlinux.o
+  GEN     .version
+  CHK     include/generated/compile.h
+  UPD     include/generated/compile.h
+  CC      init/version.o
+  LD      init/built-in.o
+  KSYM    .tmp_kallsyms1.o
+  KSYM    .tmp_kallsyms2.o
+  LD      vmlinux
+  SORTEX  vmlinux
+  SYSMAP  System.map
+  OBJCOPY arch/arm64/boot/Image
+  DTC     arch/arm64/boot/dts/qcom/msm8998-v2.1-mtp-NX595J.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8998-v2-mtp-NX595J.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8998-mtp-NX595J.dtb
+  GZIP    arch/arm64/boot/Image.gz
+Warning (reg_format): "reg" property in /soc/goodix_fp has invalid length (4 bytes) (#address-cells == 1, #size-cells == 1)
+Warning (reg_format): "reg" property in /soc/goodix_fp has invalid length (4 bytes) (#address-cells == 1, #size-cells == 1)
+Warning (reg_format): "reg" property in /soc/goodix_fp has invalid length (4 bytes) (#address-cells == 1, #size-cells == 1)
+  CAT     arch/arm64/boot/Image.gz-dtb
+
+[1;36m[BUILD][0m 编译通过
+-rw-r--r-- 1 runner runner 16M Dec 26 04:34 /home/runner/work/nubia-z17s/nubia-z17s/work/export/Image.gz-dtb
+bedfa03286f9bec3ce8ef4c4a4545cc00ec93514e4c25d35c7a4982488b16a74  /home/runner/work/nubia-z17s/nubia-z17s/work/export/Image.gz-dtb
