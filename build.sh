@@ -241,6 +241,25 @@ print("  fixed files:", changed)
 PY
   ok "include 修正完成"
 
+  say 4.6/5 "为 ftrace 头文件所在目录补充 -I\$(src)"
+  for d in \
+    drivers/android drivers/devfreq drivers/gpu/drm drivers/gpu/drm/amd/amdgpu \
+    drivers/gpu/drm/i915 drivers/gpu/drm/msm drivers/gpu/drm/msm/sde drivers/gpu/drm/radeon \
+    drivers/gpu/msm drivers/media/platform/coda drivers/media/platform/msm/sde/rotator \
+    drivers/misc/cxl drivers/misc/mei drivers/net/ethernet/msm drivers/net/wireless/ath \
+    drivers/net/wireless/ath/ath5k drivers/net/wireless/ath/ath6kl drivers/net/wireless/ath/wil6210 \
+    drivers/net/wireless/brcm80211/brcmfmac drivers/net/wireless/brcm80211/brcmsmac \
+    drivers/net/wireless/iwlwifi drivers/net/wireless/mediatek/mt7601u \
+    drivers/platform/msm/ipa/ipa_v2 drivers/platform/msm/ipa/ipa_v3 drivers/platform/msm/mhi \
+    drivers/staging/rdma/hfi1 drivers/usb/dwc3 drivers/usb/host drivers/video/adf \
+    fs/gfs2 fs/nfs fs/nfsd fs/ocfs2 fs/xfs kernel/trace net/ieee802154 net/mac80211 \
+    net/mac802154 net/rmnet_data net/wireless samples/trace_events sound/core sound/hda sound/pci/hda ; do
+    mf="$SRC/$d/Makefile"
+    [ -f "$mf" ] || continue
+    grep -qF 'ccflags-y += -I$(src)' "$mf" || echo 'ccflags-y += -I$(src)' >> "$mf"
+  done
+  ok "Makefile 补充完成"
+
   say 5/5 "开始编译 Image.gz-dtb（首次约 5-15 分钟）"
   (
     cd "$SRC"
