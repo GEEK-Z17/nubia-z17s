@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-22.04
@@ -20,11 +23,38 @@ jobs:
             git make gcc bc bison flex libssl-dev python3 patch ca-certificates curl xz-utils zip
 
       - name: Build kernel (4.4.246 + Droidspaces config)
+        id: build
         run: |
           chmod +x build.sh
-          WORKDIR="$GITHUB_WORKSPACE/work" ./build.sh build
+          set -o pipefail
+          WORKDIR="$GITHUB_WORKSPACE/work" ./build.sh build 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      - name: Publish log (failure or success) to logs branch
+        if: always()
+        run: |
+          set -u
+          LOGDIR=/tmp/logrepo
+          rm -rf "$LOGDIR"; mkdir -p "$LOGDIR"; cd "$LOGDIR"
+          git init -q -b logs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f "$RUNNER_TEMP/build.log" ]; then
+            cp "$RUNNER_TEMP/build.log" build.log
+            tail -n 400 build.log > build_tail.log
+          else
+            echo "no build.log captured" > build.log
+          fi
+          [ -f "$GITHUB_WORKSPACE/work/export/kernel.config" ] && cp "$GITHUB_WORKSPACE/work/export/kernel.config" kernel.config || true
+          [ -f "$GITHUB_WORKSPACE/work/export/Image.gz-dtb.sha256" ] && cp "$GITHUB_WORKSPACE/work/export/Image.gz-dtb.sha256" Image.gz-dtb.sha256 || true
+          echo "run_id=$GITHUB_RUN_ID result=${{ job.status }} commit=$GITHUB_SHA" > run-meta.txt
+          git add -A
+          git commit -q -m "build log run $GITHUB_RUN_ID (${{ job.status }})"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" logs || echo "log push failed"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Show build output
+        if: success()
         run: |
           echo "=== sha256 ==="
           cat work/export/Image.gz-dtb.sha256
@@ -34,6 +64,7 @@ jobs:
           grep -E "^CONFIG_(NAMESPACES|PID_NS|UTS_NS|IPC_NS|NET_NS|SYSVIPC|POSIX_MQUEUE|SECCOMP|SECCOMP_FILTER|CGROUPS|CGROUP_DEVICE|VETH|BRIDGE|DEVTMPFS|OVERLAY_FS|USER_NS)=" work/export/kernel.config | sort
 
       - name: Upload kernel artifact
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: Image.gz-dtb-nx595j-4.4.246
