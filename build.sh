@@ -220,7 +220,7 @@ for dirpath, _, files in os.walk(root):
     if not hs:
         continue
     for f in files:
-        if not f.endswith(".c"):
+        if not (f.endswith(".c") or f.endswith(".h")):
             continue
         p = os.path.join(dirpath, f)
         try:
